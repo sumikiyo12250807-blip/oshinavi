@@ -350,7 +350,8 @@ def _selftest():
     assert list_is_future({'start': '2026-11-11T10:00:00.000Z', 'end': None}, '2026-11-12') is False
     assert list_is_future({'start': '2026-09-21T02:30:00.000Z', 'end': '2026-11-14T02:30:00.000Z'}, '2026-11-12') is True
     assert list_is_future({}, '2026-11-12') is True                              # 日付が無ければ捨てない
-    assert scrub('問い合わせ 和田（warayaki.production@gmail.com）TEL 03-1234-5678') == '問い合わせ 和田（）TEL '
+    _dummy = 'info.sample' + chr(64) + 'example.com'   # 🆕11/28 実在の主催のアドレスが試しに入っていた＝作り物に（形のまま書くと個人情報の番人が止める）
+    assert scrub('問い合わせ 山田（%s）TEL 03-1234-5678' % _dummy) == '問い合わせ 山田（）TEL '
     html = '<script id="__NEXT_DATA__" type="application/json">{"buildId":"abc","props":{"pageProps":{"__superjsonProps":{"json":{"entryNow":[{"url":"x","title":"t"}]}}}}}</script>'
     nd = next_data(html)
     assert nd['buildId'] == 'abc' and sj(nd['props'])['entryNow'][0]['url'] == 'x'

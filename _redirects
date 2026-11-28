@@ -1,1 +1,30 @@
 /             /index.html  200
+
+# 🆕2026-11-28 作業用のファイルは外から開けない（サイトの画面はどれも使っていない）
+#   tmp/ に すちこの名前とアドレスが約3か月公開されていた（plan_night_0819.py）＝同じ形の漏れを場所ごと止める
+#   ! を付ける＝ファイルが実在しても 404 にする
+/tmp/*                      /404.html  404!
+/tools/*                    /404.html  404!
+/.claude/*                  /404.html  404!
+/plan.md                    /404.html  404!
+/plan_archive.md            /404.html  404!
+/PLAYBOOK.md                /404.html  404!
+/X_SCRIPT.md                /404.html  404!
+/DELETE_GATE.md             /404.html  404!
+/x-post-guide.md            /404.html  404!
+/categorize_media.py        /404.html  404!
+/dedupe_exact.py            /404.html  404!
+/organize_images.py         /404.html  404!
+/index.html.backup_20260425 /404.html  404!
+/scratch_1132.json          /404.html  404!
+/scratch_cand.json          /404.html  404!
+/scratch_heal.log           /404.html  404!
+/scratchpad_tym.txt         /404.html  404!
+/scratchpad_x.txt           /404.html  404!
+/scratchpad_x_drafts.txt    /404.html  404!
+/tmp_built1132.json         /404.html  404!
+/tmp_chunk.json             /404.html  404!
+/tmp_convert_built.json     /404.html  404!
+/tmp_convert_cands.json     /404.html  404!
+/tmp_convert_warn.txt       /404.html  404!
+/tmp_deleted_log_0627.json  /404.html  404!
