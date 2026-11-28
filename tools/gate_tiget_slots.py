@@ -216,7 +216,11 @@ def main():
         #   （heal_tiget は名前を触らない決まり＝報告を見て手で直す。直すまで毎日鳴る）
         if names and len(urls) == 1 and names[0] and _na(names[0]) != _na(e.get('name')):
             renamed.append((e, names[0]))
-        if arts and len(urls) == 1 and {_na(x) for x in arts} != {_na(x) for x in (e.get('artist') or '').split('／')}:
+        # 🆕2026-11-28 抜き打ち 25248 浜端ヨウヘイ（東京・大阪・宮城の3ページ）＝東京のページに共演4人が足されたのに、2ページ以上のカードは比べていなかった
+        #   ＝2ページ以上は「売り場の出演者（全ページの和）が今の欄を全部含み、さらに多い」時だけ鳴らす（足された分だけ・入れ替わりは見ない）
+        _cur = {_na(x) for x in (e.get('artist') or '').split('／') if x}
+        _art = {_na(x) for x in arts}
+        if arts and ((len(urls) == 1 and _art != _cur) or (len(urls) > 1 and _cur < _art)):
             ng.append((e, [('出演者', e.get('artist'))], [('出演者', '／'.join(arts))]))
             continue
         rk, gk = {key(t) for t in reg}, {key(t) for t in rebuilt}

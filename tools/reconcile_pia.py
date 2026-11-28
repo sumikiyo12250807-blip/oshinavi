@@ -106,6 +106,48 @@ def pia_buyable(urls):
     return buyable, drops, errs
 
 
+_REG_PERF = re.compile(r'（([^（）]*?)\s*(?:R9年\s*)?(\d{1,2})/(\d{1,2})(?:〜(?:R9年\s*)?(\d{1,2})/(\d{1,2}))?[^（）]*公演）')
+
+
+def slot_match(t, b):
+    """登録の枠 t とぴあの買える枠 b が同じ枠か（🆕2026-11-28 HAGANE＝締切だけで比べると別の県の枠と一致してしまう）。
+    締切が同じ＋（枠の名前に県があり、ぴあのカードにも県があれば）県が重なる＋（両方に公演日があれば）公演日がカードの会期に入る。
+    どちらかが読めない時は締切だけで比べる（今までどおり＝読めない枠を STALE にして騒がない）。"""
+    if (t.get('date') or '') != b['iso']:
+        return False
+    m = _REG_PERF.search(t.get('type') or '')
+    if not m:
+        return True
+    tp = {p for p in re.split(r'[・／/]', m.group(1)) if p}
+    bp = set(b.get('prefs') or [])
+    if tp and bp and not (tp & bp):
+        return False
+    pd, pe = b.get('perfdate') or '', b.get('perf_end') or b.get('perfdate') or ''
+    if len(pd) == 10 and len(pe) == 10:
+        md = '%02d-%02d' % (int(m.group(2)), int(m.group(3)))
+        if pd[:4] == pe[:4]:
+            if not (pd[5:] <= md <= pe[5:]):
+                return False
+        elif not (md >= pd[5:] or md <= pe[5:]):
+            return False
+    return True
+
+
+def _slot_match_selftest():
+    b_fk = {'iso': '2026-12-23', 'prefs': ['福岡'], 'perfdate': '2027-01-11', 'perf_end': '2027-01-11'}
+    assert not slot_match({'date': '2026-12-23', 'type': '一般発売（熊本 R9年 1/10公演）〜12/23 23:59'}, b_fk)
+    assert slot_match({'date': '2026-12-23', 'type': '一般発売（福岡 R9年 1/11公演）〜12/23 23:59'}, b_fk)
+    assert slot_match({'date': '2026-12-23', 'type': '一般発売 〜12/23 23:59'}, b_fk)          # 公演の括弧が無い＝締切だけ
+    assert slot_match({'date': '2026-12-23', 'type': '一般発売（福岡 R9年 1/11公演）'}, {**b_fk, 'prefs': []})
+    assert not slot_match({'date': '2026-12-24', 'type': '一般発売（福岡 R9年 1/11公演）'}, b_fk)
+    b_rng = {'iso': '2026-12-23', 'prefs': ['東京'], 'perfdate': '2026-12-28', 'perf_end': '2027-01-04'}
+    assert slot_match({'date': '2026-12-23', 'type': '一般発売（東京 R9年 1/2公演）'}, b_rng)
+    assert not slot_match({'date': '2026-12-23', 'type': '一般発売（東京 R9年 1/10公演）'}, b_rng)
+
+
+_slot_match_selftest()
+
+
 # 「ぴあ0枠」と出た時だけ間を空けて単独リトライする回数と待ち秒（--retries / --retry-wait）。
 def _num(name, default):
     v = opt(name)
@@ -398,10 +440,11 @@ def main():
                       f'（0枠は偽陽性だった）')
             else:
                 print(f'    🔁RETRY id={ev["id"]} 単独{tries}回試しても0枠（本物の可能性・要確認）')
-        reg_dates = set(t.get('date') for t in reg)
-        pia_dates = set(b['iso'] for b in buyable)
-        missing = [b for b in buyable if b['iso'] not in reg_dates]   # ぴあにあるが登録に無い締切
-        stale = [t for t in reg if t.get('date') not in pia_dates]    # 登録にあるがぴあに無い
+        # 🆕2026-11-28 抜き打ち 43316 HAGANE＝熊本 1/10 が「予定枚数終了」なのに、福岡 1/11 の受付が同じ締切 12/23 で
+        #   開いていたので「締切が同じ＝一致」と読み、STALE 0 で見直しが印を付けなかった。
+        #   ＝締切だけでなく、枠の名前の「（県 M/D公演）」とぴあのカードの県・公演日も合うものだけを一致にする
+        missing = [b for b in buyable if not any(slot_match(t, b) for t in reg)]   # ぴあにあるが登録に無い
+        stale = [t for t in reg if not any(slot_match(t, b) for b in buyable)]     # 登録にあるがぴあに無い
         qc = qc_entry(ev, buyable, reg, stat) if buyable else []
         qc_bad = [q for q in qc if q[0] != 'BADGE']
         # STALE と 枠数不一致 も必ず表に出す（2026-06-26 839南佳孝/1313w.o.d.が「一致」表示で

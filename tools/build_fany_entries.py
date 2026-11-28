@@ -212,8 +212,10 @@ def artist_of(p):
     parts = [x for x in parts if x and not re.fullmatch(r'ほか|他|など|MC|ゲスト|[＜<][^＞>]*[＞>]', x)]
     # 🆕2026-10-24 全員入れるので、出演者の後ろに続く案内文（「。」を含む行）が来たらそこから先は落とす
     #   （19427 徳井デイキャンプ＝「本チケットは参加券となります。」以下の注意書きが100行続いていた）
+    #   🆕2026-11-28 抜き打ち 41825 もう中学生＝芸人の名前「ですよ。」（モーニング娘。と同じ形）の「。」で切り、「ですよ。、スマイル」が落ちた
+    #   ＝「。」が名前の終わりに1つだけの短い名前（12字まで）は名前として残す。文の形（途中に「。」・長い）だけ案内文と見る
     for k, x in enumerate(parts):
-        if '。' in x or len(x) > 40:
+        if len(x) > 40 or ('。' in x and (len(x) > 12 or x.count('。') > 1 or not x.endswith('。'))):
             parts = parts[:k]
             break
     if not parts:
@@ -495,6 +497,9 @@ def _selftest():
     assert e['venue'] == 'よしもと漫才劇場' and e['prefecture'] == '大阪'
     assert e['links']['fany'].endswith('/event/detail/99')
     assert e['dateLabel'] == '2026年10月1日(木) 10:00開演', e['dateLabel']
+    # 🆕11/28 名前の終わりの「。」は名前（41825 ですよ。）・文の「。」は案内文（19427）
+    assert artist_of({'performer_detail': 'もう中学生、ギャロップ、ですよ。、スマイル、他'}) == 'もう中学生／ギャロップ／ですよ。／スマイル'
+    assert artist_of({'performer_detail': 'A／B\n本チケットは参加券となります。\n注意'}) == 'A／B'
     # 🆕11/4 「ゲスト:」「MC:」の札は落とす（41060）
     assert artist_of({'performer_detail': 'ゲスト:滝音／カベポスター\nMC：ジャルジャル'}) == '滝音／カベポスター／ジャルジャル', \
         artist_of({'performer_detail': 'ゲスト:滝音／カベポスター\nMC：ジャルジャル'})

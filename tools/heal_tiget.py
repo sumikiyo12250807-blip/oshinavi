@@ -149,6 +149,9 @@ def main():
         # 🆕2026-11-19 抜き打ち 37905・45660（tmp/x1119/spot/rootcause.md B）＝売り場の出演者リンクが入れ替わった時も差し替える
         #   （1ページだけのカードで、売り場に出演者リンクがある時だけ＝gate_tiget_slots の出演者の比べと同じ条件）
         _perf = len(urls) == 1 and has_perf and arts and {_n(x) for x in arts} != {_n(x) for x in (e.get('artist') or '').split('／')}
+        # 🆕2026-11-28 抜き打ち 25248 浜端ヨウヘイ＝2ページ以上のカードも、売り場の出演者（全ページの和）が今の欄を全部含んでさらに多い時は差し替える（gate_tiget_slots と同じ条件）
+        _cur = {_n(x) for x in (e.get('artist') or '').split('／') if x}
+        _perf = _perf or (len(urls) > 1 and has_perf and arts and _cur < {_n(x) for x in arts})
         if arts and (_n(e.get('artist')) == _n(e.get('name')) or _perf):
             rep.write('    出演者: %s → %s\n' % (e.get('artist'), '／'.join(arts)))
             e['artist'] = '／'.join(arts)

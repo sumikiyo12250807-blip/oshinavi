@@ -1,0 +1,15 @@
+ids 14: 3542,4332,4362,26971,29164,29384,42995,43316,45450,45553,53801,53835,56019,59103
+==== 新 rc=0
+=== 集計: OK 14 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0 ===
+
+==== 旧 rc=1
+
+:
+  File "C:\Users\user\oshinavi\tmp\x1128\spot\_old_reconcile_pia.py", line 36, in <module>
+    bpe = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(bpe)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\oshinavi\\tmp\\x1128\\spot\\_old_build_pia_entries.py'
+

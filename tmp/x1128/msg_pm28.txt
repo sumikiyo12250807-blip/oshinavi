@@ -1,0 +1,8 @@
+11/28（commit だけ・明日の朝の push で公開）：記事3本＋13:07 抜き打ち30件の直しと番人
+- 記事3本＝pickup/a/stardustrevue.html（スターダスト☆レビュー 45周年ツアー「星屑冒険王」山梨 R9年 3/28・ぴあ先行 11/30 11:00）・kotobuki_kabuki.html（壽 初春歌舞伎特別公演 新歌舞伎座 R9年 1/9〜1/24・一般 11/30 10:00）・omanzai.html（銀シャリ×ミキ「おまんざい」ロームシアター京都 R9年 1/22・FANY 11/29 10:00）→ 台帳・pickup_list --apply・CD/宿ボタン・カードの記事ボタン／独立FC＝🔴0🟠1🟡5（直した）・すちこ「記事オッケーよ」
+- 抜き打ち（tmp/x1128/spot・台帳 rootcause.md）🔴3🟠8 を直した：43316 熊本の売り切れ・44232 券種名・会場の足し（4362・4332・53835・3542）・出演者（42995・53835・41825・25248・45450）・52716 椿姫を消した（logs/removed_2026-11-28.md）
+- 番人：reconcile_pia の照合を締切日だけでなく県と公演日でも合わせる（slot_match）／gate_fields V＝ツアーの会場の欄に、枠の県の会場が無い（fill_venue_from_slots が同じ県の会場だけ足す・既存30件に足した・読めない15件は venue_v_cannot.json）／FANY の出演者で「。」の入った短い名前を案内文と見ない／TIGET の2ページ以上の出演者を合わせる（gate_tiget_slots・heal_tiget）
+- 数字の日報 tmp/x1128/numbers_1128.md・台帳 tmp/tiktok/trials.md
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm48dAXPgAGoNjRP5MVi

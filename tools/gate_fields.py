@@ -356,7 +356,26 @@ def main():
     for e in Q[:20]:
         print(f'  Q id{e["id"]} 会期の行の県に、これからの公演の県が無い＝tools/fill_label_pref.py --apply: {(e.get("dateLabel") or "")[:60]}')
     print(f'=== 🆕11/26: U 別の公演の受付が混ざった {len(U)} / Q 会期の行の県の抜け {len(Q)} ===')
-    sys.exit(1 if (A or B or C or D or F or H or I or K or L or N or P or S1 or S3 or U or Q or _O_stop or ((M or O) and '--assign' in sys.argv)) else 0)
+    # V 🆕2026-11-28 抜き打ち 4362・4332・53835・3542（tmp/x1128/spot）＝「全国ツアー（A／B…）」の欄に、売っている枠の県の会場が1つも無い
+    #   ＝ヒールで後から足された会場が欄に入らない（O は会場1つの型だけ・全カードで 98件たまっていた）。
+    #   直す道具＝tools/fill_venue_from_slots.py --apply --lock（抜けた県の受付ページから会場を読んで欄の後ろに足す）。
+    #   道具で読める分（ぴあ eventCd・e+ detail の受付がある）は push を止める・読めない分は V- に id を全部出す（件数だけにしない）
+    _vp = FVS.venue_pref_map(E)
+    _vcan = FVS.load_vcan()   # 道具が受付ページを読んでも、その県の会場が出てこなかった（id → 県）
+    V, V_cannot = [], []
+    for e in E:
+        if e.get('genre') == 'new' or str(e['id']) in VENUE_OK:
+            continue
+        miss = FVS.v_missing(e, _vp, today)
+        if miss:
+            tried = set(_vcan.get(str(e['id'])) or []) >= set(miss)
+            (V if FVS.v_urls(e, miss) and not tried else V_cannot).append((e, miss))
+    for e, miss in V[:30]:
+        print(f'  V id{e["id"]} 会場の欄に {"・".join(miss)} の会場が無い＝fill_venue_from_slots --apply: {(e.get("name") or "")[:30]}')
+    if V_cannot:
+        print(f'  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない {len(V_cannot)}件（売り場を見て手で直すか venue_ok へ）: {",".join(str(e["id"]) for e, _ in V_cannot)}')
+    print(f'=== 🆕11/28: V 会場の欄に売っている県の会場が無い {len(V)}（道具で読めない {len(V_cannot)}） ===')
+    sys.exit(1 if (A or B or C or D or F or H or I or K or L or N or P or S1 or S3 or U or Q or V or _O_stop or ((M or O) and '--assign' in sys.argv)) else 0)
 
 
 if __name__ == '__main__':

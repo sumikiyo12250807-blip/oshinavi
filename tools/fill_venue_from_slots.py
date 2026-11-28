@@ -41,6 +41,95 @@ def live_urls(e):
     return out
 
 
+# 🆕2026-11-28 抜き打ち 4362 Omoinotake・4332 宮川大聖・53835 野球いっかん・3542 BIGMAMA（tmp/x1128/spot）＝会場の欄は
+#   「全国ツアー（A／B…）」で県も複数なのに、ヒールで後から足された会場（NHKホール・Zepp Haneda・仙台MACANA…）が欄に入らない。
+#   O（会場が1つ）しか見ていなかったので、欄に会場が2つ以上ある型は誰も見ていなかった（全カードで 98件）。
+#   V＝売っている枠の括弧の県に当たる会場が、欄に1つも無い。会場→県は会場1つ・県1つのカードから覚える（覚えていない会場が欄にあれば数えない）
+_PERF1 = re.compile(r'（([^（）・\s]+?)\s*(?:R9年\s*)?\d{1,2}/\d{1,2}[^（）]*公演）')
+
+
+def _vk(v):
+    import unicodedata
+    return re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', v or ''))
+
+
+def venue_pref_map(E):
+    import collections
+    vp = collections.defaultdict(collections.Counter)
+    for e in E:
+        v, p = e.get('venue') or '', e.get('prefecture') or ''
+        if v and p and '・' not in p and p != '全国' and '／' not in v and not v.startswith('全国ツアー'):
+            vp[_vk(v)][p] += 1
+    return {k: c.most_common(1)[0][0] for k, c in vp.items()}
+
+
+VCANF = ROOT + 'tools/venue_v_cannot.json'
+
+
+def load_vcan():
+    try:
+        return json.load(io.open(VCANF, encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+
+
+def tour_venues(e):
+    m = re.match(r'全国ツアー（(.*)）$', e.get('venue') or '')
+    return m.group(1).split('／') if m else None
+
+
+def v_missing(e, vp, today=TODAY):
+    """→ 欄に会場が無い県の list（数えられない時・足りている時は []）"""
+    vs = tour_venues(e)
+    if not vs or (e.get('date') or '') < today:
+        return []
+    have = [vp.get(_vk(x)) for x in vs]
+    if None in have:
+        return []
+    need = []
+    for t in e.get('tickets') or []:
+        if (t.get('date') or '') < today or t.get('soldout'):
+            continue
+        m = _PERF1.search(t.get('type') or '')
+        if m and m.group(1) != '全国' and m.group(1) not in have and m.group(1) not in need:
+            need.append(m.group(1))
+    return need
+
+
+def v_urls(e, miss):
+    out = []
+    for t in e.get('tickets') or []:
+        if (t.get('date') or '') < TODAY or t.get('soldout'):
+            continue
+        m = _PERF1.search(t.get('type') or '')
+        u = t.get('url') or ''
+        if m and m.group(1) in miss and (('pia.jp' in u and 'eventCd=' in u) or re.search(r'eplus\.jp/sf/detail/\d+-P\d+', u)) and u not in out:
+            out.append(u)
+    return out
+
+
+def _short_pref(p):
+    p = (p or '').strip()
+    return p if p == '北海道' else re.sub(r'[都府県]$', '', p)
+
+
+def v_read(u):
+    """V 用＝受付ページの会場を（会場, 県）で全部読む。1ページに公演が並ぶ型（ツアーの共通ページ）で先頭の会場だけ読むと別の県の会場を足す
+    （下見で 4815 TEE＝沖縄が抜けているのに三重の伊勢 RHYTHM、3130＝大阪の梅田クラブクアトロ）＝県で選べるように全部返す"""
+    if 'pia.jp' in u:
+        import build_pia_entries as B
+        h = B.fetch(u)
+        h = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', h)
+        t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)))
+        m = re.search(r'会場\s+(.+?)\s+(?:アイコン説明|注意事項|出演者など|公演などに関する)', t)
+        if not m:
+            return []
+        return [(B.norm_fw(v).strip(), _short_pref(p)) for v, p in
+                re.findall(r'\s*(.+?)\s*[(（]\s*([^()（）\s]+?[都道府県])\s*[)）]', m.group(1))]
+    from eplus_harvest import fetch, parse_ld
+    return [(x['venue'], x['pref']) for x in sorted(parse_ld(fetch(u)), key=lambda x: x['date']) if x.get('venue')]
+
+
 def pia_venue(u):
     import build_pia_entries as B
     h = B.fetch(u)
@@ -83,6 +172,43 @@ def main():
     else:
         tg = [e for e in E if e.get('genre') != 'new' and is_O(e) and str(e['id']) not in OK]
     fix, single, cannot = {}, [], []
+    # 🆕2026-11-28 V＝「全国ツアー（…）」の欄に、売っている枠の県の会場が無い → 抜けた県の受付ページから会場を読んで、欄の後ろに足す（前からある会場は消さない）
+    vp = venue_pref_map(E)
+    vdone, vcannot = set(), []
+    VCAN = load_vcan()
+    for e in E:
+        if e.get('genre') == 'new' or str(e['id']) in OK or ('--ids' in sys.argv and e['id'] not in ids):
+            continue
+        miss = v_missing(e, vp)
+        if not miss:
+            continue
+        us = v_urls(e, miss)
+        vdone.add(e['id'])
+        got = []
+        for u in us:
+            try:
+                got += v_read(u)
+            except Exception:
+                pass
+            time.sleep(1.0)
+        vs = tour_venues(e)
+        add = []
+        for v, p in got:
+            # 足すのは「抜けた県の会場」だけ（同じページに並ぶほかの県の会場は足さない）
+            if v and p in miss and _vk(v) not in {_vk(x) for x in vs + add}:
+                add.append(v)
+        left = [p for p in miss if p not in {vp.get(_vk(x)) for x in add} and p not in {pp for v, pp in got if v in add}]
+        if left:
+            VCAN[str(e['id'])] = left   # 読めなかった県＝番人は V- に id を出す（push を止め続けない）
+        if not add:
+            vcannot.append(e['id'])
+            continue
+        nv = '全国ツアー（' + '／'.join(vs + add) + '）'
+        fix[e['id']] = (nv, e.get('dateLabel') or '')
+        print(f"V id{e['id']} {(e.get('name') or '')[:24]}｜足りない県 {'・'.join(miss)}｜足す会場 {'／'.join(add)}")
+    if vcannot:
+        print(f'V- 会場の欄に足りない県があるのに、ぴあ・e+ の受付ページから会場を読めなかった {len(vcannot)}件（売り場を見て手で）: {",".join(map(str, vcannot))}')
+    tg = [e for e in tg if e['id'] not in vdone]
     for e in tg:
         us = live_urls(e)
         if not us:
@@ -138,6 +264,9 @@ def main():
         io.open(ROOT + 'index.html', 'w', encoding='utf-8', newline='').write(text[:s] + C.dump(E2, True, '\r\n') + text[end:])
         OK |= {str(e['id']) for e in single}
         json.dump(sorted(OK, key=int), io.open(OKF, 'w', encoding='utf-8'), indent=0)
+        for i in vcannot:
+            VCAN.setdefault(str(i), [])
+        json.dump(VCAN, io.open(VCANF, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print(f'書いた {n}件・venue_ok {len(OK)}件')
     finally:
         if lock and os.path.exists(lock):
