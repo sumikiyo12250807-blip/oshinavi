@@ -9,7 +9,7 @@
     inject_fany の重複の見方・heal_fany・gate_fany_slots・fany_mark_soldout が公演id で動くので消さない）
   - venue＝「全国の映画館 N館（最初の館 ほか）」・prefecture＝県を並べる・_lvFold＝畳んだ枚数
   - 消した id は NEW_ORDER からも外す
-使い方：python tools/fold_fany_lv.py（下見）／--apply（鍵 tmp/x1112/index.lock の中で書く）
+使い方：python tools/fold_fany_lv.py（下見）／--apply（鍵 tmp/x1112/index.lock の中で書く）／--apply --in-lock（呼ぶ側が鍵を持っている時＝鍵を取らない）
 """
 import io, json, os, re, sys, time, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -58,8 +58,11 @@ def fold(group):
 
 def main():
     apply = '--apply' in sys.argv
+    # 🆕11/29 --in-lock＝呼ぶ側がもう鍵を持っている（night_fany の鍵の中で呼ぶ）→ 鍵を取らない・外さない
+    #   11/29 04:05 夜通しの吉本の段が鍵を持ったまま --apply だけで呼び、ここで鍵を待ち続けて止まった（入れ子）
+    own = apply and '--in-lock' not in sys.argv
     import compact_events as C
-    if apply:
+    if own:
         while True:
             try:
                 fd = os.open(LK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, b'fold_fany_lv'); os.close(fd); break
@@ -93,7 +96,7 @@ def main():
             io.open(IDX, 'w', encoding='utf-8', newline='').write(s2)
             print('書いた')
     finally:
-        if apply:
+        if own:
             os.remove(LK)
     return 0
 
