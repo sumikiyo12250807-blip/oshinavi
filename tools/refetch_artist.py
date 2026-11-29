@@ -137,6 +137,10 @@ def main():
         #   ＝末尾の楽器・役の括弧（vc）(p)（Vn）などを外してから1語か見る
         _cur0 = re.sub(r'\s*[（(][A-Za-z.,／/・]{1,8}[)）]$', '', cur)
         _short = len(_cur0) <= 12 and not re.search(r'[\s「」『』【】()（）\[\]〜~!！?？:：・]', _cur0)
+        # 🆕2026-11-29 抜き打ち 55470「爆笑お笑いフェスin加茂」（12字・空白なし）＝短い1語として公演名を残し、10組の前に付けていた
+        #   ＝番人が公演名と読む欄（フェス・ショー など）は「短い1語」でも残さない
+        if _short and GF.artist_looks_like_title(e, OK):
+            _short = False
         if arts and cur and ((cur != (e.get('name') or '') and not GF.artist_looks_like_title(e, OK)) or _short):
             have = cur.split('／')
             # 🆕2026-11-23 抜き打ち 54089 東京シティ・フィル＝e+ の「東京シティ･フィル」（半角の・）を別の名前と読んで2つ並べた

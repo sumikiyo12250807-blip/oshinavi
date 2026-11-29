@@ -1,0 +1,10 @@
+11/29 抜き打ち30件（commit だけ・夜の push で公開）：組1 🔴0🟠3／組2 🔴0🟠1（tmp/x1129/spot/rootcause.md）
+・55470 爆笑お笑いフェスin加茂・44842/44790 俺たちのヴァイブレイトショウ(笑)＝出演者が公演名のまま → e+ どおり（ナイツほか10組／アルカラ／ABSTRACT MASH）
+  → 番人 gate_fields M に「名前＝公演名で フェス・ショウ・ショー・FES」と「公演名の末尾の(笑)」を足した・refetch_artist が番人の読む公演名を「短い1語」として残さない・eplus_cast が「[ツーマンライブ]」の注記を外す
+  → 新しく鳴った振り分け済み41件を取り直し＝15件に出演者（5112 三山ひろし・38640 川中美幸ほか）・12件は売り場に記載なし／42983 の「、」を「／」に・オカモトショウは人の名前（artist_ok）
+・2336 中嶋ユキノ＝会場に郡山 Hip Shot Japan／大きいリンクが終わった広島・香川のページ → fix_stale_rep_link に「どの枠にも使われていないぴあの公演ごとのページ」を足した（試し2つ・3件を売り場で見た）＝59件を付け替えた
+・🆕 番人 tools/gate_today_started.py（発売時刻を過ぎたのに締切の無いぴあ・e+ の枠）＝昼の道具と手順書 day に
+・画面の番人 描画失敗0・gate_fields は朝と同じ（M 既存 383→384）
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm48dAXPgAGoNjRP5MVi

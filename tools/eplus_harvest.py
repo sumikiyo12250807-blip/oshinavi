@@ -223,6 +223,9 @@ def eplus_cast(html):
     #   「GASOLINE (四日市)」「SHIGERU (SLAP of CEMETERY)」の括弧で長さの決まり（16字）を超えて、14組を全部捨てていた
     #   ＝見出しの行は外す・長さは末尾の括弧（出身地・所属）を外して数える
     dt = [x for x in dt if not re.fullmatch(r'[=＝]*\s*[A-Za-z]{1,8}\s*[=＝]+', x)]
+    # 🆕2026-11-29 抜き打ち 44842＝「アルカラ / ABSTRACT MASH [ツーマンライブ]」の公演の形の注記が最後の名前にくっつく＝外す
+    dt = [re.sub(r'\s*[\[［【][^\]］】]*(ライブ|マン|LIVE|Live|公演|対バン)[^\]］】]*[\]］】]\s*$', '', x) for x in dt]
+    dt = [x for x in dt if x]
     _bare = lambda x: re.sub(r'\s*[(（][^()（）]*[)）]\s*$', '', x)
     _k = lambda s: re.sub(r'[\s　]', '', s or '').lower()
     # 楽器の札付きの並び（「キクチタケシ(vo,pf)／Arrow(cho)／植木栄(g)」＝バンドのメンバー表）は使わない＝リンクのまま

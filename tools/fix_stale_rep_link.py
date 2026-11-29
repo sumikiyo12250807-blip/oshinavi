@@ -52,7 +52,11 @@ def plan(e, today):
             # ぴあのまとめページはヒールが「後から足された会場」を拾う入口（heal_stale_deadlines.pia_urls）＝付け替えない
             continue
         same = [t for t in T if t.get('url') == u]
-        if not same or any((t.get('date') or '') >= today for t in same):
+        # 🆕2026-11-29 抜き打ち 2336 中嶋ユキノ＝大きいリンクが広島・香川の終わった公演（eventCd=2623159）のまま、
+        #   その枠は期限切れの削除で消えた＝「同じ URL の枠」が0で、ここを素通りしていた
+        #   ＝ぴあの公演ごとのページ（eventCd=）で、どの枠にも使われていないリンクも付け替える
+        orphan = not same and 't.pia.jp' in u and 'eventCd=' in u
+        if not orphan and (not same or any((t.get('date') or '') >= today for t in same)):
             continue
         fut = sorted((t for t in T if (t.get('date') or '') >= today and host(t['url']) == host(u)), key=lambda t: (t['date'], t['url']))
         if fut:
@@ -82,6 +86,12 @@ def _selftest():
           'tickets': [{'date': '2026-12-01', 'url': 'https://t.pia.jp/x'}, {'date': '2026-12-20', 'url': 'https://eplus.jp/b'},
                       {'date': '2026-12-10', 'url': 'https://eplus.jp/a'}]}
     assert plan(e7, td) == [('eplus', None, 'https://eplus.jp/a')], plan(e7, td)   # e+ の受付があるのにボタンが無い
+    e8 = {'id': 4, 'date': '2027-01-17', 'links': {'pia': 'https://t.pia.jp/pia/event/event.do?eventCd=9', 'eplus': None},
+          'tickets': [{'date': '2026-12-02', 'url': 'https://t.pia.jp/pia/event/event.do?eventCd=2'},
+                      {'date': '2026-11-28', 'url': 'https://t.pia.jp/pia/event/event.do?eventCd=3'}]}
+    assert plan(e8, td) == [('pia', 'https://t.pia.jp/pia/event/event.do?eventCd=9', 'https://t.pia.jp/pia/event/event.do?eventCd=3')], plan(e8, td)   # 消えた会場のページ
+    e9 = json.loads(json.dumps(e8)); e9['tickets'].append({'date': '2026-12-01'})
+    assert plan(e9, td) == []                       # URL の無い枠は大きいリンクへ飛ぶ＝触らない
     print('selftest OK')
 
 

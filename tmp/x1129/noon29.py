@@ -89,6 +89,11 @@ W('今日発売 照合 %s' % (m.group(1) if m else '?'))
 run(['tools/check_unknown_end.py'], 'noon29_unknown_end.txt')
 lf = left_today()
 W('今日発売のまま残り: %s' % {k: len(v) for k, v in lf.items()})
+# 🆕11/29 番人：発売時刻を過ぎたのに締切の無いぴあ・e+ の枠（37764 在日ファンク＝枠に飛び先が無く別のぴあのページだった）
+gt = run(['tools/gate_today_started.py'], 'noon29_gate_today.txt')
+W('今日発売の番人 %s' % (gt.strip().splitlines()[0] if gt.strip() else '?'))
+if '🚨' in gt:
+    W('🚨 発売時刻を過ぎたのに締切の無い枠がある＝noon29_gate_today.txt を見て、売り場のページで直す（あたしが見る）')
 OK1[0] = OK1[0] and render('today')
 msg('msg_noon29.txt', '11/29 昼（commit だけ）：e+ heal_eplus_started --apply／今日発売のぴあ %d件を heal --ids（鍵の中で build → apply・止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids／check_unknown_end' % len(pia))
 if OK1[0]:
