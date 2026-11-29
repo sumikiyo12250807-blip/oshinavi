@@ -106,6 +106,8 @@ run(['tools/reconcile_eplus.py', '--third'], 'noon29_rec_eplus.txt')
 lock('noon29_efix')
 try:
     run(['tools/fix_eplus_fails.py', D + 'noon29_rec_eplus.txt', '--apply'], 'noon29_efix.txt')
+    # 11/29 fix_eplus_fails は広げた形（75万行）で書く＝詰めずに commit すると差分が73万行になった
+    run(['tools/compact_events.py', '--apply'], 'noon29_efix_compact.txt')
 finally:
     unlock()
 msg('msg_noon29e.txt', '11/29 昼（commit だけ）：reconcile_eplus --third → fix_eplus_fails --apply（売り切れ・締切ずれを e+ の実ページどおりに）')
