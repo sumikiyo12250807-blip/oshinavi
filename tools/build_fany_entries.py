@@ -290,7 +290,31 @@ def full_name(p):
     return name
 
 
+_HALF_KANA = re.compile(r'[｡-ﾟ]+')
+
+
+def _zen(v):
+    # 🆕2026-11-30 売り場が返す半角カナ（ｽｰﾊﾟｰVIP席●FANY IDﾌﾟﾚﾐｱﾑﾒﾝﾊﾞｰ・ﾗﾌｫｰﾚ原宿 ほか）を全角に＝tools/fix_halfwidth_kana.py と同じ直し方。
+    #   番人 gate_fany_slots とヒール heal_fany もこの build_one を通る＝登録（push 前に全角に直す）と作り直しの字がそろう
+    if isinstance(v, str):
+        return _HALF_KANA.sub(lambda m: __import__('unicodedata').normalize('NFKC', m.group(0)), v)
+    return v
+
+
 def build_one(p, today, genre_map, unknown):
+    """1公演＝1エントリ。載せられないときは (None, 理由)。半角カナは全角にして返す。"""
+    e, why = _build_one_raw(p, today, genre_map, unknown)
+    if e:
+        for k in ('name', 'artist', 'venue', 'dateLabel'):
+            if k in e:
+                e[k] = _zen(e[k])
+        for t in e.get('tickets') or []:
+            if 'type' in t:
+                t['type'] = _zen(t['type'])
+    return e, why
+
+
+def _build_one_raw(p, today, genre_map, unknown):
     """1公演＝1エントリ。載せられないときは (None, 理由)。"""
     name = full_name(p)
     if SELLER_SIDE.search(name):

@@ -30,8 +30,11 @@ try:
     run(['tools/fill_venue_from_slots.py', '--apply'], 2)  # 11/17〜 鍵は prepush が持っている＝--lock を付けない（入れ子にしない）
     run(['tools/fix_stale_rep_link.py', '--apply'], 2)  # 11/20〜 大きいリンクが締切の過ぎた枠だけを指す（抜き打ち 44612）
     run(['tools/fix_stale_rep_link.py'], 2)            # 残れば止める
+    run(['tools/fix_halfwidth_kana.py', '--apply'], 3)  # 11/30〜 半角カナを全角に（57155 千原ジュニア「ｽｰﾊﾟｰVIP席」・183件）＝ヒールで戻る分も毎回
     run(['tools/fold_parts.py', '--check'], 3)
     run(['tools/gate_fields.py'], 2)
+    run(['tools/gate_dup_cards.py'], 4)        # 11/29〜 欄が全部同じカード（二重登録）＝出たらあとの id を外す（報告だけ・push は止めない）
+    run(['tools/gate_today_started.py'], 4)    # 11/29〜 発売時刻を過ぎたのに締切の無いぴあ・e+ の枠（37764 在日ファンク）
     run(['tools/gate_badge_render.py', '--today', days], 4)
     run(['tools/check_order.js'], 4, node=True)
     run(['tools/check_zero_badge.js'], 3, node=True)
