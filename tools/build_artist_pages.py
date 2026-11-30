@@ -523,8 +523,11 @@ def rest_ok(r):
 def rest_html(num, r, today, stamp):
     """買える枠が無くなった組のページ（10/31）＝いま受付中なし＋最後に載せた公演（終わった印）＋トップ・一覧・同じジャンルへ"""
     name = r["name"]
-    title = f"{name} チケット発売日・次の発売情報 | OSHINAVI"
-    desc = (f"{name}のチケット情報（{today.month}/{today.day}確認）。いま受付中のチケットはありません。"
+    # 🆕2026-11-30 数字の日報の試し＝「大瀧沙羅 イベント」で表示 490・押されたの 0.4%（artist/879＝受付中なしのページ）。
+    #   探しに来る言葉は「〇〇 イベント」なのに題は「チケット発売日」だけ＝題と説明の頭に「イベント・ライブ」を足す。
+    #   12/7 に Search Console で受付中なしのページの CTR を前の7日と比べる（tmp/tiktok/trials.md）
+    title = f"{name} イベント・ライブのチケット発売日｜次の発売情報 | OSHINAVI"
+    desc = (f"{name}のイベント・ライブのチケット情報（{today.month}/{today.day}確認）。いま受付中のチケットはありません。"
             "次の先行・一般発売が売り場に出たら、このページに発売日と売り場へのリンクを載せます。")
     qname = re.sub(r"^ミュージカル|[『』]", "", name) if "『" in name else name
     q = html.escape(f"https://oshinavi.jp/?q={qname}", quote=True)
