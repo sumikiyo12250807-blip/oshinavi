@@ -141,6 +141,14 @@ def artist_grow(old, new, name):
     （手で直した名前・並べ替えは巻き戻さない＝含まれない名前が1つでもあれば触らない）。公演名に倒れた出演者（＝old が公演名）も差し替える。"""
     if not new or new == name:
         return None
+    # 🆕2026-11-30 抜き打ちの根っこ（fany_artist_grow の下見）＝売り場の出演の欄が部ごとに同じ名前をくり返す
+    #   （23492 ケビンス…・40947 オニイチャン…）＝2回目からは落とす（gate_fields I の「名前の二重」にしない）
+    _seen, _u = set(), []
+    for x in new.split('／'):
+        if x.strip() and x.strip() not in _seen:
+            _seen.add(x.strip())
+            _u.append(x)
+    new = '／'.join(_u)
     on, nn = _names(old), _names(new)
     _k = lambda s: re.sub(r'[\s　]', '', s)
     if old == name:
@@ -370,6 +378,8 @@ def _selftest():
     check('🆕11/26 空白なしで続く別の名前は含むと見ない', artist_grow('中田', '中田カウス／月亭八方', 'n') is None)
     check('公演名に倒れていたら差し替え', artist_grow('ルミネ', 'A／B', 'ルミネ') == 'A／B')
     check('作り直しも公演名なら触らない', artist_grow('A', 'ルミネ', 'ルミネ') is None)
+    check('🆕11/30 くり返しの名前は1回に', artist_grow('A／B', 'A／B／C／A／C', 'n') == 'A／B／C')
+    check('🆕11/30 くり返しを落として同じ数なら触らない', artist_grow('A／B', 'A／B／A', 'n') is None)
     print('selftest %s' % ('OK' if ok else 'NG'))
     return 0 if ok else 1
 
