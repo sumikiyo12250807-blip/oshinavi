@@ -6,8 +6,9 @@ os.chdir('C:/Users/user/oshinavi')
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
 D = 'tmp/x1130/'
 LK = 'tmp/x1112/index.lock'
-IDS = '59002,60588'
-log = io.open(D + 'eve_heal30.txt', 'w', encoding='utf-8')
+IDS = sys.argv[1] if len(sys.argv) > 1 else '59002,60588'
+TAG = sys.argv[2] if len(sys.argv) > 2 else ''
+log = io.open(D + 'eve_heal30%s.txt' % TAG, 'w', encoding='utf-8')
 def W(m):
     log.write(time.strftime('%H:%M:%S ') + m + '\n'); log.flush()
 def run(a):
@@ -42,7 +43,7 @@ cr = s.count('\r\r\n')
 W('CRCRLF %d HEAD比べ %s 描画 %s' % (cr, ok, '描画失敗0' in r))
 if ok and cr == 0 and '描画失敗0' in r:
     io.open(D + 'msg_eve_heal30.txt', 'w', encoding='utf-8').write(
-        '11/30 夜（commit だけ・朝の push）：push 前の番人 gate_today_started の 18:00 発売の締切なし＝59002 天皇杯 全日本バスケ ファイナルラウンド 3枠・60588 私立ナルちゃんch_2学園 配信を heal --ids（HEAD比べ・compact）\n\n'
+        '11/30 夜（commit だけ・朝の push）：番人 gate_today_started の 18:00 発売の締切なし＝%s を heal --ids（HEAD比べ・compact）\n\n' % IDS +
         'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01FQDm48dAXPgAGoNjRP5MVi\n')
     c = run(['tmp/x1112/commit.py', D + 'msg_eve_heal30.txt', 'index.html', D + 'eve_heal30.py'])
 else:
