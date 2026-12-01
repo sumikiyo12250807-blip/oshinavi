@@ -14,14 +14,16 @@ out = io.open(D + 'fc_apply_%s.txt' % tag, 'w', encoding='utf-8')
 def w(s):
     out.write(s + '\n'); out.flush()
 A = json.load(io.open(D + '%s.json' % tag, encoding='utf-8'))
-V = {v['url'].rstrip('/'): v for v in json.load(io.open(D + 'verify_%s.json' % tag, encoding='utf-8'))}
+VL = json.load(io.open(D + 'verify_%s.json' % tag, encoding='utf-8'))
+base = lambda u: u.split('#')[0].rstrip('/')
 def key_sh(L):
     return sorted((s['date'], s['venue'].replace(' ', ''), s['pref']) for s in L)
 def key_w(L):
     return sorted((x['start'], x['end']) for x in L)
 ok = []
 for t in A:
-    v = V.get(t['url'].rstrip('/'))
+    cand = [v for v in VL if base(v['url']) == base(t['url'])]
+    v = next((v for v in cand if key_sh(v.get('shows') or []) == key_sh(t['shows'])), cand[0] if cand else None)
     if not v:
         w('✗ 読み直しなし %s' % t['name']); continue
     a1, b1 = key_sh(t['shows']), key_sh(v.get('shows') or [])
