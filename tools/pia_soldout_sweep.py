@@ -199,7 +199,9 @@ def main():
         rep.flush()
     rep.write('\n')
     marked, ended, unread, cancelled = [], [], [], []
-    CANCEL = re.compile(r'公演は中止|公演中止|開催中止|中止になりました')
+    # 🆕12/1 夜 すちこ「他に中止がないか見回って」＝672 The Novembers 東京 12/2 が「この公演は延期になりました」なのに 12/1 まで買える形で出ていた
+    #   ＝延期もその日の公演は無い＝同じく枠を外す（振替日は売り場に新しく出た時に取りこぼしとして拾う・推測で日付を作らない）
+    CANCEL = re.compile(r'公演は中止|公演中止|開催中止|中止になりました|延期になりました|公演延期|開催延期')
     cache = {}
     for i, pre, d in stale:
         e = by.get(i)
@@ -298,7 +300,7 @@ def main():
     rep.write(f'## 売り切れの印を付けた {len(marked)}枠{"" if apply else "（下見）"}\n')
     for i, ty in marked:
         rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{ty}\n')
-    rep.write(f'\n## 🚫 公演中止＝枠を外した {len(cancelled)}枠（カードごと外した {len(dropped_cards)}件）{"" if apply else "（下見）"}\n')
+    rep.write(f'\n## 🚫 公演中止・延期＝枠を外した {len(cancelled)}枠（カードごと外した {len(dropped_cards)}件）{"" if apply else "（下見）"}\n')
     for i, ty, u in cancelled:
         rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{ty}｜{u}\n')
     rep.write(f'\n## 買える枠に無いが売り切れではない（触らない） {len(ended)}枠\n')
