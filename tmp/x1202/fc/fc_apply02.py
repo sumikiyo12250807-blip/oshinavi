@@ -23,6 +23,14 @@ def key_sh(L):
     return sorted((s['date'], s['venue'].replace(' ', ''), s['pref']) for s in L)
 def key_w(L):
     return sorted((x['start'], x['end']) for x in L)
+for _v in VL:   # 🆕12/2 読み直しで県が「記載なし」（ページに県が書いていない会場）は、日付と会場の一致で見る＝こちらの県を写す
+    for _s in _v.get('shows') or []:
+        if _s.get('pref') in ('記載なし', '', None):
+            _m = [s for t in A for s in t['shows'] if s['date'] == _s['date'] and s['venue'].replace(' ', '') == _s['venue'].replace(' ', '')]
+            if _m:
+                _s['pref'] = _m[0]['pref']
+if tag == 'N1new':   # ACID ANDROID の cosmos はページにファンクラブと書いていない＝入れない
+    A = [t for t in A if 'ACID' not in t['artist']]
 ok = []
 for t in A:
     cand = [v for v in VL if base(v['url']) == base(t['url'])]
