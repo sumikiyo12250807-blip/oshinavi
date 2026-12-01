@@ -74,12 +74,14 @@ def cast_missing(ev, urls):
     ［メンバー］4人＋［ゲスト］ミッキー吉野、カードはグループ名だけ／11/30 26894 尾崎亜美の［共演］2人と同じ型。
     pia_cast は登録の時しか読まれず、登録済みは公演名のままの分（refetch_artist）しか取り直していなかった）。"""
     art = _cast_key(ev.get('artist')) + '|' + _cast_key(ev.get('name'))
-    out = []
+    out, seen = [], set()
     for u in urls:
         for x in CAST.get(u) or []:
             k = _cast_key(x)
-            if len(k) < 2 or k in art or x in out:
+            # 🆕12/1 夜 同じ人が楽器の括弧違いで3回入った（id28「辻彩奈(vl)／辻彩奈／辻彩奈(Vn)」）＝括弧を外した名前で1回だけ
+            if len(k) < 2 or k in art or k in seen:
                 continue
+            seen.add(k)
             out.append(x)
     return out
 
@@ -95,7 +97,8 @@ def pia_buyable(urls):
         except Exception as ex:
             errs.append((u, str(ex)[:60])); continue
         try:
-            CAST[u] = bpe.pia_cast(h)
+            # 🆕12/1 夜 お気に入り欄（fav）には原作者・作曲家も入る（id2239 ルイス・キャロル・id1999 チャイコフスキー）＝見直しで足すのは札付きの出演の欄だけ
+            CAST[u] = bpe.pia_cast(h, fav=False)
         except Exception:
             CAST[u] = []
         # eventCd無効化/差し替え=「ご確認ください」エラーページ。0カードと区別して大声で出す

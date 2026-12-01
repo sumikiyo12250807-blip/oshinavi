@@ -927,7 +927,7 @@ def pia_fav_artists(h):
 PIA_FAV_MAX = 3   # 🆕11/2夜 すちこ「いいわ　それで」＝お気に入り欄を使うのは3人くらいまで（サーキット・14人並ぶ会は全員出るか確かめられない）
 
 
-def pia_cast(h):
+def pia_cast(h, fav=True):
     """公演ページの「出演者など」欄から舞台に立つ人を読む（2026-10-26 抜き打ち＝出演者の欄が公演名のまま）。
     「［作］井上ひさし ［演出］ふじたあさや ［出演］中西和久」→ ['中西和久']（作る人の札は入れない）
     「［指揮］尾高忠明 ［出演］田中玲奈(フルート) ［演奏］大阪フィル」→ 3人（🆕11/4 指揮・演奏も読む）
@@ -944,7 +944,8 @@ def pia_cast(h):
                 if x not in out:
                     out.append(x)
     # お気に入り欄が3人までなら、欄に無い名前を前に足す（「［伴奏］小島さやか」だけの欄で主役の秋川雅史が落ちる型・45525）
-    fav = pia_fav_artists(h)
+    # 🆕12/1 夜 fav=False＝お気に入り欄を使わない（reconcile_pia の見直しで足す時＝原作者・作曲家が入るため）
+    fav = pia_fav_artists(h) if fav else []
     if 1 <= len(fav) <= PIA_FAV_MAX:
         _k = lambda s: re.sub(r'[\s　]|\([^()]*\)|（[^（）]*）', '', s)
         have = {_k(x) for x in out}
