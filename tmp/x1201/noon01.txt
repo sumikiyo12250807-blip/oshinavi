@@ -23,3 +23,18 @@
 17:40:05 === tools/compact_events.py --apply rc 0
 17:40:58 === tools/gate_badge_render.js rc 0
 17:40:58 画面の番人 eplus 描画失敗0
+17:41:22 === tmp/x1112/commit.py tmp/x1201/msg_noon01e.txt tmp/x1201/noon01.txt rc 0
+17:41:22 ぴあの見直し 組1 始め
+18:41:34 === tools/pia_soldout_sweep.py --group 1 --apply --resume rc 0
+18:41:34 組1 取りこぼし 51件
+18:45:45 === tools/heal_stale_deadlines.py --ids 615,1273,2159,2203,2239,2498,2990,3187,3406,3492,3732, rc 0
+18:45:47 === tools/heal_stale_deadlines.py --apply --ids 615,1273,2159,2203,2239,2498,2990,3187,3406,34 rc 0
+18:45:47 sweep 止まった 15：['1273', '2159', '2239', '2990', '5043', '5212', '5371', '5400', '5459', '7296', '7845', '36751', '43002', '45468', '60346']
+18:45:50 === tools/heal_union_stale.py --ids-src --apply rc 0
+18:45:54 === tmp/heal_head_compare_1805.py rc 0
+18:45:54 組 HEAD比べ 枠が消えたエントリ 0件（全 19532件中）
+18:45:57 === tools/compact_events.py --apply rc 0
+18:49:18 === tools/reconcile_pia.py --ids 615,1273,2159,2203,2239,2498,2990,3187,3406,3492,3732,4249,50 rc 0
+18:49:18 組 照合し直し OK 41 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 7 / ❌FETCH 0 / ❌QC 0
+18:49:31 === tools/gate_badge_render.js rc 0
+18:49:31 画面の番人 sweep 描画失敗0
