@@ -198,7 +198,8 @@ def main():
         rep.write(f'- {datetime.datetime.now():%H:%M} 照合 {min(k + 150, len(ids))}/{len(ids)}  STALE {len(stale)} MISSING {len(missing)} 混雑 {len(fetch_ng)}\n')
         rep.flush()
     rep.write('\n')
-    marked, ended, unread = [], [], []
+    marked, ended, unread, cancelled = [], [], [], []
+    CANCEL = re.compile(r'公演は中止|公演中止|開催中止|中止になりました')
     cache = {}
     for i, pre, d in stale:
         e = by.get(i)
@@ -232,7 +233,12 @@ def main():
         _same = [r for r in hit if _kind and _nk((r.get('title') or '').split('／')[0]) == _kind]
         if _same:
             hit = _same
-        if hit and all(SOLD.search(r.get('statustext') or '') for r in hit if r.get('state') == '受付終了') \
+        # 🆕2026-12-01 お問い合わせ（主催）6730 ふたりの巨匠＝ぴあは 10/11 から「この公演は中止になりました」なのに、下の「触らない」に入れて
+        #   毎回の記録に出すだけで、11/30 まで「販売中・本日締切」で載せていた（7674 CAT POWER 大阪・3891 THE MODS 福岡も同じ）
+        #   ＝その回の行が全部「中止」なら公演中止＝その枠を外す（枠が残らないカードはカードごと外して logs/removed に直URL）
+        if hit and all(CANCEL.search(r.get('statustext') or '') for r in hit):
+            cancelled.append((i, t['type'], url))
+        elif hit and all(SOLD.search(r.get('statustext') or '') for r in hit if r.get('state') == '受付終了') \
                 and any(SOLD.search(r.get('statustext') or '') for r in hit) and not any(r.get('state') in ('受付中', '発売前') for r in hit):
             marked.append((i, t['type']))
         else:
@@ -248,7 +254,8 @@ def main():
     # 🆕12/1 出演者を足すのは、ぴあの欄から読めた名前が10人までの時だけ（寄席の31人のような長い欄は足さずに報告＝11/2夜「3人くらいまで」はお気に入り欄の話）
     cast_add = [(i, n) for i, n in cast if 1 <= len(n) <= 10]
     cast_long = [(i, n) for i, n in cast if len(n) > 10]
-    if apply and (marked or cast_add):
+    dropped_cards = []
+    if apply and (marked or cast_add or cancelled):
         # 🚨照合に何時間もかかる＝そのあいだに他の道具が index.html を書く。最初に読んだ E を書き戻すと上書きになるので、
         #   書く直前に読み直して、印だけを当てる
         text, st, end, E = load()
@@ -266,6 +273,19 @@ def main():
                 add = [x for x in n if x not in have]
                 if add:
                     e2['artist'] = have + '／' + '／'.join(add)
+        for i, ty, u in cancelled:
+            e2 = by2.get(i)
+            if not e2:
+                continue
+            e2['tickets'] = [t for t in e2.get('tickets') or [] if t.get('type') != ty]
+            if not e2['tickets']:
+                dropped_cards.append((i, e2.get('name') or '', e2.get('dateLabel') or '', u))
+        if dropped_cards:
+            gone = {i for i, *_ in dropped_cards}
+            E[:] = [e for e in E if e['id'] not in gone]
+            with io.open(f'logs/removed_{today}.md', 'a', encoding='utf-8') as lf:
+                for i, nm, dl, u in dropped_cards:
+                    lf.write(f'- id={i} {nm} ／ {dl}＝公演中止（ぴあ「この公演は中止になりました」・pia_soldout_sweep）\n  - {u}\n')
         save(text, st, end, E)
     rep.write(f'## 出演者の欄に足した {len(cast_add)}件{"" if apply else "（下見）"}\n')
     for i, n in cast_add:
@@ -278,6 +298,9 @@ def main():
     rep.write(f'## 売り切れの印を付けた {len(marked)}枠{"" if apply else "（下見）"}\n')
     for i, ty in marked:
         rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{ty}\n')
+    rep.write(f'\n## 🚫 公演中止＝枠を外した {len(cancelled)}枠（カードごと外した {len(dropped_cards)}件）{"" if apply else "（下見）"}\n')
+    for i, ty, u in cancelled:
+        rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{ty}｜{u}\n')
     rep.write(f'\n## 買える枠に無いが売り切れではない（触らない） {len(ended)}枠\n')
     for i, ty, why in ended:
         rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{ty}｜ぴあ：{why}\n')

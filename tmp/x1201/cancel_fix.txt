@@ -1,0 +1,25 @@
+=== tools/pia_soldout_sweep.py --ids 7674,3891 --apply rc=0
+照合 2/2  STALE 1 MISSING 0
+=== 照合 2件 / 売り切れの印 0 / 売り切れ以外 0 / 取りこぼし 0 / 読めず 0 → logs/pia_sweep_2026-12-01.md ===
+
+
+=== tools/compact_events.py --apply rc=0
+index.html：19531件  31.38MB → 25.77MB（-5.61MB）
+書いた
+
+
+ 公演中止＝枠を外した 1枠（カードごと外した 0件）
+- id7674 CAT POWER｜一般発売（大阪 12/17公演）〜12/8 23:59｜https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670631
+=== tmp/heal_head_compare_1805.py rc=0
+id7674  CAT POWER ｜2枠→1枠
+   - 一般発売（大阪 12/17公演）〜12/8 23:59 ｜
+
+枠が消えたエントリ 1件（全 19531件中）
+
+
+=== tools/gate_badge_render.js rc=0
+今日=2026-12-01 00:00：カード19531件・枠32314（売切表示7229・時刻付き23703）・A違反0・B0・C0・描画失敗0（7.4秒）
+今日=2026-12-01 23:59：カード19531件・枠32314（売切表示7229・時刻付き23539）・A違反0・B0・C0・描画失敗0（6.8秒）
+
+
+CRCRLF 0
