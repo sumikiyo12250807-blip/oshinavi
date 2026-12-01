@@ -93,7 +93,8 @@ def main():
         #   カードはロングコートダディ1組のまま。heal_fany --artist（増えた時だけ差し替え）が毎日の流れに入っていなかった
         #   ＝その日か前の日に引いた FANY の一覧があれば、鍵の中で heal_fany --apply --artist（枠の作り直し＋増えた出演者）
         import glob
-        src = [p for p in sorted(glob.glob(os.path.join(R, 'tmp', 'fany_1[0-9][0-9][0-9].json')), key=os.path.getmtime)
+        # 🆕12/1 夜通しの一覧は fany_1130n.json（末尾に n）＝数字4つだけの形で探して「一覧が無い」と止まった（12/1 の回）
+        src = [p for p in sorted(glob.glob(os.path.join(R, 'tmp', 'fany_1[0-9][0-9][0-9]*.json')), key=os.path.getmtime)
                if time.time() - os.path.getmtime(p) < 36 * 3600]
         if src:
             fd = None
@@ -114,6 +115,8 @@ def main():
         else:
             out.write('36時間以内の FANY の一覧が無い＝heal_fany は回していない（朝の fany の収集が止まった日）\n')
         run(out, ['tools/fany_mark_soldout.py', '--apply'])
+        # 🆕12/1 fany_mark_soldout は EVENTS を字下げで書き戻す（31MB に戻っていた）＝詰め直す
+        run(out, ['tools/compact_events.py', '--apply'])
         out.write(io.open(os.path.join(R, 'tmp', 'fany_soldout_report.txt'), encoding='utf-8').read()[-1500:] + '\n')
     out.close()
     io.open(os.path.join(R, '.claude', 'state', 'vendor_sweep_%s.txt' % today.replace('-', '')), 'w', encoding='utf-8').write(

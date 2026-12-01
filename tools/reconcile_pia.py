@@ -28,7 +28,7 @@ build_pia_entries.py の parse_cards/parse_when/mdbadge を再利用するので
 朝ルーチン&新着レビュー前&push直前に通すのが運用ルール
 (memory: feedback_harvest_status_by_class / feedback_deadline_extended_after_register / feedback_zero_error_pipeline)。
 """
-import re, sys, json, time, datetime, importlib.util
+import re, sys, json, time, datetime, importlib.util, unicodedata
 
 # build_pia_entries は import時に sys.stdout をUTF-8でラップする。二重ラップを避けるため
 # 自前ではラップせず、bpe を読み込んで stdout 設定を一本化する。
@@ -62,6 +62,28 @@ def pia_urls(ev):
             urls.append(u)
     return urls
 
+CAST = {}   # 🆕2026-12-01 ぴあのページの出演者（URL → [名前]）＝cast_missing で登録の出演者の欄と比べる
+
+
+def _cast_key(s):
+    return re.sub(r'[\s　・･\.。/／&＆\-‐ー〜~]|\([^()]*\)|（[^（）]*）', '', unicodedata.normalize('NFKC', s or '')).lower()
+
+
+def cast_missing(ev, urls):
+    """ぴあの出演者の欄にあって、登録の artist に無い名前（🆕2026-12-01 抜き打ち 1614 ザ・ワイルドワンズ＝ぴあは
+    ［メンバー］4人＋［ゲスト］ミッキー吉野、カードはグループ名だけ／11/30 26894 尾崎亜美の［共演］2人と同じ型。
+    pia_cast は登録の時しか読まれず、登録済みは公演名のままの分（refetch_artist）しか取り直していなかった）。"""
+    art = _cast_key(ev.get('artist')) + '|' + _cast_key(ev.get('name'))
+    out = []
+    for u in urls:
+        for x in CAST.get(u) or []:
+            k = _cast_key(x)
+            if len(k) < 2 or k in art or x in out:
+                continue
+            out.append(x)
+    return out
+
+
 def pia_buyable(urls):
     """ぴあURL群から買える枠を機械抽出 → [dict(iso,sd,suf,title,state,prefs,perfdate,perf_end)]。
     解析不能はdropsに。"""
@@ -72,6 +94,10 @@ def pia_buyable(urls):
             h = bpe.fetch(u)
         except Exception as ex:
             errs.append((u, str(ex)[:60])); continue
+        try:
+            CAST[u] = bpe.pia_cast(h)
+        except Exception:
+            CAST[u] = []
         # eventCd無効化/差し替え=「ご確認ください」エラーページ。0カードと区別して大声で出す
         # (2026-06-30 風輪のurlが朝有効→無効化。静かに0枠になり取りこぼす穴を塞ぐ)。
         if bpe.is_error_page(h):
@@ -106,7 +132,8 @@ def pia_buyable(urls):
     return buyable, drops, errs
 
 
-_REG_PERF = re.compile(r'（([^（）]*?)\s*(?:R9年\s*)?(\d{1,2})/(\d{1,2})(?:〜(?:R9年\s*)?(\d{1,2})/(\d{1,2}))?[^（）]*公演）')
+_REG_PERF = re.compile(r'（([^（）]*?)\s*(?:R\d+年\s*)?(\d{1,2})/(\d{1,2})(?:〜(?:R\d+年\s*)?(\d{1,2})/(\d{1,2}))?[^（）]*公演）')
+# 🆕2026-11-28 夕方：R9年 しか読まず「（神奈川 R10年 1/22公演）」の県が「神奈川 R10年」になり MISSING/STALE の対で鳴った（55900 京響・名曲全集 ほか4件）
 
 
 def slot_match(t, b):
@@ -143,6 +170,9 @@ def _slot_match_selftest():
     b_rng = {'iso': '2026-12-23', 'prefs': ['東京'], 'perfdate': '2026-12-28', 'perf_end': '2027-01-04'}
     assert slot_match({'date': '2026-12-23', 'type': '一般発売（東京 R9年 1/2公演）'}, b_rng)
     assert not slot_match({'date': '2026-12-23', 'type': '一般発売（東京 R9年 1/10公演）'}, b_rng)
+    b_r10 = {'iso': '2027-06-08', 'prefs': ['神奈川'], 'perfdate': '2028-01-22', 'perf_end': '2028-01-22'}
+    assert slot_match({'date': '2027-06-08', 'type': '一般発売（神奈川 R10年 1/22公演）6/8 10:00発売'}, b_r10)
+    assert not slot_match({'date': '2027-06-08', 'type': '一般発売（神奈川 R10年 1/23公演）6/8 10:00発売'}, b_r10)
 
 
 _slot_match_selftest()
@@ -408,6 +438,7 @@ def main():
     print(f'=== reconcile_pia (today={TODAY}) 対象{len(targets)}件 ===\n')
     n_missing = n_drop = n_stale = n_err = n_ok = 0
     n_retried = n_rescued = 0     # 0枠リトライの発動回数／それで生き返った件数
+    n_cast = 0                    # 🆕12/1 出演者の欄に無い名前があるエントリ
     qc_fail = []          # (id, code, detail)
     stat = {}             # 照合カバレッジ（checked/skip/badge/eplus）
     for ev in targets:
@@ -476,8 +507,15 @@ def main():
                 print(f'✅ id={ev["id"]} {ev.get("artist","")[:24]} | 登録{len(reg)}=ぴあ{len(buyable)} 一致'
                       + (f' ／ ぴあ外{n_other}枠は対象外' if n_other else '')
                   + (f' ／ 売り切れ{n_soldout}枠は対象外' if n_soldout else ''))
+        cm = cast_missing(ev, urls)
+        if cm:
+            # 🆕2026-12-01 出演者の網（pia_soldout_sweep がこの行を読んで足す）。枠の照合の結果（終了コード）には入れない
+            print(f'🟠CAST id={ev["id"]} 出演者の欄に無い: ' + ' / '.join(cm))
+            n_cast += 1
     print(f'\n=== 集計: OK {n_ok} / 🚨MISSING {n_missing} / ⚠️DROP {n_drop} / 💤STALE {n_stale} / '
           f'❌FETCH {n_err} / ❌QC {len(qc_fail)} ===')
+    if n_cast:
+        print(f'=== 🟠CAST 出演者の欄に無い名前があるエントリ {n_cast}件（pia_soldout_sweep --apply が足す） ===')
     # カバレッジ＝「QC 0」が“全部見て問題なし”なのか“そもそも見ていない”のかを必ず区別する。
     ck, sk, bd, ep = stat.get('checked', 0), stat.get('skip', 0), stat.get('badge', 0), stat.get('eplus', 0)
     tot = ck + sk + bd + ep

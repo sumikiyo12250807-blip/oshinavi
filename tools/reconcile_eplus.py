@@ -17,6 +17,13 @@
 import json, re, sys, datetime, html as H
 sys.path.insert(0, 'tools')
 from eplus_harvest import fetch, parse_ld
+from eplus_fill_performers import performers as _performers   # 🆕12/1 (p) 出演欄
+import unicodedata
+
+
+def _cast_key(s):
+    """名前の比べ方（reconcile_pia と同じ）＝空白・中黒・括弧の中を落とし、全角半角をそろえる"""
+    return re.sub(r'[\s　・･\.。/／&＆\-‐ー〜~]|\([^()]*\)|（[^（）]*）', '', unicodedata.normalize('NFKC', s or '')).lower()
 
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -134,6 +141,7 @@ def main():
         print('対象を指定して: --new / --ids a,b / --all / --third'); return 2
 
     fails = []          # (id, ti, code, detail, url)
+    cast_miss = []      # 🆕12/1 (p) 出演欄にあって登録に無い名前
     cache = {}
     gone404 = set()
     n_tk = 0
@@ -327,6 +335,30 @@ def main():
                 hit = any((t.get('startDate') == b['sd'].isoformat()) or (t.get('date') == b['ed'].isoformat()) for t in mine)
                 if not hit:
                     fails.append((e['id'], -1, 'm-未登録窓', f"実頁の{b['status']}窓 {b['sd']} {b['st']}〜{b['ed']} {b['et']} が登録に無い", u))
+        # (p) 🆕2026-12-01 抜き打ち 54240 アンセットシス＝e+ の「出演 アンセットシス(山中惇史、高橋優介)」なのに、
+        #   カードの出演者は e+ のアーティストのリンクの名前「176」だけ。登録の時に読む出演欄（eplus_fill_performers）を、
+        #   登録済みは一度も読み直していなかった（ぴあの 1614 ワイルドワンズと同じ型）。枠の FAIL には入れず別に書き出す
+        _art = _cast_key(e.get('artist')) + '|' + _cast_key(e.get('name'))
+        _miss = []
+        for u in dict.fromkeys(uu for _, _, uu in rows):
+            if not cache.get(u):
+                continue
+            try:
+                _ps = _performers(cache[u])
+            except Exception:
+                _ps = []
+            for p in _ps:
+                for x in re.split(r'[（(、，,)）]', p):
+                    x = x.strip()
+                    k = _cast_key(x)
+                    # 「高本一郎 リュート」＝名前のあとに楽器・役が付く形は、最初の語でも比べる（55409 で既に足した3人が鳴った）
+                    k1 = _cast_key(x.split()[0]) if x.split() else ''
+                    if len(k1) >= 2 and k1 in _art:
+                        continue
+                    if len(k) >= 2 and k not in _art and x not in _miss:
+                        _miss.append(x)
+        if _miss:
+            cast_miss.append({'id': e['id'], 'names': _miss})
 
     # レポート（ASCII/日付のみ・日本語は出さない＝化けない）
     # 🆕2026-10-15 --all を回した印（朝の番人 shift_guard が見る＝宮ロック後夜祭の締切ズレが9日間放置された再発防止）
@@ -341,6 +373,13 @@ def main():
         except Exception:
             pass
     print(f"=== reconcile_eplus (today={TODAY}) 対象{len(targ)}エントリ / e+チケット{n_tk}枠 ===")
+    if cast_miss:
+        import os as _os
+        json.dump(cast_miss, open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'tmp', 'eplus_cast_missing.json'),
+                                  'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print(f"🟠CAST 出演欄にあって登録の出演者に無い名前 {len(cast_miss)}エントリ → tmp/eplus_cast_missing.json（tools/fix_cast_missing.py --apply が足す）")
+        for c in cast_miss[:30]:
+            print(f"  id{c['id']} " + ' / '.join(c['names']))
     if not fails:
         print("✅ FAIL 0 — 全チケットが実ページのLDと一致（機械検証済み）")
         return 0

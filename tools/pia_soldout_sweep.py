@@ -156,6 +156,7 @@ def main():
     missing = [tuple(x) for x in S['missing']]
     fetch_ng = list(S['fetch_ng'])
     qc = list(S.get('qc', []))
+    cast = [(i, list(n)) for i, n in S.get('cast', [])]
     rep = io.open(f'logs/pia_sweep_{today}.md', 'w', encoding='utf-8')
     rep.write(f'# ぴあの見直し {today}（組 {grp}・{len(ids)}件）\n\n## 途中経過\n')
     if S['done']:
@@ -169,6 +170,11 @@ def main():
                            text=True, encoding='utf-8', errors='replace', env=ENV)
         cur = None
         for line in (r.stdout or '').splitlines():
+            # 🆕2026-12-01 抜き打ち 1614 ザ・ワイルドワンズ（tmp/x1201/spot/rootcause.md）＝ぴあの出演者の欄にあって登録に無い名前
+            m = re.match(r'🟠CAST id=(\d+) 出演者の欄に無い: (.+)$', line)
+            if m:
+                cast.append((int(m.group(1)), m.group(2).split(' / ')))
+                continue
             m = re.match(r'\S+ id=(\d+) ', line)
             if m:
                 cur = int(m.group(1))
@@ -187,7 +193,7 @@ def main():
                 #   見直しが拾っていなかった（STALE と MISSING しか読まない）。取り直しの組に入れる
                 qc.append(cur)
         print(f'照合 {min(k + 150, len(ids))}/{len(ids)}  STALE {len(stale)} MISSING {len(missing)}', flush=True)
-        S.update(done=S['done'] + [k], stale=stale, missing=missing, fetch_ng=fetch_ng, qc=qc)
+        S.update(done=S['done'] + [k], stale=stale, missing=missing, fetch_ng=fetch_ng, qc=qc, cast=cast)
         json.dump(S, io.open(stp, 'w', encoding='utf-8'), ensure_ascii=False)
         rep.write(f'- {datetime.datetime.now():%H:%M} 照合 {min(k + 150, len(ids))}/{len(ids)}  STALE {len(stale)} MISSING {len(missing)} 混雑 {len(fetch_ng)}\n')
         rep.flush()
@@ -239,7 +245,10 @@ def main():
     for i in qc:
         if not any(x[0] == i for x in missing):
             missing.append((i, '❌QC 表示（締切・県・公演日）が実ページと違う（取り直し）'))
-    if apply and marked:
+    # 🆕12/1 出演者を足すのは、ぴあの欄から読めた名前が10人までの時だけ（寄席の31人のような長い欄は足さずに報告＝11/2夜「3人くらいまで」はお気に入り欄の話）
+    cast_add = [(i, n) for i, n in cast if 1 <= len(n) <= 10]
+    cast_long = [(i, n) for i, n in cast if len(n) > 10]
+    if apply and (marked or cast_add):
         # 🚨照合に何時間もかかる＝そのあいだに他の道具が index.html を書く。最初に読んだ E を書き戻すと上書きになるので、
         #   書く直前に読み直して、印だけを当てる
         text, st, end, E = load()
@@ -250,7 +259,22 @@ def main():
                     t['soldout'] = True
                     t['soldoutSince'] = today
                     break
+        for i, n in cast_add:
+            e2 = by2.get(i)
+            if e2 and e2.get('artist'):
+                have = e2['artist']
+                add = [x for x in n if x not in have]
+                if add:
+                    e2['artist'] = have + '／' + '／'.join(add)
         save(text, st, end, E)
+    rep.write(f'## 出演者の欄に足した {len(cast_add)}件{"" if apply else "（下見）"}\n')
+    for i, n in cast_add:
+        rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜' + '／'.join(n) + '\n')
+    if cast_long:
+        rep.write(f'\n## ぴあの出演者が10人より多い＝足していない {len(cast_long)}件\n')
+        for i, n in cast_long:
+            rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{len(n)}人\n')
+    rep.write('\n')
     rep.write(f'## 売り切れの印を付けた {len(marked)}枠{"" if apply else "（下見）"}\n')
     for i, ty in marked:
         rep.write(f'- id{i} {(by[i].get("name") or "")[:30]}｜{ty}\n')
