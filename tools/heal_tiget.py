@@ -63,7 +63,7 @@ def main():
     if a.ids:
         want = {int(x) for x in re.findall(r'\d+', a.ids)}
     else:
-        want = {int(x) for x in re.findall(r'🚨 id=(\d+)', io.open('tmp/gate_tiget_report.txt', encoding='utf-8').read())}
+        want = {int(x) for x in re.findall(r'(?:🚨|🔒) id=(\d+)', io.open('tmp/gate_tiget_report.txt', encoding='utf-8').read())}
 
     src = io.open('index.html', encoding='utf-8', newline='').read()
     m = re.search(r'(  const EVENTS = )(\[.*?\])(;)', src, re.S)
@@ -73,6 +73,7 @@ def main():
     done, empty, err = 0, [], []
     artist_fixed, name_changed, date_fixed = [], [], []
     gone_past = []
+    private_marked = []
     for e in events:
         if e['id'] not in want:
             continue
@@ -90,6 +91,27 @@ def main():
                 if 'このイベントはすでに終了しています' not in _h:
                     page_dates.append('9999-12-31')
             except Exception as ex:
+                # 🆕2026-12-02 抜き打ち 27767 試作品vol2＝主催者がページを非公開にした（403＋「非公開設定」）のに、
+                #   番人は「🔒非公開」と数えるだけで、登録済みのカードは「●予約〜12/5」を買えるように出したままだった（件数だけの網）。
+                #   ＝そのページの TIGET の枠に「販売終了」の印を付ける（消さない＝DELETE_GATE の弱いほう。公開に戻れば次の作り直しで外れる）
+                body = ''
+                try:
+                    raw = ex.read()
+                    if ex.headers.get('Content-Encoding') == 'gzip':
+                        import gzip
+                        raw = gzip.decompress(raw)
+                    body = raw.decode('utf-8', 'replace')
+                except Exception:
+                    pass
+                if getattr(ex, 'code', None) == 403 and '非公開設定' in body:
+                    for t in tickets:
+                        if f'tiget.net/events/{eid}' in (t.get('url') or '') and not t.get('saleEnded') \
+                                and (t.get('date') or '') >= a.today:
+                            t['soldout'] = True
+                            t['saleEnded'] = True
+                            t['saleEndedSince'] = a.today
+                            private_marked.append((e['id'], eid, t.get('type')))
+                    continue
                 err.append((e['id'], eid, str(ex)[:60]))
                 bad = True
                 continue
@@ -168,6 +190,9 @@ def main():
     rep.write('\n--- 🚨 売り場の公演日はもう過ぎた（カードは先の日付のまま）＝消す候補・売り場の生の文字を見てから消す ---\n')
     for i, cd, pd, nm in gone_past:
         rep.write('  id=%s %s ｜カード %s ⇔ 売り場 %s\n' % (i, (nm or '')[:40], cd, pd))
+    rep.write('\n--- 🔒 主催者がページを非公開にした＝TIGET の枠に「販売終了」の印を付けた ---\n')
+    for i, eid, ty in private_marked:
+        rep.write('  id=%s events/%s %s\n' % (i, eid, ty))
     rep.write('\n--- 売り場の公演名が変わった（触っていない・手で見る）---\n')
     for i, old, new in name_changed:
         rep.write('  id=%s %s → %s\n' % (i, (old or '')[:40], (new or '')[:60]))
@@ -177,8 +202,8 @@ def main():
     # 🆕11/23 売り場の公演名にメールアドレスが入っていることがある（16922）＝tmp/ は公開されるので伏せる
     _t = io.open(REPORT, encoding='utf-8').read()
     io.open(REPORT, 'w', encoding='utf-8').write(re.sub(r'[\w.+-]+[@＠][\w-]+(?:\.[\w-]+)+', '（メールアドレスは伏せた）', _t))
-    sys.stderr.write('heal_tiget: healed=%d empty=%d fetcherr=%d apply=%s -> %s\n'
-                     % (done, len(empty), len(err), a.apply, REPORT))
+    sys.stderr.write('heal_tiget: healed=%d empty=%d fetcherr=%d private_marked=%d apply=%s -> %s\n'
+                     % (done, len(empty), len(err), len(private_marked), a.apply, REPORT))
     if not a.apply:
         return
     nl = '\r\n' if '\r\n' in src else '\n'

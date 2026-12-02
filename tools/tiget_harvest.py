@@ -432,6 +432,20 @@ def parse_event(html, eid):
                 if pm2:
                     price = int(pm2.group(1).replace(',', ''))
                     name = name.replace(pm2.group(0), '').strip()
+                # 🆕2026-12-02 抜き打ち 51991 岡山謎解きフェスティバル＝3つめの形（C）：名前は帯（c-ordering-btn__band__name）にだけあり、
+                #   本体は B 形と同じ <span class='c-ordering-ticket-date'>2026年12月06日(日) 09:00開場</span> だが c-ordering-ticket-name が無い。
+                #   A 形として読んで券種ごとの日付を捨てていた＝【日曜】入場券（12/6）が「12/5公演」になり、カードの会期も 12/5 の1日だけ
+                #   （12/6 の朝に消える）。券種の日付の欄があれば、名前の欄が無くても日付・開場時刻・値段はそこから取る
+                db = re.search(r"c-ordering-ticket-date'>(.*?)</span>", tb, re.S)
+                if db:
+                    dt2 = unesc(strip_tags(db.group(1)))
+                    tdate = parse_jp_date(dt2)
+                    tm2 = re.search(r'(\d{1,2}):(\d{2})', dt2)
+                    ttime = '%d:%s' % (int(tm2.group(1)), tm2.group(2)) if tm2 else None
+                    if price is None:
+                        pb = re.search(r'c-ordering-ticket-price">\s*([0-9,]+)\s*円', tb)
+                        if pb:
+                            price = int(pb.group(1).replace(',', ''))
             periods = []
             for lm, vm in zip(re.finditer(r'purchase-period__label">(.*?)</div>', tb, re.S),
                               re.finditer(r'purchase-period__value">(.*?)</div>', tb, re.S)):
