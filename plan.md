@@ -9149,3 +9149,6 @@ EVENTS配列を丸ごと読み書きする道具（`merge_apply` / `mark_soldout
 - 夜に聞いた質問：①尾崎亜美 632・26894 ②ウルフムーン 41846 ③GA4 カスタムディメンション ④e+ 新カード候補 ⑤40496 部の時刻 ⑥先読み1日分にするか
 - 22:3x 動画できた＝tmp/video/matome1029o/out_x.mp4（1:36・7.86MB・点検済み）・試し見 https://claude.ai/artifact/WccNtsu2s3eGQUiR4gUYo9 ＝すちこの OK 待ち（OK 後に④へ返信で付ける・TikTok はすちこが手で）
 - 23:0x 第2版（すちこ「リズムがあってない」「9種類は1回ずつ」）＝拍は grid_beats2（キックの当たり 0.94→4.03）・9着1回ずつ8〜9秒ごと。同じ試し見リンクを差し替え＝OK 待ち
+
+- 12/3 02:13 夜通しの道すじ（night_chain02）全部おわり：ぴあ未登録 42件・TicketDive 82件・FANY を新着へ、県の写し 33件。カード 19,493／新着 493。未公開の commit 5本（朝の push で出す）。鍵なし。
+  - 朝にやること：新着 493 の番人→振り分け、CoRich（すちこが `! python tmp/x1202/collect/corich_go.py`・先に index.html の重さを見る）、gate の残り（V 21・枠0 334・並び 4・迷う 227組）、noon02b の MISSING 2／QC 2、12/3 の朝の目覚ましを足す。
