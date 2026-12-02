@@ -32,6 +32,8 @@ try:
     run(['tools/fix_stale_rep_link.py'], 2)            # 残れば止める
     run(['tools/fix_halfwidth_kana.py', '--apply'], 3)  # 11/30〜 半角カナを全角に（57155 千原ジュニア「ｽｰﾊﾟｰVIP席」・183件）＝ヒールで戻る分も毎回
     run(['tools/fill_genre_keywords.py', '--apply', '--nolock'], 3)  # 12/2〜 公演名でジャンルが決まる分（怪談・ミュージカル・フェス・ディナーショー…）は札のままでもそのジャンルにも出す（すちこ「全部怪談にちゃんとカテゴリ仕分けて」「ジャンル分け全部ちゃんと見て」）
+    run(['tools/merge_cross_vendor.py', '--apply', '--nolock'], 3)  # 12/2〜 同じ公演の別売り場の2枚を1枚に（確実な1対1だけ・すちこ「同じカードがないか確認するための仕組みをルーチンの中に作って」）
+    run(['tools/gate_cross_vendor_dup.py'], 4)  # 12/2〜 迷う組（第1部/第2部・名前の違い）は報告だけ＝夜のお疲れ様で見る
     run(['tools/fold_parts.py', '--check'], 3)
     run(['tools/gate_fields.py'], 2)
     run(['tools/gate_dup_cards.py'], 4)        # 11/29〜 欄が全部同じカード（二重登録）＝出たらあとの id を外す（報告だけ・push は止めない）
