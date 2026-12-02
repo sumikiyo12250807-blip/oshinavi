@@ -3,7 +3,7 @@
 #  起きていたこと＝怪談のカード 47件のうち kaidan は1件だけ。売り場の札（トークショー 26・お笑い 12 など）のままで、怪談のボタンを押しても出なかった
 #  直し方＝memory feedback_genre_both_when_unclear（売り場の札を主のまま・中身のジャンルを extraGenres に足す）
 #  対象＝名前か出演に「怪談」「怪異」がある・主が kaidan でない・新着（new）でない。「ホラー」だけの名前（アイドルのグループ名・展示）は入れない
-#  使い方：python tools/fill_kaidan_genre.py（見るだけ）／ --apply（鍵の中で書く）。push の前の段に入れる
+#  使い方：python tools/fill_kaidan_genre.py（見るだけ）／ --apply（鍵の中で書く）／ --apply --nolock（tmp/x1121/prepush.py の中＝鍵は prepush が持つ）
 import io, os, re, sys, time
 sys.stdout.reconfigure(encoding='utf-8')
 R = 'C:/Users/user/oshinavi/'
@@ -32,7 +32,8 @@ if not APPLY:
     for e in T:
         print('  id%s %s ／ %s' % (e['id'], e.get('genre'), (e.get('name') or '')[:50]))
     sys.exit(0)
-while True:
+NOLOCK = '--nolock' in sys.argv   # prepush の中で呼ぶ時＝鍵は prepush が持っている（入れ子にしない）
+while not NOLOCK:
     try:
         fd = os.open(LK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, b'fill_kaidan_genre'); os.close(fd); break
     except FileExistsError:
@@ -49,5 +50,6 @@ try:
     assert text.count('\r\r\n') == 0
     io.open(R + 'index.html', 'w', encoding='utf-8', newline='').write(text)
 finally:
-    os.remove(LK)
+    if not NOLOCK:
+        os.remove(LK)
 print('fill_kaidan_genre: 足した %d件 %s' % (len(T), [e['id'] for e in T]))

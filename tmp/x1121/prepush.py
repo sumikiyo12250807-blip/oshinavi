@@ -31,6 +31,7 @@ try:
     run(['tools/fix_stale_rep_link.py', '--apply'], 2)  # 11/20〜 大きいリンクが締切の過ぎた枠だけを指す（抜き打ち 44612）
     run(['tools/fix_stale_rep_link.py'], 2)            # 残れば止める
     run(['tools/fix_halfwidth_kana.py', '--apply'], 3)  # 11/30〜 半角カナを全角に（57155 千原ジュニア「ｽｰﾊﾟｰVIP席」・183件）＝ヒールで戻る分も毎回
+    run(['tools/fill_kaidan_genre.py', '--apply', '--nolock'], 3)  # 12/2〜 怪談のカードは札のままでも怪談ジャンルにも出す（すちこ「全部怪談にちゃんとカテゴリ仕分けて」）
     run(['tools/fold_parts.py', '--check'], 3)
     run(['tools/gate_fields.py'], 2)
     run(['tools/gate_dup_cards.py'], 4)        # 11/29〜 欄が全部同じカード（二重登録）＝出たらあとの id を外す（報告だけ・push は止めない）
