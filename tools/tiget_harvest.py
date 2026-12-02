@@ -468,7 +468,7 @@ def parse_event(html, eid):
                           '%d:%s' % (int(me.group(4)), me.group(5)))
             prog['tickets'].append({'name': name, 'price': price, 'class': cls,
                                     'date': tdate, 'time': ttime, 'periods': periods,
-                                    'start_at': start_at, 'end_at': end_at})
+                                    'start_at': start_at, 'end_at': end_at, '_ord': len(out['statuses'])})
         # 🚨B形は券種ごとに公演日時を持つ＝公演の塊の見出しが無いので、券種の日付で塊を割り直す。
         #    これをしないと「1つの公演に45券種」に見えて、昼夜も日別も潰れる。
         if any(t.get('date') for t in prog['tickets']):
@@ -499,7 +499,9 @@ def parse_event(html, eid):
     #   （空のままだと組み立てで「チケット」に倒れていた＝12952・35457）。
     #   見出しの数と券種の数が同じ時は順番で、見出しが1つだけの時はそれを当てる。それ以外は当てない（推測しない）。
     h6 = [unesc(strip_tags(x)).strip() for x in re.findall(r'detail__ticket__title">(.*?)</h6>', html, re.S)]
-    tks = [t for p in out['programs'] for t in p['tickets']]
+    # 🚨2026-12-02 券種は日付ごとに塊を割り直す（B 形・C 形）と並びが変わる＝見出しを順番で当てる前にページの並び（_ord）に戻す
+    #   （戻さずに当てたら 16973「【12/08】…（一般）」が 12/9 の回に・17211 の 1day と 2days の名前が入れ替わった）
+    tks = sorted([t for p in out['programs'] for t in p['tickets']], key=lambda t: t.get('_ord', 0))
     if h6 and any(not (t.get('name') or '').strip() for t in tks):
         if len(h6) == len(tks):
             pick = h6
@@ -521,6 +523,8 @@ def parse_event(html, eid):
         hit = [x for x in h6 if x != nm and (x.endswith('(' + nm + ')') or x.endswith('（' + nm + '）'))]
         if len(hit) == 1:
             t['name'] = hit[0]
+    for t in tks:
+        t.pop('_ord', None)
     return out
 
 
@@ -589,6 +593,24 @@ def _selftest():
     assert tB['name'] == 'AAA. 個人協賛' and tB['price'] == 110, tB
     assert dB['programs'][0]['date'] == '2027-03-07', dB['programs'][0]
     assert tB['periods'][0]['parsed'][2] == '2027-03-07', tB['periods']
+    # 🆕2026-12-02 券種の書き方C（名前は帯だけ・本体に公演日時）＝51991 岡山謎解き。後ろの日の券種がページで先に並んでも、
+    #   見出し（h6）はページの並びで当てる（日付で塊を割り直した後の並びで当てると名前が入れ替わる＝16973・17211）
+    def btnC(day, hm):
+        return ('<div class="c-ordering-btn is-available "><div class="c-ordering-btn__band">'
+                '<span class="c-ordering-btn__band__name">帯</span></div>'
+                '<div class="c-ordering-btn__content-main-event__name">'
+                "<span class='c-ordering-ticket-date'> 2026年12月%s日(土) %s開場 </span> <br>"
+                '<span class="c-ordering-ticket-price">1,500円</span></div>'
+                '<div class="c-ordering-btn__content__status"><span>事前支払い</span></div></div>' % (day, hm))
+    htmlC = ('<div class="pg-event__ordering__program">' + btnC('06', '09:00') + btnC('05', '09:30') +
+             '</div><div class="pg-event__ordering__caption">'
+             '<h6 class="pg-event__detail__ticket__title">日曜券</h6><h6 class="pg-event__detail__ticket__title">土曜券</h6>')
+    dC = parse_event(htmlC, '2')
+    byC = {p['date']: p['tickets'][0] for p in dC['programs']}
+    assert set(byC) == {'2026-12-05', '2026-12-06'}, dC['programs']
+    assert byC['2026-12-06']['name'] == '日曜券' and byC['2026-12-05']['name'] == '土曜券', byC
+    assert byC['2026-12-06']['time'] == '9:00' and byC['2026-12-05']['price'] == 1500, byC
+    assert '_ord' not in byC['2026-12-05'], byC
     # 🆕2026-11-04 主催または登録者（17195 ソラヒ）・出演者リンク（28996 MCあんにゅ）を今日の生ページで
     import os
     for f, eid, org, perf in (('tmp/x1104/spot/raw1/tg_492326.html', '492326', 'ソラヒ', []),
@@ -597,7 +619,7 @@ def _selftest():
             d = parse_event(io.open(f, encoding='utf-8').read(), eid)
             assert (org is None or d['organizer'] == org) and d['performers'][:len(perf)] == perf, (f, d['organizer'], d['performers'])
             print('  実物', eid, d['organizer'], d['performers'])
-    print('selftest OK: parse_jp_date/parse_period/pref_of/parse_list_page/parse_list_meta/券種B形/主催')
+    print('selftest OK: parse_jp_date/parse_period/pref_of/parse_list_page/parse_list_meta/券種B形/券種C形/主催')
 
 
 def main():
