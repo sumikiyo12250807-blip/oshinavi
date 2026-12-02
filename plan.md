@@ -1,6 +1,15 @@
 # ▶▶ 12/2(水)（道具は tmp/x1202）
 ## 🧳 引き継ぎ（12/2 19:0x・すちこが /clear と電源を切ってリフレッシュ）
 - 再開の合図＝「夜の便やって」（22:07 の夜の便から）／朝は「おはよう」
+- ▶ 19:16 再開（すちこ「続きからお願いね」）＝アラーム7本を入れ直した（20:03 Gmail・20:47 TikTok＋YouTube・22:07 夜の便・23:43 番人・12/3 10:37・12/5 11:17・12/7 10:37）／鍵なし・index.html の差分なし＝昼の便の残りを tmp/x1202/noon02b.py で回し直し（ツアーの番人 → ぴあの見直し）／係2人で build_corich_entries・build_kokuchpro_entries を仕上げ中（index.html は触らない）
+- ✅ 19:3x すちこ「OKよ」＝📰 記事3本（天童よしみ・中村佳穂・山里亮太の140）OK → 22:07 夜の push で公開（47130・41821 の watch）
+- ✅ CoRich の道具できた（build_corich_entries.py・inject_corich.py・試し 21件→カード17・新しく14／ボタンを足す候補2・同名1・tmp/x1202/collect/corich_report.md）▶ 入れる前に画面に CoRich のボタン（linkDefs "corich"）と build_ai_page を足す・番人を通してから新着へ（19:4x すちこ「ボタンを足して新着に入れて」→ 係が作業中）
+- ⛔ CoRich＝係が流そうとした tmp/x1202/collect/corich_go.py（鍵→ボタン4か所→inject_corich --apply で新着 500件→番人→commit）が**安全装置に止められた**＝index.html は無傷・鍵なし・commit なし ▶ 係が止められたものをあたしが代わりに流すのはしない ▶ 朝すちこに：パソコンで `! python tmp/x1202/collect/corich_go.py` を打ってもらう（結果 tmp/x1202/collect/corich_go.txt）。できている分＝img/btn2_corich.png・本番の量で集めて カード500（演劇345・伝統66・ミュージカル38…）・枠633・index.html +430KB（⚠️重さ＝project_index_html_size_ceiling を朝に見る）・NEW_ORDER は後ろに足す（ほかの inject と同じ）
+- ✅ 20:5x すちこ「今日作ったのは予約したよ　りょうほう」＝12/6 のまとめ動画2本を TikTok・YouTube に予約済み（20:47 の声かけは済み）
+- 🌙 22:2x 夜の鎖 tmp/x1202/night_chain02.py（昨夜の写し）＝記事3本 art02/publish3.py → 今日発売のぴあ heal（night_1202）→ **夜の push**（push_pm02）→ ぴあ発売前 → 発売中 → noon02b（e+ ツアー番人・まだ回っている）を待つ → e+ /sf/word/ 十周目 → FANY → 県 ▶ 23:43 の番人で push_pm02.done と公開の最終更新を確かめる
+- 😴 20:1x すちこ就寝（休みも新人さんの研修・明後日も・これからずっと＝くたびれている）▶ 20:47 TikTok＋YouTube の声かけは明日すちこが開いた時に／お疲れ様の質問（こくちーず・荻野目ほか）も明日の夜へ／夜の便・夜通しは無言で回して朝に報告
+- ✅ 20:03 Gmail の見回り（2日分）＝お問い合わせのフォームの回答なし・事業者の返事なし（12/1 に送った取り下げのお返事への返信もなし）／Search Console「28日でクリック 1,000 に到達」・YouTube の OSHINAVI に上級者向けの機能が使えるようになった通知／ほかは広告・TikTok・カードの通知
+- ⚠️ こくちーず＝道具はできた（build_kokuchpro_entries・inject_kokuchpro・収集の4点を直した）が、OSHINAVI の名前300人で引いて**当たり1件（それも別の人の疑い）**＝芸人・声優・アイドルは講演の人と重ならない・全員だと18時間 ▶ 入れない・夜通しにも入れない ▶ ❓お疲れ様で聞く：「名前で引く」をやめて、こくちーずの「講演会・トークショー」の新着を名前の一致なしで募集期間のある分だけ新着に入れる形にするか（櫻庭露樹の形はこちらでしか拾えない）／やめるか（tmp/x1202/collect/kokuchpro_report.md）
 - ①状態：未公開の commit **22本**（origin/main..HEAD）＝今夜の夜の push で全部出す・カード 約19,269（504組まとめたあと）
   - 🔄 裏で回っていた昼の便 tmp/x1202/noon02.py＝e+ のツアーの抜けの番人 gate_eplus_tour_shows --third（17:21〜）→ ぴあの見直し（今日の組）が**途中**。電源を切ると止まる＝鍵 tmp/x1112/index.lock が残っていたら中身を見てから外す・index.html の差分を git で確かめる（見直しは index を書く前なら差分なし）。続きは夜の便で noon02.py の 119 行目から（ツアーの番人 → 見直し）を回し直す
   - 🔄 係2人が作っていた道具（index.html は触らない約束）＝CoRich tools/corich_harvest.py・build_corich_entries.py（試し tmp/x1202/collect/corich_try.json・corich_report.md）／こくちーずプロ tools/kokuchpro_harvest.py・build_kokuchpro_entries.py（kokuchpro_report.md）。途中で切れたらファイルの有無を見て作り直し（memory project_kokuchpro_corich_ok）

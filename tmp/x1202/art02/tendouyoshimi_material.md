@@ -1,0 +1,23 @@
+# 天童よしみ 材料（文 → URL）
+
+- 長生村文化会館の公演名は「天童よしみ55周年コンサートツアー～歌にありがとう、あなたにありがとう～」 → http://www.chosei-bunkahall.jp/270322_2.html
+- 長生村は 令和9年3月22日（月・祝）開場 午後2時 開演 午後3時・長生村文化会館ホール → http://www.chosei-bunkahall.jp/270322_2.html
+- 入場料 全席指定 1階7,000円、2階6,000円 → http://www.chosei-bunkahall.jp/270322_2.html
+- 一般販売 チケットぴあ・イープラスほか 12月5日（土）午前10時～ 販売開始・1人4枚まで購入可 → http://www.chosei-bunkahall.jp/270322_2.html
+- 長生村のイープラス 先着一般発売 受付期間 2026/12/5(土)10:00～2027/3/18(木)18:00・開場14:00 開演15:00 → https://eplus.jp/sf/detail/0013640001-P0030478P021001
+- 長生村のチケットぴあ 一般発売 2026/12/5(土) 10:00より発売 → https://t.pia.jp/pia/event/event.do?eventCd=2638852
+- 公式のスケジュールで 01月20日(水) は「天童よしみコンサートツアー 55周年記念 ～歌にありがとう、あなたにありがとう～」八尾市文化会館 プリズムホール 大ホール・開場 12：00 開演 12：30／開場 16：00 開演 16：30 → https://yoshimi-tendo.com/schedule.html
+- 八尾の料金 全席指定8,000円(税込) → https://greeks.co.jp/3680/
+- 八尾のイープラス 先着一般発売 12:30開演 受付期間 2026/10/2(金)10:00～2027/1/12(火)18:00 受付中 → https://eplus.jp/sf/detail/0013640001-P0030477P021001
+- 八尾のイープラス 先着一般発売 16:30開演 受付期間 2026/10/2(金)10:00～2027/1/12(火)18:00 受付中 → https://eplus.jp/sf/detail/0013640001-P0030477P021002
+- 八尾のチケットぴあ 一般発売 販売期間中 ～ 2027/1/13(水) 23:59 → https://t.pia.jp/pia/event/event.do?eventCd=2636205
+- シングル「おんなの意地」2027年1月1日（金）発売 → https://www.teichiku.co.jp/teichiku/artist/tendo/
+- 「天童よしみ 55周年幕開けと共に、シングル「おんなの意地」リリース！新たなステージが開幕!!」 → https://www.teichiku.co.jp/teichiku/artist/tendo/
+- 収録は「おんなの意地」「港町」・作詞 水木れいじ／作曲 水森英夫／編曲 猪股義周 → https://www.teichiku.co.jp/teichiku/artist/tendo/
+- 「第77回NHK紅白歌合戦」出場決定（2026-11-13） → https://www.teichiku.co.jp/teichiku/artist/tendo/
+- シングル「旅路」2026年1月28日（水）発売・「本格演歌の真骨頂となる」・「昭和かたぎ」「昭和ごころ」と昭和シリーズに続く「新たなステージの幕開けです！」 → https://yoshimi-tendo.com/
+- 「天童よしみ 全曲集」2026年10月21日（水）発売・「2026年上半期の演歌歌謡曲カラオケランキングを総なめにした最新曲「旅路」」・「珍島物語」「あんたの花道」等の代表曲含む全16曲収録 → https://www.teichiku.co.jp/teichiku/artist/tendo/
+- 2027年1月1日、平成の天童人形が令和の時代に立体の「ぷくぷくシール」になって発売（シングル「おんなの意地」と同日） → https://www.teichiku.co.jp/teichiku/artist/tendo/
+- 「天童よしみコンサート2026 -歌で結ぶ、あなたとの物語-」は 10月07日・08日 大阪 新歌舞伎座、10月29日 カルッツかわさきホール、11月25日 練馬文化センター こぶしホール ほか → https://yoshimi-tendo.com/schedule.html
+- 長生村は ※文化会館窓口での販売はありません → http://www.chosei-bunkahall.jp/270322_2.html
+- 2026年の公演名は「天童よしみコンサート2026 -歌で結ぶ、あなたとの物語-」・12月20日(日) 和泉市 弥生の風ホールまで → https://yoshimi-tendo.com/schedule.html
