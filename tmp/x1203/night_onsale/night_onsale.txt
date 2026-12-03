@@ -1,0 +1,27 @@
+22:24 night_collect03.done を待つ
+22:24 はじめ カード=19335 新着=361
+22:27 tools/presale_harvest.py 01 tmp/x1203/pia_open/01_0201.json rlsStatus= rc=0
+22:27 tools/presale_harvest.py 02 tmp/x1203/pia_open/02_0201.json rlsStatus= rc=0
+22:28 tools/presale_harvest.py 07 tmp/x1203/pia_open/07_0201.json rlsStatus= rc=0
+22:28 tools/presale_harvest.py 06 tmp/x1203/pia_open/06_0201.json rlsStatus= rc=0
+22:28 tools/presale_harvest.py 03 tmp/x1203/pia_open/03_0201.json rlsStatus= rc=0
+22:28 tools/presale_harvest.py 04 tmp/x1203/pia_open/04_0201.json rlsStatus= rc=0
+22:28 tools/presale_harvest.py 05 tmp/x1203/pia_open/05_0201.json rlsStatus= rc=0
+22:36 tools/presale_harvest.py 02 tmp/x1203/pia_open/02_0101.json rlsStatus= rc=0
+22:43 tools/presale_harvest.py 07 tmp/x1203/pia_open/07_0101.json rlsStatus= rc=0
+22:49 tools/presale_harvest.py 06 tmp/x1203/pia_open/06_0101.json rlsStatus= rc=0
+22:53 tools/presale_harvest.py 03 tmp/x1203/pia_open/03_0101.json rlsStatus= rc=0
+22:53 tools/presale_harvest.py 05 tmp/x1203/pia_open/05_0101.json rlsStatus= rc=0
+22:53 tools/presale_harvest.py 04 tmp/x1203/pia_open/04_0101.json rlsStatus= rc=0
+22:59 tools/presale_harvest.py 01 tmp/x1203/pia_open/01_0101_1-120.json rlsS rc=0
+23:00 tools/presale_harvest.py 01 tmp/x1203/pia_open/01_0101_121-240.json rl rc=0
+23:00 tools/presale_harvest.py 01 tmp/x1203/pia_open/01_0101_241-360.json rl rc=0
+23:00 tools/presale_harvest.py 01 tmp/x1203/pia_open/01_0101_361-500.json rl rc=0
+23:00 一覧を引いた 17 ファイル
+23:00 候補（未登録） 49
+23:01 組 0〜 枠あり 14 → 新着に入れた 14
+23:01 tools/reconcile_pia.py --ids 62078,62079,62080,62081,62082,62083,62084 rc=0
+23:02 tools/gate_fields.py rc=1
+23:02 tmp/heal_head_compare_1805.py rc=0
+23:02 tmp/x1112/commit.py tmp/x1203/night_onsale/msg.txt rc=0
+23:02 おわり 入れた 14 カード=19349 新着=375

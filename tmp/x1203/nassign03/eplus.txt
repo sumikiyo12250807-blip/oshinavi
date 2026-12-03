@@ -1,0 +1,374 @@
+rc=1
+=== reconcile_eplus (today=2026-12-03) 対象17エントリ / e+チケット324枠 ===
+🟠CAST 出演欄にあって登録の出演者に無い名前 2エントリ → tmp/eplus_cast_missing.json（tools/fix_cast_missing.py --apply が足す）
+  id53694 本公演はスタンプ&ギフト対象公演です。 / 詳細はこちら / eplus.jp/sf/streamingplus/stampgift
+  id61084 エビカレンダー / 夫婦 / 花ブービー / 雨傘 / 写実派 / カヌン / ピュアウィングくりやま / 天体2 / ともだちパンチ / パプリカランドマーク / ふゆう空間 / ファズ宮 / やまのベンチ / 三福エンターテイメント / 今夜も星が綺麗 / ※今夜も星が綺麗としてネタ出演。 / うちまつげ / ヒロ･オクムラ / 堀井 / 萩原 / メイリン / めおしぼたん / 悪趣味な色彩のカエル / ワープ / やおよろず / あおいちゃん / おはよう和山 / 渡こってり / 殿様ランナー / ダックワーズ / センチメンタルズ / 雀パトロール / てやんでいず / スパイシーガーリック / バローズ / ジャンク / 下田 / まろやか縁日 / ペンた丸 / マインドスティール / コードレス化ポルカ / うららか / 高気圧ハイム / つげ亀井 つげ / 永田敬介 / アンダーパー / ゆむら / さなとりうむ / しんてん / ジャグチーる / 黒木 / デイドリーム / きり / 照井大悟 / 本田兄妹 / 源川 / 炭酸水
+🚨 FAIL 183件（この枠だけ実ページで見直す）:
+  id39349 t2 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0996700001-P0030223P021001
+  id39349 t4 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0996700001-P0030224P021001
+  id39382 t6 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030700P021001
+  id39382 t7 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030696P021001
+  id39382 t8 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030694P021002
+  id39382 t12 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030694P021001
+  id39382 t13 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030694P021001
+  id39382 t14 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030694P021001
+  id39382 t18 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030692P021001
+  id39382 t19 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030692P021001
+  id39382 t20 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030692P021001
+  id39382 t21 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4604940001-P0030001P021001
+  id39382 t22 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4603490001-P0030001P021001
+  id39382 t23 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030706P021001
+  id39382 t24 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030707P021001
+  id39382 t25 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030708P021001
+  id39382 t26 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030697P021001
+  id39382 t27 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030703P021001
+  id39382 t28 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030704P021001
+  id39382 t29 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030705P021001
+  id39382 t30 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030701P021002
+  id39382 t31 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030701P021001
+  id39382 t32 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030698P021001
+  id39382 t33 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0039320001-P0030699P021001
+  id39993 t2 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030215P021001
+  id39993 t3 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030216P021001
+  id39993 t4 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030223P021001
+  id39993 t5 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030223P021001
+  id39993 t6 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030214P021001
+  id39993 t7 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030214P021001
+  id39993 t8 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030210P021001
+  id39993 t9 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0082090001-P0030211P021001
+  id43607 t0 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030790P021001
+  id43607 t1 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030790P021001
+  id43607 t2 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030791P021001
+  id43607 t3 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030792P021001
+  id43607 t4 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030793P021001
+  id43607 t5 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030793P021001
+  id43607 t6 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030794P021001
+  id43607 t7 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030794P021001
+  id43607 t8 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030795P021001
+  id43607 t9 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030795P021001
+  id43607 t10 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030795P021002
+  id43607 t11 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030795P021002
+  id43607 t12 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030796P021001
+  id43607 t13 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030796P021001
+  id43607 t14 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030797P021001
+  id43607 t15 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030797P021001
+  id43607 t16 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030798P021001
+  id43607 t17 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030798P021001
+  id43607 t18 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030799P021001
+  id43607 t19 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030799P021001
+  id43607 t20 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030799P021002
+  id43607 t21 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030799P021002
+  id43607 t22 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030800P021001
+  id43607 t23 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030801P021001
+  id43607 t24 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t25 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t26 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t27 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t28 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t29 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t30 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t31 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t32 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t33 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t34 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t35 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t36 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t37 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t38 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t39 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t40 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t41 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t42 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t43 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t44 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t45 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t46 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t47 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t48 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t49 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t50 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t51 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t52 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t53 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t54 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t55 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t56 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43607 t57 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43607 t58 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43607 t59 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43609 t2 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0071600001-P0030282P021001
+  id43609 t4 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0071600001-P0030283P021001
+  id43609 t5 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0071600001-P0030288P021001
+  id43609 t6 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0071600001-P0030289P021001
+  id47133 t6 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0934370001-P0030160P021001
+  id47133 t7 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0934370001-P0030161P021001
+  id47133 t8 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0934370001-P0030147P021001
+  id47133 t10 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/0934370001-P0030167P021001
+  id47992 t2 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4332440001-P0030026P021001
+  id47992 t3 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4332440001-P0030026P021001
+  id47992 t5 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4332440001-P0030025P021001
+  id47992 t7 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4332440001-P0030025P021003
+  id47992 t9 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4332440001-P0030025P021002
+  id47992 t11 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/4332440001-P0030025P021004
+  id48031 t8 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030056P021001
+  id48031 t9 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030057P021001
+  id48031 t10 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030058P021002
+  id48031 t11 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030058P021001
+  id48031 t12 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030059P021001
+  id48031 t13 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030060P021001
+  id48031 t22 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030064P021001
+  id48031 t23 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030064P021001
+  id48031 t24 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030064P021001
+  id48031 t25 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030064P021001
+  id48031 t26 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030064P021001
+  id48031 t27 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030064P021001
+  id48031 t37 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030065P021001
+  id48031 t38 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030065P021001
+  id48031 t39 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030065P021001
+  id48031 t40 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030065P021001
+  id48031 t41 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030065P021001
+  id48031 t42 [FETCH] ページ取得失敗
+        https://eplus.jp/sf/detail/3986660001-P0030065P021001
+  id48031 t81 [b-発売日ズレ] 発売日2026-12-05のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/3986660001-P0030072P021001
+  id48031 t82 [b-発売日ズレ] 発売日2026-12-05のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/3986660001-P0030072P021001
+  id48031 t85 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t86 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t87 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t88 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t89 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t90 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t91 [b-発売日ズレ] 発売日2026-12-05のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t92 [b-発売日ズレ] 発売日2026-12-05のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/3986660001-P0030066P021001
+  id48031 t95 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t96 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t97 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t98 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t99 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t100 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t101 [b-発売日ズレ] 発売日2026-12-05のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id48031 t102 [b-発売日ズレ] 発売日2026-12-05のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/3986660001-P0030066P021002
+  id49924 t2 [b-発売前化] 発売前登録(sd=2026-11-14)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0839730001-P0030052P021001
+  id49924 t-1 [m-未登録窓] 実頁のbefore窓 2026-12-11 0:00〜2026-12-11 20:30 が登録に無い
+        https://eplus.jp/sf/detail/4626230001-P0030001P021001
+  id49924 t-1 [m-未登録窓] 実頁のopen窓 2026-11-21 10:00〜2026-12-25 18:00 が登録に無い
+        https://eplus.jp/sf/detail/0839730001-P0030052P021001
+  id52886 t-1 [m-未登録窓] 実頁のbefore窓 2026-12-03 12:00〜2026-12-06 23:59 が登録に無い
+        https://eplus.jp/sf/detail/0025220001-P0030074P021001
+  id52886 t-1 [m-未登録窓] 実頁のbefore窓 2026-12-03 12:00〜2026-12-06 23:59 が登録に無い
+        https://eplus.jp/sf/detail/0025220001-P0030075P021001
+  id52886 t-1 [m-未登録窓] 実頁のopen窓 2026-11-24 12:00〜2026-12-07 23:59 が登録に無い
+        https://eplus.jp/sf/detail/0025220001-P0030076P021001
+  id54168 t0 [FETCH-404] ページが無い（e+ が作り直した疑い）・/sf/word/ で後継を探す
+        https://eplus.jp/sf/detail/4605630001-P0030003P021001
+  id54168 t1 [FETCH-404] ページが無い（e+ が作り直した疑い）・/sf/word/ で後継を探す
+        https://eplus.jp/sf/detail/4605630001-P0030003P021002
+  id55305 t0 [a-締切>公演日] 締切2026-12-09 > 公演2026-12-06
+        https://eplus.jp/sf/detail/0005930001-P0030648P021002
+  id55305 t0 [b-発売日ズレ] 発売日2026-12-02のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0005930001-P0030648P021002
+  id55317 t3 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030081P021001
+  id55317 t4 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030081P021001
+  id55317 t5 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030081P021001
+  id55317 t8 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t9 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t10 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t11 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t12 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t13 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t18 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t19 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t20 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t21 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t22 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t23 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t24 [a-締切>公演日] 締切2027-02-22 > 公演2027-02-20
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t24 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t25 [a-締切>公演日] 締切2027-02-23 > 公演2027-02-20
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t25 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t26 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t27 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t28 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t29 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t30 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t31 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t32 [a-締切>公演日] 締切2027-02-22 > 公演2027-02-21
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t32 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t33 [a-締切>公演日] 締切2027-02-23 > 公演2027-02-21
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t33 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55320 t-1 [m-未登録窓] 実頁のopen窓 2026-11-28 12:00〜2026-12-05 18:00 が登録に無い
+        https://eplus.jp/sf/detail/4634230001-P0030001P021001
+  id55320 t-1 [m-未登録窓] 実頁のopen窓 2026-11-28 12:00〜2026-12-05 18:00 が登録に無い
+        https://eplus.jp/sf/detail/4634030001-P0030001P021001
+
+--stderr--

@@ -1,0 +1,11 @@
+rc=0
+lg=06 total=109 pages=11
+parsed items: 82 (fetched up to page 12)
+already in DB (eventCd一致): 79 | NOT in DB (new candidates): 3
+  うち 0件は同名の既存エントリあり＝投入時に統合を検討（旧実装はここを丸ごと捨てていた）
+written tmp/x1203/night_pia/presale_06_0102.json
+ NEW |  | シティーハンター大原画展 | 2027/3/5(金) ～ 2027/4/4 | 愛知県
+ NEW |  | ほくほく！やきいも祭りＮＡＧＯＹＡ | 2027/1/9(土) ～ 2027/1/1 | 愛知県
+ NEW | 2026/12/4 | 本島純政２２ｎｄ誕生日イベント“ときめき” | 2027/1/9(土) | 東京都
+
+--stderr--

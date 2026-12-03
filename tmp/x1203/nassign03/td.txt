@@ -1,0 +1,4 @@
+rc=2
+
+--stderr--
+gate_ticketdive_slots: match=41 ng=23 fetcherr=0 unknown=0 -> tmp/gate_ticketdive_report.txt

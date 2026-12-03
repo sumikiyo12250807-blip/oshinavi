@@ -1,0 +1,8 @@
+rc=0
+lg=02 total=1667 pages=167
+parsed items: 757 (fetched up to page 168)
+already in DB (eventCd一致): 757 | NOT in DB (new candidates): 0
+  うち 0件は同名の既存エントリあり＝投入時に統合を検討（旧実装はここを丸ごと捨てていた）
+written tmp/x1203/pia_open/02_0101.json
+
+--stderr--

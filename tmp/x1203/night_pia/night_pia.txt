@@ -1,0 +1,25 @@
+22:13 振り分けは夕方の鎖（assign22n）で済み
+22:13 収集はじめ カード=19279 新着=305
+22:16 tools/presale_harvest.py 01 tmp/x1203/night_pia/presale_01_0102.json r rc=0 
+22:16 tools/presale_harvest.py 01 tmp/x1203/night_pia/presale_01_0202.json r rc=0 
+22:18 tools/presale_harvest.py 02 tmp/x1203/night_pia/presale_02_0102.json r rc=0 
+22:18 tools/presale_harvest.py 02 tmp/x1203/night_pia/presale_02_0202.json r rc=0 
+22:20 tools/presale_harvest.py 07 tmp/x1203/night_pia/presale_07_0102.json r rc=0 
+22:20 tools/presale_harvest.py 07 tmp/x1203/night_pia/presale_07_0202.json r rc=0 
+22:21 tools/presale_harvest.py 06 tmp/x1203/night_pia/presale_06_0102.json r rc=0 
+22:21 tools/presale_harvest.py 06 tmp/x1203/night_pia/presale_06_0202.json r rc=0 
+22:22 tools/presale_harvest.py 03 tmp/x1203/night_pia/presale_03_0102.json r rc=0 
+22:22 tools/presale_harvest.py 03 tmp/x1203/night_pia/presale_03_0202.json r rc=0 
+22:22 tools/presale_harvest.py 04 tmp/x1203/night_pia/presale_04_0102.json r rc=0 
+22:22 tools/presale_harvest.py 04 tmp/x1203/night_pia/presale_04_0202.json r rc=0 
+22:22 tools/presale_harvest.py 05 tmp/x1203/night_pia/presale_05_0102.json r rc=0 
+22:22 tools/presale_harvest.py 05 tmp/x1203/night_pia/presale_05_0202.json r rc=0 
+22:22 ぴあ候補（未登録） 59
+22:23 組み立て 0〜 → 枠あり 48
+22:23 組み立て 50〜 → 枠あり 8
+22:23 ぴあ 新着に入れた 56（[62022]〜[62077]）
+22:24 tools/reconcile_pia.py --ids 62022,62023,62024,62025,62026,62027,62028 rc=0 === reconcile_pia (today=2026-12-03) 対象56件 === | === 集計: OK 55 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0 === | === QC照合カバレッジ: 照合できた枠 63/71 / 未照合 skip8(同締切の枠が複数で対を確定できない) ===
+22:24 tools/gate_fields.py rc=1 === gate_fields (today=2026-12-03) 対象19335件 === | === 🆕11/4 件数だけ（止めない）: N+ 括弧の2つ目以降の県 0 / P 会期の外に枠 1 / H2 隠れたぴあ枠 68 / R 名前にフェスで fes なし 新着 4・既存 6 / S1 links.eplus がどの枠にも無い 0 / S2 e+ 同じ公演に別番号の枠 3 / S3 links.pia の公演に枠なし 0 / T 出演者に「ゲスト:」札 7 === | === 集計: A 0 / B 1 / C 6 / D 0 / F 0 / G 0 / H 80 / I 19 / K 0 / L 109 / N 3 / M 87（既存 322・止めない） / O 5（既存 39・止めない） === | === 🆕11/26: U 別の公演の受付が混ざった 0 / Q 会期の行
+22:24 tmp/heal_head_compare_1805.py rc=0 
+22:24 tmp/x1112/commit.py tmp/x1203/night_pia/msg.txt rc=0 
+22:24 おわり カード=19335 新着=361

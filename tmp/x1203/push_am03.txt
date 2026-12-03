@@ -1,0 +1,63 @@
+06:18:53 枠 0（0件）
+=== tools/fill_entry_pref.py --apply rc 0
+当てた 0 / 0件
+=== tools/fill_label_pref.py --apply rc 0
+fill_label_pref: 直す 0件 / apply=True → C:/Users/user/oshinavi/tmp/fill_label_pref.txt
+=== tools/fill_venue_from_slots.py --apply rc 0
+fill_venue_from_slots: 直す 0 / 会場は本当に1つ 0 / ぴあ・e+ の受付が無く読めない 39 428,1554,2133,2408,3944,4088,4838,5339,5459,5597,5886,5972,6412,6539,7541,8287,17323,22712,23634,29309,29888,34296,36750,38692,40653,50742,51699,51843,52355,52357,52359,53752,55371,55994,56974,56990,59924,60492,60516
+書いた 0件・venue_ok 28件
+=== tools/fix_stale_rep_link.py --apply rc 0
+   https://eplus.jp/sf/detail/4514160001-P0030001P021001 → https://eplus.jp/sf/detail/4514170001-P0030001P021001
+fix_stale_rep_link: 付け替え 39 → 書いた
+=== tools/fix_stale_rep_link.py rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_halfwidth_kana.py --apply rc 0
+fix_halfwidth_kana: 半角カナの欄 0（0件）
+=== tools/fill_genre_keywords.py --apply --nolock rc 0
+fill_genre_keywords: 足した 0件 {}
+=== tools/merge_cross_vendor.py --apply --nolock rc 0
+merge_cross_vendor: まとめた 0組 ／ 迷うので残した 223組
+=== tools/gate_cross_vendor_dup.py rc 4
+gate_cross_vendor_dup: 同じ公演が別の売り場で2枚 223組 → tmp/gate_cross_vendor_dup.txt
+=== tools/fold_parts.py --check rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/gate_fields.py rc 1
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 21件（売り場を見て手で直すか venue_ok へ）: 356,690,693,1334,1724,1792,2475,3472,5360,5371,8396,31148,43278,49290,51759,51842,52356,52363,53766,53795,56966
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 21） ===
+=== tools/gate_dup_cards.py rc 0
+二重登録 0組
+=== tools/gate_today_started.py rc 1
+今日 2026-12-03 06:16 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：1
+  🚨 id=20260 チンチロ ｜ 一般発売（東京 12/17公演）12/3 0:00発売 ｜ date=2026-12-03 ｜ pia ｜ https://t.pia.jp/pia/event/event.do?eventCd=2640425
+=== tools/gate_badge_render.py --today 2026-12-03,2026-12-04 rc 0
+[現在の index.html] 今日=2026-12-03 00:00：カード19270件・枠32262（売切表示7172・時刻付き23623）・A違反0・B0・C0・描画失敗0（10.4秒）
+[現在の index.html] 今日=2026-12-03 23:59：カード19270件・枠32262（売切表示7172・時刻付き23562）・A違反0・B0・C0・描画失敗0（12.2秒）
+[現在の index.html] 今日=2026-12-04 00:00：カード19270件・枠31140（売切表示6985・時刻付き22652）・A違反0・B0・C0・描画失敗0（11.7秒）
+[現在の index.html] 今日=2026-12-04 23:59：カード19270件・枠31140（売切表示6985・時刻付き22611）・A違反0・B0・C0・描画失敗0（12.1秒）
+=== tools/check_order.js rc 1
+     - 「ロックンロール」 | 当日引換券（東京 11/15公演）11/14 12:00発売
+     - 『ずらかるやつら』 | 当日引換券発売（東京 12/6〜12/28公演）12/3 10:00発売
+     - 『ずらかるやつら』 | プリセール（福岡 R9年 1/15〜1/17公演）12/3 11:00発売
+     - 『ずらかるやつら』 | プリセール【仙台公演】（宮城 R9年 1/29〜1/31公演）12/3 11:00発売
+=== tools/check_zero_badge.js rc 2
+  あと  1日 id31225 公演2026-12-04  BILLY BOO
+  あと  1日 id32839 公演2026-12-04  lecca
+  … ほか354件
+=== tools/build_ai_page.py rc 0
+wrote 356 pages + sitemap.xml + index.html本体SSR埋込 (17759 tickets, today=2026-12-03)
+artist pages 11754 + 受付中なし 17542 + artists.html + sitemap (today=2026-12-03)
+=== tools/gate_artist_pages.py rc 0
+=== gate_artist_pages (today=2026-12-03) 一覧 11754組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+=== tools/compact_events.py --apply rc 0
+index.html：19270件  25.73MB → 25.73MB（-0.00MB）
+
+06:18:53 止める行: []
+06:24:21 commit rc=0  
+06:24:22 手元の最終更新 最終更新：2026年12月3日 06:17
+06:25:12 push rc=0  To https://github.com/***/oshinavi.git
+   2d5eec0ca4bc..43f874992af1  main -> main
+
+06:27:44 公開の最終更新 最終更新：2026年12月2日 23:45
+06:28:46 公開の最終更新 最終更新：2026年12月3日 06:17

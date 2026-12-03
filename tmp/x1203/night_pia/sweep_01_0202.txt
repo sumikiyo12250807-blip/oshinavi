@@ -1,0 +1,10 @@
+rc=0
+lg=01 total=22 pages=3
+parsed items: 21 (fetched up to page 4)
+already in DB (eventCd一致): 19 | NOT in DB (new candidates): 2
+  うち 1件は同名の既存エントリあり＝投入時に統合を検討（旧実装はここを丸ごと捨てていた）
+written tmp/x1203/night_pia/presale_01_0202.json
+ NEW | 2026/12/4 | 池間由布子と無労村 ／ ｏｏｎｏ ｙｕｕｋｉ ｂ | 2027/1/17(日) | 東京都
+ NEW | 2026/12/5 | ｍｏｏｎ ｄｒｏｐ | 2027/6/3(木) | 宮城県
+
+--stderr--

@@ -1,0 +1,58 @@
+未push:
+6748610b8061 12/3 夜通し（commit だけ）：ぴあ 発売中・受付中（0101/0201）の一覧を引き直し、未登録を組み立てて新着へ 14件（組 0〜）→ reconcile_pia --ids・gate_fields・HEAD比べ（振り分けは明朝）
+6e722d0e971a 12/3 夜通し（commit だけ）：ぴあ 発売前（7ジャンル×0102/0202）を引き直し、今朝より後に出た未登録 56件を組み立てて新着へ → reconcile_pia --ids・gate_fields・HEAD比べ（振り分けは明朝の照合のあと）
+fb5b73a2cbde 12/3 夜の便：今日発売のぴあ heal --ids（22:00 の発売のあと）・止まった分は足し算・HEAD比べ
+436a34306bc2 12/3 昼（commit だけ）：ぴあの見直し 組0＝売り切れの印・取りこぼし 83件を heal --ids（止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids（logs/pia_sweep_2026-12-03.md）
+f182ee5db647 12/3 夜（commit だけ・夜の push で公開）：すちこ「オッケー」＝記事3本＝pickup/a/shizuru.html（しずる 六本木コントライブNEXT！ほか R9年 1/7〜・FANY 一般 12/5 10:00）・kimurake.html（木村家ファミリーコンサート2027 寝屋川 R9年 3/26・一般 12/5 10:00）・sollima.html（ジョヴァンニ・ソッリマ with 古澤巖 フェニーチェ堺 R9年 5/1・一般 12/5 10:00） → 台帳・pickup_list --apply・CD/宿ボタン・カードの記事ボタン／描画失敗0
+5c2ad89d6164 12/3 昼（commit だけ）：reconcile_eplus --third → fix_eplus_fails --apply（売り切れ・締切ずれを e+ の実ページどおりに）
+47a01390a647 12/3 昼（commit だけ）：隠れ枠ヒール全件（build → apply・止まった分は足し算・compact・画面の番人 描画失敗0）／今日発売で締切の無かった5枚をぴあどおりに（5400 ロックンロール・60596 コロニー＝予定枚数終了の印／60368〜60370 新日本フィル 連続券＝名前の変わった古い枠2つずつを外す＝HEAD比べの「消えた3件」はこの3枚）
+09e07bc039f3 12/3 昼（commit だけ）：e+ heal_eplus_started --apply／今日発売のぴあ 45件を heal --ids（鍵の中で build → apply・止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids／check_unknown_end
+e83f064becb2 12/3 昼（commit だけ・夜の push で公開）：TicketDive の登録済み全件を番人（1,642件・食い違い263）→ heal_ticketdive --apply 199件（売り場の今の枠に・終わった受付を外す・発売日を過ぎた枠に締切） - 抜き打ち 57739 ここいろフェスタ＝寄付の券種（500円一口協賛）を「12/12 15:00公演」の枠にしていた → 組み立てで協賛・寄付の券種を枠にしない（4枠→3枠） - 作り直しが空の 56件（公演が終わった・受付が全部締切）・読めない 8件は触っていない
+6b4d75968f50 12/3 14:37 数字の日報（commit だけ）：X・GA4・Search Console・YouTube（tmp/x1203/numbers_1203.md）
+1131d1cc682b 12/3 昼（commit だけ・夜の push で公開）：抜き打ち30件 ズレ8（🔴1・🟠7）（tmp/x1203/spot/rootcause.md） - 49921 尾崎裕哉（e+）：富山・新潟の2次・大阪・京都の3次の抽選が無かった＝fix_eplus_fails が m-未登録窓（t-1）を読めず捨てていた → 足すようにした・今日の正午から受付中の窓を「発売」と書かない - TicketDive：協賛・寄付の券種を枠にしない（57739 ここいろフェスタ・組み立てと番人） - gate_fields M：出演者の欄が別の回の公演名（55461 茂山狂言会）を鳴らす → 鳴った33枚のうち売り場で読めた16枚の出演者を取り直し - 出演者：47045 鬼の右腕・3761 林家たけ平・55461 茂山狂言会・59944 葵トリオ／ジャンル：17038 めこ誕 → fanevent
+afcf833b29ce 12/3（commit だけ・夜の push）：ファンクラブ先行 3件を足した（木曜 10:37 の音楽ニュース＝memory project_fc_watchlist_weekly）＝音楽ナタリーの 12/2〜12/3 のツアー発表から、係が公式の公開ページで受付期間を探し、別の係が URL だけで読み直して公演日・会場・受付の始まり/終わりが一致した分（LiVE is Smile Always～LOUD～・スーパー登山部「2027年 登山の旅」【東京追加公演ツアーフ・PhantomSiita 1st FANCLUB LIVE ）
+d916e5065110 12/3 記事3本の下書き（しずる・木村家ファミリーコンサート2027・ジョヴァンニ・ソッリマ）＝材料・出典・独立FC・確認ページ（公開はすちこの OK のあと）
+1744b441e822 12/3 朝の便（commit だけ・夜の push に乗る）：新着の振り分け（夜通しの ぴあ発売中・受付中 42・TicketDive 82・吉本 ほか）＝札の無い新着は OSHINAVI の同じ出演者のカードと係2人の名前の検索で出典つきで分かった分を当て、調べても分からない分・調べられなかった分は新着に残す（12/2夜〜 その他 に入れない）／売り場1つ・札あり・出演者ありの分を番人（gate_tiget_slots／gate_fany_slots／gate_ticketdive_slots／reconcile_eplus --ids／reconcile_pia --ids）＋gate_fields に通し、出なかった 190件を振り分け（logs/assigned_2026-12-03.md）
+最近:
+6748610b8061 12/3 夜通し（commit だけ）：ぴあ 発売中・受付中（0101/0201）の一覧を引き直し、未登録を組み立てて新着へ 14件（組 0〜）→ reconcile_pia --ids・gate_fields・HEAD比べ（振り分けは明朝）
+6e722d0e971a 12/3 夜通し（commit だけ）：ぴあ 発売前（7ジャンル×0102/0202）を引き直し、今朝より後に出た未登録 56件を組み立てて新着へ → reconcile_pia --ids・gate_fields・HEAD比べ（振り分けは明朝の照合のあと）
+fb5b73a2cbde 12/3 夜の便：今日発売のぴあ heal --ids（22:00 の発売のあと）・止まった分は足し算・HEAD比べ
+436a34306bc2 12/3 昼（commit だけ）：ぴあの見直し 組0＝売り切れの印・取りこぼし 83件を heal --ids（止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids（logs/pia_sweep_2026-12-03.md）
+f182ee5db647 12/3 夜（commit だけ・夜の push で公開）：すちこ「オッケー」＝記事3本＝pickup/a/shizuru.html（しずる 六本木コントライブNEXT！ほか R9年 1/7〜・FANY 一般 12/5 10:00）・kimurake.html（木村家ファミリーコンサート2027 寝屋川 R9年 3/26・一般 12/5 10:00）・sollima.html（ジョヴァンニ・ソッリマ with 古澤巖 フェニーチェ堺 R9年 5/1・一般 12/5 10:00） → 台帳・pickup_list --apply・CD/宿ボタン・カードの記事ボタン／描画失敗0
+5c2ad89d6164 12/3 昼（commit だけ）：reconcile_eplus --third → fix_eplus_fails --apply（売り切れ・締切ずれを e+ の実ページどおりに）
+47a01390a647 12/3 昼（commit だけ）：隠れ枠ヒール全件（build → apply・止まった分は足し算・compact・画面の番人 描画失敗0）／今日発売で締切の無かった5枚をぴあどおりに（5400 ロックンロール・60596 コロニー＝予定枚数終了の印／60368〜60370 新日本フィル 連続券＝名前の変わった古い枠2つずつを外す＝HEAD比べの「消えた3件」はこの3枚）
+09e07bc039f3 12/3 昼（commit だけ）：e+ heal_eplus_started --apply／今日発売のぴあ 45件を heal --ids（鍵の中で build → apply・止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids／check_unknown_end
+== push_pm03.txt (0字)
+
+== night_1203.txt (895字)
+22:10:38 22:05 を過ぎた
+22:10:39 === tmp/x0930/today_pia_ids.py 2026-12-03 rc 0
+
+22:10:39 ids 734,3492,3990,5400,20260,27636,27637,29005,37784,46165,48658,54616,54707,56964,59021,59106,59120,59121,59138,59927,59932,60301,61335,61364,61399,61409,61424,61434,61448,61828,61839,61841,61846,61870
+22:13:13 === tools/heal_stale_deadlines.py --ids 734,3492,3990,5400,20260,27636,27637,29005,3 rc 0
+=== convert 31 / 削除候補 3 / 🚨ぴあURL無効化 0 → tmp/heal_ids.json (適用は --apply) ===
+22:13:16 === tools/heal_stale_deadlines.py --apply --ids 734,3492,3990,5400,20260,27636,27637 rc 0
+=== 27件 適用 / 発売日引き継ぎ 1枠 / 非ぴあ据置 0枠 / 🆕売り切れの印で残した 2枠 / 🆕カードの日付を直した 0件 / 残り隠れ枠 448 (backup: index.html.bak_1203_rescue) ===
+22:13:16 止まった 4：['5400', '20260', '54616', '59138']
+22:13:19 === tools/heal_union_stale.py --ids-src --apply rc 0
+
+22:13:23 === tmp/heal_head_compare_1805.py rc 0
+枠が消えたエントリ 0件（全 19273件中）
+22:13:39 commit rc=0  
+
+== night_chain03.txt (262字)
+22:10:38 night_1203.py 開始
+22:13:39 night_1203.py rc=0
+22:13:39 push_pm03.py 開始
+22:13:39 push_pm03.py rc=1
+22:13:39 night_collect03.py 開始
+22:24:45 night_collect03.py rc=0
+22:24:45 night_onsale03.py 開始
+23:02:08 night_onsale03.py rc=0
+23:02:08 overnight_1203.py 開始
+
+鍵: True
+手元の最終更新: 最終更新（毎日2回のビルドで実日時を刻む・鮮度を正直に出す） ── */
+    .la
+公開の最終更新: 最終更新（毎日2回のビルドで実日時を刻む・鮮度を正直に出す） ── */
+    .la

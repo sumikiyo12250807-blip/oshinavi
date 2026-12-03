@@ -1,0 +1,8 @@
+12/3 昼（commit だけ・夜の push で公開）：抜き打ち30件 ズレ8（🔴1・🟠7）（tmp/x1203/spot/rootcause.md）
+- 49921 尾崎裕哉（e+）：富山・新潟の2次・大阪・京都の3次の抽選が無かった＝fix_eplus_fails が m-未登録窓（t-1）を読めず捨てていた → 足すようにした・今日の正午から受付中の窓を「発売」と書かない
+- TicketDive：協賛・寄付の券種を枠にしない（57739 ここいろフェスタ・組み立てと番人）
+- gate_fields M：出演者の欄が別の回の公演名（55461 茂山狂言会）を鳴らす → 鳴った33枚のうち売り場で読めた16枚の出演者を取り直し
+- 出演者：47045 鬼の右腕・3761 林家たけ平・55461 茂山狂言会・59944 葵トリオ／ジャンル：17038 めこ誕 → fanevent
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm4CY8WnxaZo79rz8ENW

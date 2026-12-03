@@ -1,0 +1,6 @@
+12/3 昼（commit だけ・夜の push で公開）：TicketDive の登録済み全件を番人（1,642件・食い違い263）→ heal_ticketdive --apply 199件（売り場の今の枠に・終わった受付を外す・発売日を過ぎた枠に締切）
+- 抜き打ち 57739 ここいろフェスタ＝寄付の券種（500円一口協賛）を「12/12 15:00公演」の枠にしていた → 組み立てで協賛・寄付の券種を枠にしない（4枠→3枠）
+- 作り直しが空の 56件（公演が終わった・受付が全部締切）・読めない 8件は触っていない
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm4CY8WnxaZo79rz8ENW

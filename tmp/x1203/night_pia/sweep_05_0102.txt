@@ -1,0 +1,9 @@
+rc=0
+lg=05 total=20 pages=2
+parsed items: 18 (fetched up to page 3)
+already in DB (eventCd一致): 17 | NOT in DB (new candidates): 1
+  うち 0件は同名の既存エントリあり＝投入時に統合を検討（旧実装はここを丸ごと捨てていた）
+written tmp/x1203/night_pia/presale_05_0102.json
+ NEW | 2026/12/7 | テート美術館 ターナー展――崇高の絵画、現代美術 | 2027/3/13(土) ～ 2027/6/ | 大阪府
+
+--stderr--

@@ -1,0 +1,4 @@
+12/3 朝の便（commit だけ・夜の push に乗る）：新着の振り分け（夜通しの ぴあ発売中・受付中 42・TicketDive 82・吉本 ほか）＝札の無い新着は OSHINAVI の同じ出演者のカードと係2人の名前の検索で出典つきで分かった分を当て、調べても分からない分・調べられなかった分は新着に残す（12/2夜〜 その他 に入れない）／売り場1つ・札あり・出演者ありの分を番人（gate_tiget_slots／gate_fany_slots／gate_ticketdive_slots／reconcile_eplus --ids／reconcile_pia --ids）＋gate_fields に通し、出なかった 190件を振り分け（logs/assigned_2026-12-03.md）
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm48dAXPgAGoNjRP5MVi

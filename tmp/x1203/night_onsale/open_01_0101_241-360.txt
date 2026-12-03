@@ -1,0 +1,9 @@
+rc=0
+lg=01 total=3169 pages=317
+ページ範囲 241〜317（想定317ページ中）
+parsed items: 1 (fetched up to page 318)
+already in DB (eventCd一致): 1 | NOT in DB (new candidates): 0
+  うち 0件は同名の既存エントリあり＝投入時に統合を検討（旧実装はここを丸ごと捨てていた）
+written tmp/x1203/pia_open/01_0101_241-360.json
+
+--stderr--

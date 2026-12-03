@@ -1,0 +1,5988 @@
+{
+ "lg": "01",
+ "total": 3169,
+ "pages": 317,
+ "fetched_pages": 121,
+ "parsed": 678,
+ "new_name_in_db": 5,
+ "new": [
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635791",
+   "artist": "青山新コンサートツアー２６ー２７ ～裸の愛～ 東京",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2027/1/29(金)",
+   "venue": "浅草公会堂(東京都)",
+   "pref": "東京都",
+   "in_db": false,
+   "name_in_db": false
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671940",
+   "artist": "江崎かれら",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2027/1/10(日)",
+   "venue": "神楽坂天窓(東京都)",
+   "pref": "東京都",
+   "in_db": false,
+   "name_in_db": true
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645920",
+   "artist": "小椋佳 八ヶ岳スペシャル・ライブ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2027/5/7(金) ・ 2027/5/8(土)",
+   "venue": "八ヶ岳高原音楽堂(長野県)",
+   "pref": "長野県",
+   "in_db": false,
+   "name_in_db": false
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621687",
+   "artist": "角松敏生",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2026/12/19(土)",
+   "venue": "昭和女子大学 人見記念講堂(東京都)",
+   "pref": "東京都",
+   "in_db": false,
+   "name_in_db": true
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2614814",
+   "artist": "角松敏生",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2026/12/27(日)",
+   "venue": "神戸国際会館こくさいホール(兵庫県)",
+   "pref": "兵庫県",
+   "in_db": false,
+   "name_in_db": true
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642646",
+   "artist": "クズミミズク",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2026/12/11(金)",
+   "venue": "Ｓｅｒｂｉａｎ Ｎｉｇｈｔ(神奈川県)",
+   "pref": "神奈川県",
+   "in_db": false,
+   "name_in_db": false
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623025",
+   "artist": "斉藤和義",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2026/12/22(火)",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 フォレストホール(愛知県)",
+   "pref": "愛知県",
+   "in_db": false,
+   "name_in_db": true
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629072",
+   "artist": "さだ工務店",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "perfdate": "2027/1/22(金)",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都",
+   "in_db": false,
+   "name_in_db": true
+  }
+ ],
+ "rows": [
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642660",
+   "artist": "Ｉ ａｍ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＰＬＵＳＷＩＮ ＨＡＬＬ 大阪(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636724",
+   "artist": "Ｉｄｏｌ Ｘｍａｓ Ｆｅｓ ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜アリーナ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620459",
+   "artist": "Ｉ Ｄｏｎ’ｔ Ｌｉｋｅ Ｍｏｎｄａｙｓ．",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671107",
+   "artist": "毎日がクリスマス2026",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜赤レンガ倉庫１号館３Ｆホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671107",
+   "artist": "毎日がクリスマス2026",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜赤レンガ倉庫１号館３Ｆホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638298",
+   "artist": "愛の讃歌 過ぎゆく年に感謝を、迎える年に思いを馳せて",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "利根沼田文化会館 小ホール(群馬県)",
+   "pref": "群馬県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642960",
+   "artist": "ｉＢｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大阪ＲＵＩＤＯ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669963",
+   "artist": "IRIS MONDO",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台ＲＯＣＫＡＴＥＲＩＡ(宮城県)／ｃｌｕｂａｓｉａ(東京都)／ＧＲＩＴ ａｔ Ｓｈｉｂｕｙａ(東京都)／池下ＣＬＵＢ ＵＰＳＥＴ(愛知県)／アメリカ村 ＢＥＹＯＮＤ(大阪府)／神戸 太陽と虎(兵庫県)／ＡＬＭＩＧＨＴＹ(広島県)／福岡Ｑｕｅｂｌｉｃｋ(福岡県)",
+   "pref": "宮城県／東京都／愛知県／大阪府／兵庫県／広島県／福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671683",
+   "artist": "ILLIT",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬａＬａ ａｒｅｎａ ＴＯＫＹＯ－ＢＡＹ(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635172",
+   "artist": "ａｉｌｌｙ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＡＤＲＩＦＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637282",
+   "artist": "ｏｕｔｓｉｄｅ ｙｏｓｈｉｎｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "桜坂劇場 ホールＢ(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671638",
+   "artist": "AUF Booth 2026 -End of the year-",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＮＦ－Ｎｕｋａｔａ Ｎａｔｕｒｅ Ｆｉｅｌｄ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669627",
+   "artist": "藍井エイル",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636428",
+   "artist": "蒼井りるあ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｖｅａｔｓ Ｓｈｉｂｕｙａ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671664",
+   "artist": "青木隆治",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "千葉県文化会館 大ホール(千葉県)／東金文化会館 大ホール(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672226",
+   "artist": "Aonowa／HINONABE／至福ぽんちょ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "下北沢ＭＯＳＡｉＣ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640057",
+   "artist": "藍坊主",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新宿ＬＯＦＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633406",
+   "artist": "青山新",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浦安市文化会館 大ホール(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629048",
+   "artist": "青山新／木村徹二／風輪",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ウェスタ川越 ヤオコー大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635791",
+   "artist": "青山新コンサートツアー２６ー２７ ～裸の愛～ 東京",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浅草公会堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639505",
+   "artist": "赤犬",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "世界館(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637950",
+   "artist": "暁コンサート２０２７「和楽響奏」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なかのＺＥＲＯ 小ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629073",
+   "artist": "アカリトライブ２０２６ ～キャンドルの灯りと音楽で日本を元気に！～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本橋三井ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636227",
+   "artist": "上妻宏光／佐藤竹善",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "光市民ホール 大ホール(山口県)",
+   "pref": "山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635845",
+   "artist": "上妻宏光／佐藤竹善",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "山口市民会館 大ホール(山口県)",
+   "pref": "山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672042",
+   "artist": "AKi／DEZERT",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ストリームホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669964",
+   "artist": "秋山黄色",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＤＲＵＭ ＬＯＧＯＳ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669972",
+   "artist": "access",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳｋｙシアターＭＢＳ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642943",
+   "artist": "ＡＫＬＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｃｌｕｂ Ｆｒｅｅｄｏｍ(大分県)",
+   "pref": "大分県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643595",
+   "artist": "Ａｇａｉｎｓｔ Ｔｈｅ Ｃｕｒｒｅｎｔ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＥＡＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672066",
+   "artist": "浅井健一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＶＡＮＳ ＣＡＳＴＬＥ ＨＡＬＬ(奈良県)",
+   "pref": "奈良県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672066",
+   "artist": "浅井健一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ペニーレーン２４(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642876",
+   "artist": "あさうたワイドスペシャルコンサート Ｖｏｌ．３８",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なかのＺＥＲＯ 小ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640751",
+   "artist": "亜咲花",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｉ’Ｍ Ａ ＳＨＯＷ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640751",
+   "artist": "亜咲花",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ボトムライン(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644726",
+   "artist": "浅葱",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＨＥＡＶＥＮ’Ｓ ＲＯＣＫ さいたま新都心 ＶＪ－３(埼玉県)／新横浜ＮＥＷ ＳＩＤＥ ＢＥＡＣＨ！！(神奈川県)／ｅｌｌ．ＦＩＴＳ ＡＬＬ(愛知県)",
+   "pref": "埼玉県／神奈川県／愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644727",
+   "artist": "ＡＳＡＧＩ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＨＥＡＶＥＮ’Ｓ ＲＯＣＫ さいたま新都心 ＶＪ－３(埼玉県)／新横浜ＮＥＷ ＳＩＤＥ ＢＥＡＣＨ！！(神奈川県)／ｅｌｌ．ＦＩＴＳ ＡＬＬ(愛知県)",
+   "pref": "埼玉県／神奈川県／愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672196",
+   "artist": "浅野祥 三味線コンサート -温故知新-",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浜離宮朝日ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637947",
+   "artist": "浅利史花カルテット",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ウィンディアホール（豊川市音羽文化ホール）(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637967",
+   "artist": "アザミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アメリカ村 ＢＥＹＯＮＤ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632480",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "本多の森北電ホール(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638896",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェニックス・プラザ エルピス 大ホール(福井県)",
+   "pref": "福井県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638897",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新潟県民会館 大ホール(新潟県)",
+   "pref": "新潟県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632481",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ホクト文化ホール 大ホール(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640182",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "高崎芸術劇場 大劇場(群馬県)",
+   "pref": "群馬県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621597",
+   "artist": "ＡＳＣＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＳＡＫＡ ＭＵＳＥ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2610486",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "やまぎん県民ホール(山形県)／會津風雅堂(福島県)",
+   "pref": "山形県／福島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2610486",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "盛岡市民文化ホール 大ホール(岩手県)",
+   "pref": "岩手県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2611904",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島文化学園ＨＢＧホール(広島県)／ＫＤＤＩ維新ホール(山口県)",
+   "pref": "広島県／山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2613275",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌文化芸術劇場ｈｉｔａｒｕ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628147",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクトシティ浜松 大ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628147",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクトシティ浜松 大ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626038",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ベネックス長崎ブリックホール 大ホール(長崎県)",
+   "pref": "長崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632588",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "那覇文化芸術劇場 なはーと 大劇場(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626039",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ミズ ウェルビー ホール 大ホール(佐賀県)",
+   "pref": "佐賀県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626039",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "宮崎市民文化ホール 大ホール(宮崎県)",
+   "pref": "宮崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2622457",
+   "artist": "ＡＳＫＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新来島高知重工ホール オレンジホール(高知県)",
+   "pref": "高知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640989",
+   "artist": "ＡＳＴＥＲＩＳＭ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＩＮＳＡ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643551",
+   "artist": "ＡＳＴＥＲＩＳＭ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｈｏｕｓｅ Ａｎｉｍａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643147",
+   "artist": "ＡＳＴＥＲＩＳＭ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｅｌｌ．ＦＩＴＳ ＡＬＬ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642005",
+   "artist": "ＡＳＴＥＲＩＳＭ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644695",
+   "artist": "ＡＳＴＥＲＩＳＭ／Ａｚａｍｉ／ＵＮＷＡＶＥＲＩＮＧ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "池下ＣＬＵＢ ＵＰＳＥＴ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643130",
+   "artist": "足立佳奈",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｄａｉｋａｎｙａｍａ 晴れたら空に豆まいて(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637193",
+   "artist": "Ａｄｕｌｔ ｆａｍｉｌｙ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸 太陽と虎(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670945",
+   "artist": "ASH DA HERO",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671021",
+   "artist": "あつこ＆タニケン ハッピードレミ ハウス Atsuko 10th Anniversary Concert",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "世田谷区・烏山区民会館 ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671021",
+   "artist": "あつこ＆タニケン ハッピードレミ ハウス Atsuko 10th Anniversary Concert",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "クレオ大阪東(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636038",
+   "artist": "吾妻光良 ＆ Ｔｈｅ Ｓｗｉｎｇｉｎｇ Ｂｏｐｐｅｒｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋クラブクアトロ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642458",
+   "artist": "吾妻光良＆Ｔｈｅ Ｓｗｉｎｇｉｎｇ Ｂｏｐｐｅｒｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｇａｔｅ’ｓ７(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2646088",
+   "artist": "ＡＮＩＳＯＮ ＩＳ ＪＵＳＴＩＣＥ －アニソンを信じろ－",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＹＮＣ ｎｏｒｔｈ ＬＥＧＡＣＹ ＦＬＯＯＲ(北海道)／秋葉原ＭＯＧＲＡ(東京都)／ｃｌｕｂ ＪＢ’Ｓ(愛知県)／ＣＩＲＣＵＳ Ｏｓａｋａ(大阪府)／ＣＬＵＢ Ｌｏｕｎｇｅ ＣＲＯＷＮ(沖縄県)",
+   "pref": "北海道／東京都／愛知県／大阪府／沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638523",
+   "artist": "アニソンスペシャルコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "川越町あいあいホール(三重県)",
+   "pref": "三重県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670741",
+   "artist": "ANISON PREMIUM LIVE ささきいさお×堀江美都子×影山ヒロノブ×遠藤正明",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京エレクトロンホール宮城(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643088",
+   "artist": "－１０ｔｈ Ａｎｎｉｖｅｒｓａｒｙ－ 辰巳ゆうとデビューデーコンサート２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "北とぴあ さくらホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672261",
+   "artist": "アニメ『怪獣8号』DJ大作戦＠銀座基地",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＰＬＵＭ ＧＩＮＺＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635188",
+   "artist": "ａｎｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "豊洲ＰＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671250",
+   "artist": "ANORAK!",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋クラブクアトロ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671250",
+   "artist": "ANORAK!",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｆ．Ａ．Ｄ ＹＯＫＯＨＡＭＡ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633700",
+   "artist": "Ａ Ｈｕｎｄｒｅｄ Ｂｉｒｄｓ Ｏｒｃｈｅｓｔｒａ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なんばＨａｔｃｈ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620810",
+   "artist": "Ａ Ｐｅｒｆｅｃｔ Ｃｉｒｃｌｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｏｓａｋａ Ｂａｙｓｉｄｅ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620537",
+   "artist": "Ａ Ｐｅｒｆｅｃｔ Ｃｉｒｃｌｅ／Ｐｕｓｃｉｆｅｒ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672550",
+   "artist": "AFTER X’MAS!! JOIN",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2667868",
+   "artist": "a flood of circle",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岡山ペパーランド(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2667868",
+   "artist": "a flood of circle",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "米子ｌａｕｇｈｓ(鳥取県)",
+   "pref": "鳥取県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637964",
+   "artist": "ａ ｆｌｏｏｄ ｏｆ ｃｉｒｃｌｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "恵比寿ザ・ガーデンホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670745",
+   "artist": "阿部顕嵐",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｎａｍｂａ（ＯＳＡＫＡ）(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670745",
+   "artist": "阿部顕嵐",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＴ Ｚｅｐｐ Ｙｏｋｏｈａｍａ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639071",
+   "artist": "安部恭弘",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "スペードボックス(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635000",
+   "artist": "安部恭弘",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＨＩＢＵＹＡ ＰＬＥＡＳＵＲＥ ＰＬＥＡＳＵＲＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635002",
+   "artist": "安部恭弘",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＨＩＢＵＹＡ ＰＬＥＡＳＵＲＥ ＰＬＥＡＳＵＲＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641629",
+   "artist": "甘い暴力",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京キネマ倶楽部(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630304",
+   "artist": "甘い暴力",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642642",
+   "artist": "甘い暴力",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643898",
+   "artist": "甘い暴力",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＬＵＢ ＣＩＴＴＡ’(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643585",
+   "artist": "ａｍａｎｏｊａｃ ｐｒｅｓｅｎｔｓ「Ｐａｙ ｉｔ ｆｏｒｗａｒｄ」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新栄ＲＡＤ ｍｉｎｉ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643585",
+   "artist": "ａｍａｎｏｊａｃ ｐｒｅｓｅｎｔｓ「Ｐａｙ ｉｔ ｆｏｒｗａｒｄ」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新栄ＲＡＤ ｍｉｎｉ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671918",
+   "artist": "雨のパレード",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＷＷＷ Ｘ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645910",
+   "artist": "綾戸智恵 ＤＯ ＪＡＺＺ ＬＩＶＥ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "八ヶ岳高原音楽堂(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640004",
+   "artist": "綾戸智恵",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "南海浪切ホール 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637222",
+   "artist": "綾戸智恵 ＤＯ ＪＡＺＺ Ｃｈｒｉｓｔｍａｓ Ｌｉｖｅ ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＴＨＥ ＣＬＵＢ ＮＡＧＡＳＡＫＩ(長崎県)",
+   "pref": "長崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643629",
+   "artist": "新井清人",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "南堀江ｋｎａｖｅ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634291",
+   "artist": "荒川夏蓮 クリスマスライブショー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631539",
+   "artist": "Ａｒａｋｅｚｕｒｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634080",
+   "artist": "Ａｒａｋｅｚｕｒｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ボトムライン(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631834",
+   "artist": "Ａｒａｋｅｚｕｒｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＥＡＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645457",
+   "artist": "Ａｒａｋｅｚｕｒｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｕ★ＳＴＯＮＥ(滋賀県)",
+   "pref": "滋賀県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643922",
+   "artist": "Ａｌａｓｋａ Ｊａｍ／ＨＥＰ ＢＵＲＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "池下ＣＬＵＢ ＵＰＳＥＴ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671248",
+   "artist": "ARABAKI Special 陸奥残響－TRIAD－",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＬＵＢ ＣＩＴＴＡ’(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627173",
+   "artist": "荒牧陽子×松浦航大",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "市民会館シアーズホーム夢ホール（熊本市民会館）(熊本県)",
+   "pref": "熊本県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636348",
+   "artist": "荒牧陽子×よよよちゃん 歌まねジョイントコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "曳舟文化センター 劇場ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638286",
+   "artist": "荒牧陽子×よよよちゃん 歌まねジョイントコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "コミフ・ドリームホール ＫＵＫＩ 大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639731",
+   "artist": "新良幸人 ライブｖｏｌ．１０７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "桜坂劇場 ホールＢ(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671569",
+   "artist": "ALI",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626357",
+   "artist": "Ａｒｉ Ｈｉｃｋｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＰＡＣＥ ＯＤＤ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672542",
+   "artist": "ARIFUJI WEEKENDERS 2027",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "有馬富士公園 休養ゾーン(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641811",
+   "artist": "有安杏果",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671785",
+   "artist": "Arcadia Party!! 東名阪 split tour",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｙｏｇｉｂｏ ＭＥＴＡ ＶＡＬＬＥＹ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639700",
+   "artist": "アロージャズオーケストラ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "兵庫県立芸術文化センター ＫＯＢＥＬＣＯ大ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644177",
+   "artist": "淡路波乗亭ニューイヤーコンサート２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "青海波 波乗亭(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636413",
+   "artist": "Ａｎｓｗｅｒ ｔｏ Ｒｅｍｅｍｂｅｒ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＷＷＷ Ｘ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633055",
+   "artist": "ＡＮＴＨＥＭ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新横浜ＮＥＷ ＳＩＤＥ ＢＥＡＣＨ！！(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2622667",
+   "artist": "アンダーグラフ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＲＯＣＫＴＯＷＮ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2622667",
+   "artist": "アンダーグラフ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＩＲＣＵＳ ＮＡＧＯＹＡ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645843",
+   "artist": "ＵＮＤＥＲＷＯＲＬＤ／Ｂｒｕｔａｌｉｓｍｕｓ ３０００",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＧＣ ＨＡＬＬ ＡＲＩＡＫＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672143",
+   "artist": "ANTS HOUSE 2026 大忘年会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671646",
+   "artist": "アンと私",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "金沢ＧＯＬＤ ＣＲＥＥＫ(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671646",
+   "artist": "アンと私",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＲＡＺＹＭＡＭＡ ２ｎｄ Ｒｏｏｍ(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636375",
+   "artist": "Ｅｎｆａｎｔｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2614211",
+   "artist": "杏里",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "沖縄コンベンションセンター 劇場棟(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642758",
+   "artist": "Ａｎｌｙ×シシノオドシ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ＭＯＤ’Ｓ(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672006",
+   "artist": "UNLIMITS",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｆ．Ａ．Ｄ ＹＯＫＯＨＡＭＡ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671128",
+   "artist": "EARTHSHAKER",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "エレクトリック・レディ・ランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671128",
+   "artist": "EARTHSHAKER",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浅草花劇場(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627338",
+   "artist": "ＡＲＴ－ＳＣＨＯＯＬ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋クラブクアトロ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628173",
+   "artist": "ＡＲＴ－ＳＣＨＯＯＬ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "磔磔(京都府)／Ｓｈａｎｇｒｉ－Ｌａ(大阪府)",
+   "pref": "京都府／大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627584",
+   "artist": "ＡＲＴ－ＳＣＨＯＯＬ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628940",
+   "artist": "Ｒ８００コンサート 今岡友美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "扶桑文化会館(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628938",
+   "artist": "Ｒ８００コンサート＜３回通し券＞",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "扶桑文化会館(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628944",
+   "artist": "Ｒ８００コンサート 馬場淳史",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "扶桑文化会館(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634602",
+   "artist": "イイオルタナビ ＃００６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＡＧＯＹＡ ＪＡＭＭＩＮ’(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640487",
+   "artist": "イェソン",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜ＢＵＮＴＡＩ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2564372",
+   "artist": "いきものがかり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なら１００年会館 大ホール(奈良県)",
+   "pref": "奈良県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2564372",
+   "artist": "いきものがかり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "本多の森北電ホール(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633983",
+   "artist": "いぎなり東北産",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ゼビオアリーナ仙台(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641077",
+   "artist": "伊澤一葉",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｔｏｐ Ｎｏｔｅ(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637423",
+   "artist": "石井竜也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "枚方市総合文化芸術センター 関西医大 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632656",
+   "artist": "石川県立音楽堂開館２５周年記念 和洋コラボレーションコンサート チャリック弦楽四重奏団＆邦楽四重奏団",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "石川県立音楽堂 邦楽ホール(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630860",
+   "artist": "石川さゆり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "森ノ宮ピロティホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640020",
+   "artist": "石川さゆり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "関内ホール 大ホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637443",
+   "artist": "石川さゆり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "松山市民会館 大ホール(愛媛県)",
+   "pref": "愛媛県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627655",
+   "artist": "石川さゆりコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アイプラザ豊橋 講堂(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628224",
+   "artist": "石川さゆりコンサート ～極上のアンサンブル～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "シンフォニアテクノロジー響ホール伊勢 大ホール(三重県)",
+   "pref": "三重県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641577",
+   "artist": "石川さゆりコンサート ～極上のアンサンブル～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ひの煉瓦ホール（日野市民会館） 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632339",
+   "artist": "石川智晶",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本橋三井ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638715",
+   "artist": "石川ひとみ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本橋三井ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639855",
+   "artist": "石黒友梨／岩本ひなた",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神楽坂天窓(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671140",
+   "artist": "石崎ひゅーい",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ザ・ヒロサワ・シティ会館 小ホール(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671140",
+   "artist": "石崎ひゅーい",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なんとエナジー文化創造センター ヘリオス(富山県)",
+   "pref": "富山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645219",
+   "artist": "石田泰尚（ｖｌ）／浅野祥（三味線）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "電気文化会館 ザ・コンサートホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670733",
+   "artist": "石若駿トリオ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "響の森 桶川市民ホール 大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645907",
+   "artist": "石若駿 トリオ＋馬場智章",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "八ヶ岳高原音楽堂(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671422",
+   "artist": "石若駿 パーカッション・リサイタルII",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浜離宮朝日ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644709",
+   "artist": "石若 駿トリオ＋１ ツアー２０２７『Ｍａｂｕｉ』",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｉｉｃｈｉｋｏ 音の泉ホール(大分県)",
+   "pref": "大分県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630686",
+   "artist": "ＩＺＵＭＩ ＪＡＺＺ ＮＩＧＨＴ ２０２７ 小曽根真 Ｓｏｌｏ＆Ｄｕｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "住友生命いずみホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629856",
+   "artist": "伊勢正三",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "栃木県総合文化センター メインホール(栃木県)",
+   "pref": "栃木県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640929",
+   "artist": "伊勢正三",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫ大阪ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643728",
+   "artist": "市川由紀乃コンサート 爛漫",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浅草公会堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630705",
+   "artist": "一路真輝 クリスマススペシャル２０２６ ｗｉｔｈ京フィルピアノクインテット",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "メニコン シアターＡｏｉ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630155",
+   "artist": "【１回目】ブレーメンの音楽隊がやってくる！",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "板橋区立文化会館 大会議室(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635485",
+   "artist": "五木ひろし・由紀さおり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岡山芸術創造劇場 ハレノワ 大劇場(岡山県)／レクザムホール 大ホール(香川県)",
+   "pref": "岡山県／香川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635265",
+   "artist": "五木ひろし／由紀さおり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "宇都宮市文化会館 大ホール(栃木県)／サンシティ越谷市民ホール 大ホール(埼玉県)／市川市文化会館 大ホール(千葉県)／Ｊ：ＣＯＭホール八王子(東京都)／アクトシティ浜松 大ホール(静岡県)",
+   "pref": "栃木県／埼玉県／千葉県／東京都／静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636479",
+   "artist": "五木ひろし／由紀さおり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌文化芸術劇場ｈｉｔａｒｕ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644829",
+   "artist": "伊藤ゴロー、パウラ・モレレンバウム、ジャキス・モレレンバウム",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＣＢホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639885",
+   "artist": "伊藤政則の『遺言』Ｖｏｌ．２５",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "文京シビックホール 小ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638956",
+   "artist": "伊藤千晃",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜みなとみらいブロンテ（Ｂｒｏｎｔｈ．ＬＩＶＥ）(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671908",
+   "artist": "伊藤美来",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫ大阪ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640181",
+   "artist": "伊東洋平",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台市太白区文化センター 楽楽楽ホール(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629944",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌近松(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629955",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "千葉ＬＯＯＫ(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629955",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "水戸ライトハウス(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639601",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "金沢ＡＺ(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635920",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台 ｄａｒｗｉｎ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639606",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "長野ＣＬＵＢ ＪＵＮＫ ＢＯＸ(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628950",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "静岡ＵＭＢＥＲ(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630064",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＥＶＥＲＬＡＮＤ(奈良県)",
+   "pref": "奈良県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630064",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637616",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＤＩＭＥ(香川県)",
+   "pref": "香川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637111",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ＣＢ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636210",
+   "artist": "１７１",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島Ｃａｖｅ－Ｂｅ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627769",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623105",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "栃木県総合文化センター メインホール(栃木県)",
+   "pref": "栃木県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635168",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "川口リリア・フカガワみらいホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635180",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "水戸市民会館 グロービスホール(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635357",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "よこすか芸術劇場(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635361",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｊ：ＣＯＭホール八王子(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641114",
+   "artist": "稲垣潤一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "富山県民会館 ホール(富山県)",
+   "pref": "富山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625276",
+   "artist": "稲垣潤一・八神純子 ～歌は時を越えて～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "那覇文化芸術劇場 なはーと 大劇場(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2622793",
+   "artist": "ＴＨＥイナズマ戦隊",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＷＷＷ Ｘ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640598",
+   "artist": "ＴＨＥイナズマ戦隊",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＤＲＵＭ Ｂｅ－１(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632620",
+   "artist": "因幡晃",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｊａｚｚ Ｃｌｕｂ ＢＩＬＬＩＥ(山口県)",
+   "pref": "山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632621",
+   "artist": "因幡晃",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "石橋文化会館 小ホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641833",
+   "artist": "因幡晃",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フォークソングバー フラワー(宮崎県)",
+   "pref": "宮崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639978",
+   "artist": "因幡晃",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新富町文化会館 イベントホール(宮崎県)／カクイックス交流センター 中ホール(鹿児島県)",
+   "pref": "宮崎県／鹿児島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639651",
+   "artist": "因幡晃",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "千葉市美浜文化ホール メインホール(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643200",
+   "artist": "「祈りと再生のメサイア」全曲演奏",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "市民会館シアーズホーム夢ホール（熊本市民会館）(熊本県)",
+   "pref": "熊本県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639619",
+   "artist": "今池“遊覧”音楽祭 其の１４",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ボトムライン／ＣＬＵＢ ＵＰＳＥＴ／ＴＯＫＵＺＯ／他(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635149",
+   "artist": "イルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫ大阪ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635147",
+   "artist": "イルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "南海浪切ホール 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635674",
+   "artist": "イルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "あげお富士住建ホール 大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633651",
+   "artist": "イルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "刈谷市総合文化センター アイリス 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634413",
+   "artist": "イルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "関内ホール 大ホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635468",
+   "artist": "岩崎宏美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京エレクトロンホール宮城(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635891",
+   "artist": "岩崎宏美／岩崎良美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大宮ソニックシティ 大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640088",
+   "artist": "岩崎宏美／岩崎良美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "すみだトリフォニーホール 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638209",
+   "artist": "岩崎宏美・岩崎良美ファンタスティックオーケストラコンサート２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "兵庫県立芸術文化センター ＫＯＢＥＬＣＯ大ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639534",
+   "artist": "岩崎宏美・岩崎良美ファンタスティックオーケストラコンサート２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "愛知県芸術劇場 コンサートホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637789",
+   "artist": "岩崎宏美・サーカス・渡辺真知子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島文化学園ＨＢＧホール(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641540",
+   "artist": "岩崎宏美・サーカス・渡辺真知子 ～時代を彩る歌姫たち～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岡山芸術創造劇場 ハレノワ 大劇場(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636483",
+   "artist": "岩崎宏美・渡辺真知子・岩崎良美 ～時代を彩る歌姫たち～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌文化芸術劇場ｈｉｔａｒｕ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643654",
+   "artist": "ＩＷＡ ＲＯＣＫ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645870",
+   "artist": "インカレ＆ユース混声合唱団ＶｏｃｅｓＰａｃｉｓ 第５回定期演奏会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島流川教会(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639532",
+   "artist": "ＩＮＣＯＧＮＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台ＰＩＴ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643079",
+   "artist": "ＩＮＣＯＧＮＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓａｐｐｏｒｏ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639218",
+   "artist": "ＩＮＣＯＧＮＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｆｕｋｕｏｋａ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640043",
+   "artist": "ＩＮＣＯＧＮＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｎａｍｂａ（ＯＳＡＫＡ）(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641329",
+   "artist": "ＩＮＣＯＧＮＩＴＯ×Ｋｒｏｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "高崎芸術劇場 スタジオシアター(群馬県)",
+   "pref": "群馬県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2666010",
+   "artist": "indigo la End",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台サンプラザホール(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626955",
+   "artist": "インナージャーニー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－Ｃｒｅｓｔ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638175",
+   "artist": "インナージャーニー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ Ｐａｎｇｅａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644710",
+   "artist": "ＩＶＡＮ ＬＩＮＳ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "高崎芸術劇場 スタジオシアター(群馬県)",
+   "pref": "群馬県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669056",
+   "artist": "eastern youth",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ペニーレーン２４(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637928",
+   "artist": "Ｅａｓｔ Ｏｆ Ｅｄｅｎ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＡＡＴ 神奈川芸術劇場 ホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630310",
+   "artist": "イーダ・エリナ東京コンサート２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "聖書キリスト教会 東京教会(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671823",
+   "artist": "「ウィッチャー」IN コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626119",
+   "artist": "ウィンファイブオカヤマ－其の伍－",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＲＡＺＹＭＡＭＡ ２ｎｄ Ｒｏｏｍ(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670704",
+   "artist": "WEEZER",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京ガーデンシアター(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671987",
+   "artist": "ウェイウェイ・ウー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "きゅりあん（品川区立総合区民会館） 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642795",
+   "artist": "植草克秀",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "グランドプリンスホテル大阪ベイ プリンスボールルーム(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640014",
+   "artist": "ＷＥＳＴＳＩＤＥ ＣＯＷＢＯＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＷＷＷ Ｘ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642596",
+   "artist": "上田正樹 Ｒ＆Ｂ ＢＡＮＤ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637682",
+   "artist": "上野大樹",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＧＯＯＤ ＴＥＭＰＯ －ＭＵＳＩＣ， ＢＡＲ ＆ ＰＬＡＮＴＳ－(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637685",
+   "artist": "上野大樹",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｇａｔｅ’ｓ７(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631931",
+   "artist": "上野大樹",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "くう ＣＯＯ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632208",
+   "artist": "上野大樹",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｈｏｕｓｅ Ａｎｉｍａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637240",
+   "artist": "上野大樹",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＷＥＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670490",
+   "artist": "上原ひろみ×熊谷和徳",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京国際フォーラム ホールＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641940",
+   "artist": "宇崎竜童",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "兵庫県立芸術文化センター 阪急 中ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627972",
+   "artist": "宇崎竜童",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクトシティ浜松 中ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641948",
+   "artist": "宇崎竜童",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "やまと芸術文化ホール メインホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641955",
+   "artist": "宇崎竜童",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｉｉｃｈｉｋｏ 音の泉ホール(大分県)",
+   "pref": "大分県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641959",
+   "artist": "宇崎竜童",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都劇場(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641960",
+   "artist": "宇崎竜童",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "愛知県産業労働センター ウインクあいち 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624970",
+   "artist": "宇崎竜童 弾き語りライブ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新歌舞伎座(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645911",
+   "artist": "宇崎竜童 弾き語りＬＩＶＥ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "八ヶ岳高原音楽堂(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631557",
+   "artist": "汐れいら",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637760",
+   "artist": "歌心りえ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ニッショーホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641618",
+   "artist": "うたとコカリナとピアノのコンサート 春風は水を呼ぶ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ほねごり杜のホールはしもと 多目的室(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634113",
+   "artist": "打首獄門同好会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "カナモトホール(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634164",
+   "artist": "打首獄門同好会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新潟テルサ(新潟県)",
+   "pref": "新潟県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631211",
+   "artist": "打首獄門同好会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸国際会館こくさいホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630308",
+   "artist": "打首獄門同好会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "トークネットホール仙台 大ホール(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632012",
+   "artist": "打首獄門同好会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 フォレストホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629488",
+   "artist": "打首獄門同好会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡国際会議場 メインホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637363",
+   "artist": "宇徳敬子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸布引ハーブ園 森のホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643454",
+   "artist": "「梅垣義明の青い遺言状」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "吉祥寺Ｓｔａｒ Ｐｉｎｅ’ｓ Ｃａｆｅ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669477",
+   "artist": "梅田サイファー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本武道館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641145",
+   "artist": "浦田兄弟",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｆｕｋｕｏｋａ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638707",
+   "artist": "売野雅勇／萩田光雄",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "古賀政男音楽博物館 けやきホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632815",
+   "artist": "ウルトラ寿司ふぁいやー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629901",
+   "artist": "ウルフルズ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェスティバルホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670457",
+   "artist": "UVERworld",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜アリーナ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638893",
+   "artist": "ＵＶＥＲｗｏｒｌｄ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本武道館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2614175",
+   "artist": "エイアイカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671526",
+   "artist": "映画公開45周年記念『E.T.』in コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644763",
+   "artist": "ＨＡＢ金沢アイドルフェス",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "本多の森北電ホール(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631029",
+   "artist": "Ｈ ＺＥＴＴ Ｍ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "心斎橋ＰＡＲＣＯ １４Ｆ ＳＰＡＣＥ１４(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630771",
+   "artist": "Ｈ ＺＥＴＴ Ｍ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋市千種文化小劇場(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2618420",
+   "artist": "Ｈ ＺＥＴＴＲＩＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "昭和女子大学 人見記念講堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631659",
+   "artist": "ＨＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "加茂文化会館 大ホール(新潟県)",
+   "pref": "新潟県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631661",
+   "artist": "ＨＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "高周波文化ホール（射水市新湊中央文化会館）(富山県)",
+   "pref": "富山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2607837",
+   "artist": "ＨＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸国際会館こくさいホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621417",
+   "artist": "ＨＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島上野学園ホール(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621417",
+   "artist": "ＨＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "倉敷市民会館(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631488",
+   "artist": "ＨＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "沖縄コンベンションセンター 展示棟(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632916",
+   "artist": "エイハブ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＵＮＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633254",
+   "artist": "江上兄弟の昭和歌謡コンサート（松戸１月公演）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "松戸市民劇場(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632952",
+   "artist": "江上怜那クリスマスコンサート２０２６（瑞江１２月公演）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "江戸川区東部フレンドホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623235",
+   "artist": "ＥＸＩＬＥ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京セラドーム大阪(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637629",
+   "artist": "ＥＧＯ－ＷＲＡＰＰＩＮ’",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェスティバルホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638446",
+   "artist": "江崎文武",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "恵比寿ザ・ガーデンホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671940",
+   "artist": "江崎かれら",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神楽坂天窓(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632160",
+   "artist": "ｅｓｑ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｈｉｌｌｓパン工場(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631894",
+   "artist": "ｅｓｑ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岡山・城下公会堂 ｉｎ ＫＯＴＹＡＥ(岡山県)／ＳＩＸ ＯＮＥ Ｌｉｖｅ ＭＯＯＮ(広島県)",
+   "pref": "岡山県／広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670481",
+   "artist": "ESPOIR TRIBE－エスポワール・トライブ－",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＴＡＣＨＩＫＡＷＡ ＳＴＡＧＥ ＧＡＲＤＥＮ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2613965",
+   "artist": "榎木孝明／竹内永和（ｇ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日経ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630354",
+   "artist": "ＥＶＥＲＬＯＮＧ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＨＯＫＡＧＥ－火影－(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630351",
+   "artist": "ＥＶＥＲＬＯＮＧ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＲＡＤ ＮＩＮＥ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670903",
+   "artist": "2026 FNC KINGDOM - THE FLOATING BAZAAR -",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ぴあアリーナＭＭ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645770",
+   "artist": "FM COCOLO＆FM802 SPECIAL PARTY 十二月のセプテンバー・ナイト～Back To '79～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｃｌｕｂ ＪＯＵＬＥ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640307",
+   "artist": "ＦＭ ＣＯＣＯＬＯ ＆ ｍｅｍｅ ３０ｔｈ Ａｎｎｉｖｅｒｓａｒｙ ＬＩＶＥ「Ａ Ｍｉｌｌｉｏｎ Ｔｈａｎｋｓ」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＴＯＯＴＨ ＴＯＯＴＨ ＭＡＲＴ ＦＯＯＤ ＨＡＬＬ＆ＮＩＧＨＴ ＦＥＳ(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672341",
+   "artist": "FMヨコハマ「深夜の音楽食堂」10th ANNIVERSARY 向井秀徳×松重豊～地獄の諸行無常～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＴ Ｚｅｐｐ Ｙｏｋｏｈａｍａ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639788",
+   "artist": "ＦＭＹ ＬＩＶＥＨＯＵＳＥ ＳＥＲＩＥＳ ＲＡＤＩＯ ＣＲＵＳＨ Ｖｏｌ．２",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "周南ＲＩＳＩＮＧ ＨＡＬＬ(山口県)",
+   "pref": "山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634066",
+   "artist": "ＭＣ ＴＹＳＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜アリーナ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670093",
+   "artist": "M-line Special 2026 Autumn ～NOCTURNE～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＴ Ｚｅｐｐ Ｙｏｋｏｈａｍａ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644707",
+   "artist": "襟立玉英×亀井登志夫 東海道五十七次「書」と「音」の行脚 ～日本のこころを、世界へ～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "リーガロイヤルホテル大阪 ヴィニェット コレクション 山楽の間(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624114",
+   "artist": "エリック・マーティン",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡トヨタホールスカラエスパシオ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2626782",
+   "artist": "エリック・マーティン",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ダイアモンドホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636220",
+   "artist": "ＬＭ．Ｃ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＶＡＮＱＵＩＳＨ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629481",
+   "artist": "ＬＭ．Ｃ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸ＶＡＲＩＴ．(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643711",
+   "artist": "ＥＬＳＥＥ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＨＩＢＵＹＡ ＰＬＥＡＳＵＲＥ ＰＬＥＡＳＵＲＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644811",
+   "artist": "ＥＮＪＩＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋クラブクアトロ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634195",
+   "artist": "ＥＮＪＩＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638590",
+   "artist": "ＥＮＪＩＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640006",
+   "artist": "ＥＮＪＩＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台 ｄａｒｗｉｎ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625923",
+   "artist": "遠藤正明",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "第一生命ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671466",
+   "artist": "ENHYPEN",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "バンテリンドーム ナゴヤ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641452",
+   "artist": "えんぷてい",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｙｏｇｉｂｏ ＨＯＬＹ ＭＯＵＮＴＡＩＮ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671429",
+   "artist": "NMIXX",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "クロコくんホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641946",
+   "artist": "ＡＩ ＭＵＳＩＣ ＷＯＲＬＤ ２０２６ Ｘｍａｓ Ｓｐｅｃｉａｌ Ｌｉｖｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸・甲陽音楽＆ダンス専門学校(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671998",
+   "artist": "AA＝",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｆ．Ａ．Ｄ ＹＯＫＯＨＡＭＡ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669950",
+   "artist": "AK-69",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｕ★ＳＴＯＮＥ(滋賀県)",
+   "pref": "滋賀県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669950",
+   "artist": "AK-69",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｑｕａｒｔｅｒ(青森県)",
+   "pref": "青森県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621081",
+   "artist": "ＡＫＴ３６ ＣＯＮＣＥＲＴ ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島市南区民文化センター(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621690",
+   "artist": "ＡＣＥ ＣＯＬＬＥＣＴＩＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新栄シャングリラ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641989",
+   "artist": "ＡＣＥ ＣＯＬＬＥＣＴＩＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都ＦＡＮＪ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645645",
+   "artist": "ＡＣＥ ＣＯＬＬＥＣＴＩＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｔｈｅ ｆｉｖｅ ｍｏｒｉｏｋａ(岩手県)",
+   "pref": "岩手県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2646011",
+   "artist": "ＡＣＥ ＣＯＬＬＥＣＴＩＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636226",
+   "artist": "ＡＢＣ ｖｓ Ｊａｎｎｅ～Ｒｅｓｐｅｃｔ Ｃｏｖｅｒ ２ｍａｎ ＬＩＶＥ Ｔｈｅ ＦＩＮＡＬ～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＥＡＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671417",
+   "artist": "Oaiko×AVYSS pre.しるしはない",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＵＮＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2668984",
+   "artist": "Oaiko FES 2026 winter",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ／含む複数会場(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2622274",
+   "artist": "おいしくるメロンパン",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "昭和女子大学 人見記念講堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670077",
+   "artist": "OGRE YOU ASSHOLE",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639873",
+   "artist": "横道坊主",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ハートランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633776",
+   "artist": "ＯＷＶ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "両国国技館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642751",
+   "artist": "大洗高校マーチングバンド 第２９回ニューイヤーーコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アダストリアみとアリーナ(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672300",
+   "artist": "大江千里",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神奈川県立音楽堂（木のホール）(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672300",
+   "artist": "大江千里",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "小金井 宮地楽器ホール 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670658",
+   "artist": "大江千里トリオ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡市民ホール 中ホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672198",
+   "artist": "大江裕",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641475",
+   "artist": "大阪国際文化芸術プロジェクト「春の謡会２０２７」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大槻能楽堂(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641773",
+   "artist": "大阪国際文化芸術プロジェクト 名曲コンサートｉｎ大阪～時を超えたポップスの名曲を",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェスティバルホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638720",
+   "artist": "大阪桐蔭高等学校吹奏楽部サンタコンサートｉｎ姫路",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクリエひめじ 大ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639735",
+   "artist": "大島ｋｅｉｔａ／佐藤ひでゆき／山本隼也／コージーズ／虹音",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ハートランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639725",
+   "artist": "大島ｋｅｉｔａ／スペーズ／幻奏法師／木村玲美／かとうりさ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ハートランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639732",
+   "artist": "大島ｋｅｉｔａ／宮田大樹／Ｍｉｋｅｙ／ｐｏｍｕ／ＫＡＳＨＩ－ＭＡＳＨＩ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ハートランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639726",
+   "artist": "大島ｋｅｉｔａ／ＭｕＮｉ／８７頁の栞／世優子／Ｔｏｍｏｙａ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ハートランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635256",
+   "artist": "大月みやこ／伍代夏子／香西かおり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大宮ソニックシティ 大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635547",
+   "artist": "大橋タカシ＆小倉悠吾＆伊谷亜子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ ｓｐｏｔ ＲＡＧ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642174",
+   "artist": "大森靖子カウントダウンライブ２０２６－２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新宿ＬＯＦＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671777",
+   "artist": "大山太徳",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ザ・シンフォニーホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633053",
+   "artist": "大和田レインボウ・プロジェクト さくらホール ニューイヤー ジャズ・コンサート２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷区文化総合センター大和田 さくらホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630457",
+   "artist": "岡村孝子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632903",
+   "artist": "岡村孝子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 ビレッジホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671529",
+   "artist": "岡村靖幸",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大阪国際会議場 メインホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671529",
+   "artist": "岡村靖幸",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島ＪＭＳアステールプラザ 大ホール(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642508",
+   "artist": "オカモトショウ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｂｒｅｗ ｉｔ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670630",
+   "artist": "OKAMOTO'S",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "金沢ＡＺ(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670630",
+   "artist": "OKAMOTO'S",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ボトムライン(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2666714",
+   "artist": "OKAMOTO’S",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本武道館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669356",
+   "artist": "岡本真夜",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｉ’Ｍ Ａ ＳＨＯＷ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625896",
+   "artist": "沖仁（ｇ）／小沼ようすけ（ｇ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜市鶴見区民文化センター サルビアホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2619358",
+   "artist": "沖縄三線と澄んだ歌声で聴く沖縄音楽コンサート＆エイサー文化庁公演",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "リンクモア平安閣市民ホール(青森県)／ひたちなか市文化会館 小ホール(茨城県)／北とぴあ つつじホール(東京都)／フェニックス・プラザ 小ホール(福井県)／カクイックス交流センター 県民ホール(鹿児島県)",
+   "pref": "青森県／茨城県／東京都／福井県／鹿児島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629351",
+   "artist": "～沖縄の夜に迷い込む～ シマウタメイロ（大阪）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ジャングルゴリラ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620415",
+   "artist": "荻野目洋子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "北國新聞赤羽ホール(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641215",
+   "artist": "荻野目洋子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "中日ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639499",
+   "artist": "荻野目洋子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "沼津市民文化センター 大ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633061",
+   "artist": "奥井亜紀",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ｅｎｎ ２ｎｄ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670559",
+   "artist": "奥華子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "関内ホール 大ホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671492",
+   "artist": "小椋佳",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新居浜市市民文化センター 大ホール(愛媛県)",
+   "pref": "愛媛県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671492",
+   "artist": "小椋佳",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "鴻巣市文化センター（クレアこうのす） 大ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640858",
+   "artist": "小椋佳",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ぎふしんフォーラム 大ホール(岐阜県)",
+   "pref": "岐阜県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645920",
+   "artist": "小椋佳 八ヶ岳スペシャル・ライブ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "八ヶ岳高原音楽堂(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2690046",
+   "artist": "ｏｓａｇｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｈｏｕｓｅ Ａｎｉｍａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644293",
+   "artist": "ｏｓａｇｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌Ｃｒａｚｙ Ｍｏｎｋｅｙ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642482",
+   "artist": "ｏｓａｇｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ｅｎｎ ３ｒｄ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645988",
+   "artist": "ｏｓａｇｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡Ｑｕｅｂｌｉｃｋ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645731",
+   "artist": "ｏｓａｇｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島Ｃａｖｅ－Ｂｅ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644271",
+   "artist": "ｏｓａｇｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｅｌｌ．ＦＩＴＳ ＡＬＬ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2615298",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田芸術劇場シアター・ドラマシティ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2618708",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌市教育文化会館 大ホール(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2615305",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岡山芸術創造劇場 ハレノワ 中劇場(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641086",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "富山県高岡文化ホール 大ホール(富山県)",
+   "pref": "富山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636516",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都劇場(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639629",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＸ ＴＨＥＡＴＥＲ ＲＯＰＰＯＮＧＩ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636518",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "川口リリア・フカガワみらいホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630341",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクトシティ浜松 中ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636521",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳｋｙシアターＭＢＳ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636526",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "兵庫県立芸術文化センター 阪急 中ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636528",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "やまぎん県民ホール(山形県)",
+   "pref": "山形県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636530",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "愛知県産業労働センター ウインクあいち 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636531",
+   "artist": "尾崎亜美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "やまと芸術文化ホール メインホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643092",
+   "artist": "尾崎裕哉",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都劇場(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630868",
+   "artist": "尾崎裕哉Ｃｏｎｃｅｒｔ２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "板橋区立文化会館 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671045",
+   "artist": "押尾コータロー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なんばＨａｔｃｈ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2690408",
+   "artist": "ＯＺｗｏｒｌｄ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2646135",
+   "artist": "ＯＺｗｏｒｌｄ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｎａｇｏｙａ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2646090",
+   "artist": "ＯＺｗｏｒｌｄ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｎａｍｂａ（ＯＳＡＫＡ）(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631784",
+   "artist": "小曽根真 クリスマス・ジャズナイト２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "オーチャードホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627227",
+   "artist": "小曽根真 クリスマス スペシャル ｆｅａｔｕｒｉｎｇ アナ・マリア・ヨペック",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＣＢホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633647",
+   "artist": "小曽根真クリスマス・スペシャル “Ｆｏｒ Ｓｏｍｅｏｎｅ”",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "川口リリア・フカガワみらいホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638813",
+   "artist": "小曽根真トリオ “ＴＲｉＮＦｉＮｉＴＹ”",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "高崎芸術劇場 スタジオシアター(群馬県)",
+   "pref": "群馬県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627726",
+   "artist": "織田哲郎",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＸ ＴＨＥＡＴＥＲ ＲＯＰＰＯＮＧＩ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640445",
+   "artist": "小谷美紗子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｄｕｏ ＭＵＳＩＣ ＥＸＣＨＡＮＧＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669943",
+   "artist": "Ochunism",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＹＯＴＯ ＭＵＳＥ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669943",
+   "artist": "Ochunism",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "金沢ｖａｎｖａｎＶ４(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2631772",
+   "artist": "８ｏｔｔｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｙｏｇｉｂｏ ＨＯＬＹ ＭＯＵＮＴＡＩＮ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634887",
+   "artist": "おとぎ話",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＦＡＮＤＡＮＧＯ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624108",
+   "artist": "音輪会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都劇場(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632120",
+   "artist": "ＯＤＤ Ｆｏｏｔ Ｗｏｒｋｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644184",
+   "artist": "ＯＤＤ Ｆｏｏｔ Ｗｏｒｋｓ／ＮＩＫＯ ＮＩＫＯ ＴＡＮ ＴＡＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷近未来会館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629296",
+   "artist": "ＯｄｄＲｅ：",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645262",
+   "artist": "ＯｄｄＲｅ：",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＧＯＲＩＬＬＡ ＨＡＬＬ ＯＳＡＫＡ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641982",
+   "artist": "鬼の右腕",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＷＷＷ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635848",
+   "artist": "小沼ようすけ×中川英二郎 ｗｉｔｈ Ｓｐｅｃｉａｌ Ｇｕｅｓｔｓ：小野リサ、沖仁、林正樹",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "グランシップ 中ホール・大地(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638467",
+   "artist": "小野正利",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｉ’Ｍ Ａ ＳＨＯＷ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634221",
+   "artist": "小野リサ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "タワーホール船堀 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671302",
+   "artist": "小野リサ LISA ONO DUO TOUR “SUE ANN”",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本製鉄紀尾井ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637841",
+   "artist": "小野リサ Ｍｙ Ｓｏｎｇｓ～私の好きな歌～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫ大阪ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632939",
+   "artist": "おはなしと音楽「お楽しみＭｕｓｉｃ Ｂｏｘ」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ほねごり杜のホールはしもと 多目的室(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633824",
+   "artist": "小原孝／木村優一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＴＯＫＹＯ ＦＭホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640401",
+   "artist": "思い出野郎Ａチーム",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＷＷＷ Ｘ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2666571",
+   "artist": "Omoinotake",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "出雲市民会館 大ホール(島根県)",
+   "pref": "島根県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630785",
+   "artist": "小山田壮平",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "共済ホール(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630772",
+   "artist": "小山田壮平",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "中日ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630928",
+   "artist": "小山田壮平",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＬＯＶＥＺ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640265",
+   "artist": "小山田壮平",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＶＥＮＴ ＨＡＬＬ ｃｌｕｂ－Ｇ(岐阜県)",
+   "pref": "岐阜県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671758",
+   "artist": "Original Entertainment Paradise -おれパラ- TOUR 2026-アイニイク-",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アイプラザ豊橋 講堂(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671758",
+   "artist": "Original Entertainment Paradise -おれパラ- TOUR 2026-アイニイク-",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "南海浪切ホール 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669794",
+   "artist": "オレンジスパイニクラブ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2666269",
+   "artist": "ORANGE RANGE",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岩沼市民会館 大ホール(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2666269",
+   "artist": "ORANGE RANGE",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ビーコンプラザ フィルハーモニアホール(大分県)",
+   "pref": "大分県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639720",
+   "artist": "ＯＲＡＮＣＨＥ／空知堂",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "スペードボックス(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641524",
+   "artist": "尾張旭市ふるさと大使 岡野兄弟コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "尾張旭市文化会館 文化会館ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642514",
+   "artist": "ＯＮＳＴＡＧＥ ＲＵＮＷＡＹ ｐｒｅｓｅｎｔｅｄ ｂｙ ｇｌａｍｂ＋ＰＩＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638141",
+   "artist": "鬼太鼓座",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "北本市文化センター ホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671614",
+   "artist": "富士河口湖町オーストリア音楽国際交流事業 オーストリア・ミュージックフェスティバル2026",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "河口湖円形ホール(山梨県)",
+   "pref": "山梨県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2606267",
+   "artist": "ＡＵＢＡＤＥ ＨＡＬＬ Ｐｒｏｄｕｃｅ ヨリミチマチネコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "富山 オーバード・ホール 中ホール(富山県)",
+   "pref": "富山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644950",
+   "artist": "All I Clacks pre. Only We Are Fest.",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＴＲＩＡＮＧＬＥ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644257",
+   "artist": "ＯＬＥＤＩＣＫＦＯＧＧＹ／ＤＯＢＥＲＭＡＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "池下ＣＬＵＢ ＵＰＳＥＴ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627957",
+   "artist": "海援隊",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "レザンホール 大ホール(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632582",
+   "artist": "海援隊",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "八幡市文化センター 大ホール(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632583",
+   "artist": "海援隊",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "土岐市文化プラザ サンホール(岐阜県)",
+   "pref": "岐阜県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637173",
+   "artist": "海援隊",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "伊賀市文化会館 さまざまホール(三重県)",
+   "pref": "三重県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632362",
+   "artist": "開館３周年記念 ＲＩＮＡ Ｔｒｉｏ スペシャル・コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜市港北区民文化センター ミズキーホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640749",
+   "artist": "ＫＡＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "白金高輪 ＳＥＬＥＮＥ ｂ２(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633822",
+   "artist": "カキンツハルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "イスのサンケイホール鈴鹿(三重県)",
+   "pref": "三重県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670158",
+   "artist": "カキンツハルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓａｐｐｏｒｏ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670158",
+   "artist": "カキンツハルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｆｕｋｕｏｋａ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641848",
+   "artist": "カキンツハルカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＧＣ ＨＡＬＬ ＡＲＩＡＫＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635842",
+   "artist": "限りなき限界ｊｕｓｔ Ｃｈｒｉｓｔｍａｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641099",
+   "artist": "影山ヒロノブ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＧＥＭＩＮＩ Ｔｈｅａｔｅｒ (東京都)／ＢＥＲＯＮＩＣＡ(大阪府)",
+   "pref": "東京都／大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671618",
+   "artist": "CASIOPEA",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671618",
+   "artist": "CASIOPEA",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＬＵＢ ＣＩＴＴＡ’(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640896",
+   "artist": "柏木広樹・光田健一",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｊｕｋｅ(広島県)／スターピアくだまつ 展示ホール(山口県)",
+   "pref": "広島県／山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634589",
+   "artist": "かずき山盛り ｐｒｅ．「ガチじゃないやつ」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638167",
+   "artist": "風の音色 魂の音色 エスニカ「先祖の予言」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "宗次ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639253",
+   "artist": "片平里菜",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "紫明会館(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641472",
+   "artist": "勝手にＳＳＷ２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "調布市せんがわ劇場(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671715",
+   "artist": "加藤登紀子 ほろ酔いコンサート2026",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大宮ソニックシティ 大ホール(埼玉県)／ヒューリックホール東京(東京都)／関内ホール 大ホール(神奈川県)",
+   "pref": "埼玉県／東京都／神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671715",
+   "artist": "加藤登紀子 ほろ酔いコンサート2026",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "御園座(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635869",
+   "artist": "加藤登紀子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "やまと芸術文化ホール メインホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635870",
+   "artist": "加藤登紀子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｉｉｃｈｉｋｏ 音の泉ホール(大分県)",
+   "pref": "大分県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635871",
+   "artist": "加藤登紀子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡市民ホール 中ホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635150",
+   "artist": "角川博／木村徹二",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＯＢＥＬＣＯ真岡いちごホール 大ホール(栃木県)",
+   "pref": "栃木県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671318",
+   "artist": "cadode",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京キネマ倶楽部(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621687",
+   "artist": "角松敏生",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "昭和女子大学 人見記念講堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2614814",
+   "artist": "角松敏生",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸国際会館こくさいホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625370",
+   "artist": "角松敏生",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京エレクトロンホール宮城(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641014",
+   "artist": "カノエラナ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＳＴＡＲ ＬＯＵＮＧＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635045",
+   "artist": "カノエラナ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｓｏｍｅｎｏ ｋｙｏｔｏ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641969",
+   "artist": "カノエラナ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "池下ＣＬＵＢ ＵＰＳＥＴ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641010",
+   "artist": "カノエラナ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ 秘密(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641011",
+   "artist": "カノエラナ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "佐賀ＧＥＩＬＳ(佐賀県)",
+   "pref": "佐賀県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2668425",
+   "artist": "華原朋美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "タイハクホール名取 大ホール(宮城県)／大仙市大曲市民会館(秋田県)／シェルターなんようホール 大ホール(山形県)",
+   "pref": "宮城県／秋田県／山形県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2668425",
+   "artist": "華原朋美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "呉信用金庫ホール(広島県)／下関市民会館 大ホール(山口県)",
+   "pref": "広島県／山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639491",
+   "artist": "華原朋美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋文理大学文化フォーラム 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642478",
+   "artist": "華原朋美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "南海浪切ホール 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634794",
+   "artist": "華原朋美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＬＯＶＥＺ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672126",
+   "artist": "カミナリグモ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "下北沢 ＣＬＵＢ Ｑｕｅ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623286",
+   "artist": "神はサイコロを振らない",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｈａｎｅｄａ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630332",
+   "artist": "「カムカムエヴリバディ」なクリスマス",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新歌舞伎座(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672266",
+   "artist": "カメレオン・ライム・ウーピーパイ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈａｎｇｒｉ－Ｌａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641658",
+   "artist": "嘉門タツオ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東大阪市文化創造館 ジャトーハーモニー 小ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635313",
+   "artist": "辛島美登里",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本橋三井ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628345",
+   "artist": "辛島美登里・中西保志・中西圭三 コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "そぴあしんぐう 大ホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2668441",
+   "artist": "カラフルピーチ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "北九州メッセ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2622568",
+   "artist": "かりゆし５８",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 ビレッジホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621452",
+   "artist": "かりゆし５８",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "沖縄コンベンションセンター 劇場棟(沖縄県)",
+   "pref": "沖縄県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620430",
+   "artist": "かりゆし５８",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "沼津市民文化センター 小ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620421",
+   "artist": "かりゆし５８",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新来島高知重工ホール グリーンホール(高知県)",
+   "pref": "高知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2617148",
+   "artist": "かりゆし５８",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637690",
+   "artist": "Ｃｕｌｔｉｖａｔｅ ｖｏｌ．５",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ＦＥＶＥＲ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640007",
+   "artist": "Ｃａｌｍｅｒａ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＥＡＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669715",
+   "artist": "カルロス・トシキ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "なかのＺＥＲＯ 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642178",
+   "artist": "可憐なアイボリー",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜ＹＴＪホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644988",
+   "artist": "ＭＩＮＥ ＫＡＷＡＫＡＭＩ ＰＩＡＮＯ ＣＯＮＣＥＲＴ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都文化博物館 別館ホール(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640565",
+   "artist": "河口恭吾／井手麻理子",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "風来坊(愛媛県)",
+   "pref": "愛媛県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625356",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＤＤＩ維新ホール(山口県)",
+   "pref": "山口県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624428",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "リンクステーションホール青森(青森県)",
+   "pref": "青森県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635775",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡サンパレス(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635776",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ベネックス長崎ブリックホール 大ホール(長崎県)",
+   "pref": "長崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625186",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "水戸市民会館 グロービスホール(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635766",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェニックス・プラザ エルピス 大ホール(福井県)",
+   "pref": "福井県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629801",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 フォレストホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625820",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "松山市民会館 大ホール(愛媛県)",
+   "pref": "愛媛県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625456",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌文化芸術劇場ｈｉｔａｒｕ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625118",
+   "artist": "川崎鷹也",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "オリックス劇場(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627679",
+   "artist": "川中美幸",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "森町文化会館 大ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638793",
+   "artist": "川中美幸",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 フォレストホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625068",
+   "artist": "神田将プレミアム公演 奇跡のコンチェルト",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "霞町音楽堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671613",
+   "artist": "COUNTRY YARD",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＥＡＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642778",
+   "artist": "カンフル罪",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "納屋橋劇場(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641474",
+   "artist": "カンフル罪",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田ＢａｎａｎａＨａｌｌ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639769",
+   "artist": "カーネーション",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "恵比寿ザ・ガーデンルーム(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643390",
+   "artist": "ＧＡＯ ＬＩＶＥ ａｔ 祇園ＪＴＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645948",
+   "artist": "ガガガＳＰ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ボトムライン(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643240",
+   "artist": "ガガガＳＰ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈａｎｇｒｉ－Ｌａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642866",
+   "artist": "ガガガＳＰ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＬＵＢ ＣＩＴＴＡ’(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636745",
+   "artist": "ＧＡＳＯＬＩＮＥ／柳家睦とラットボーンズ／Ｏｉ－ＳＫＡＬＬ ＭＡＴＥＳ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋クラブクアトロ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2619454",
+   "artist": "Ｇａｃｈａｒｉｃ Ｓｐｉｎ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "エレクトリック・レディ・ランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624299",
+   "artist": "ガラスの靴は落とさない",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＰＩＲＩＴＵＡＬ ＬＯＵＮＧＥ(北海道)／下北沢ＤａｉｓｙＢａｒ(東京都)",
+   "pref": "北海道／東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2646277",
+   "artist": "ガラスの靴は落とさない",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＳＱＵＡＲＥ ２ｎｄ ＬＩＮＥ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670793",
+   "artist": "がらり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＷＷＷ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643525",
+   "artist": "ＧＵＲＲＩＥＲＳ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＵＮＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640828",
+   "artist": "ＧＡＮＧＡ ＺＵＭＢＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新宿文化センター 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2667625",
+   "artist": "KI_EN",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＹＯＴＯ ＭＵＳＥ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632968",
+   "artist": "輝＆輝",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "宗次ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640738",
+   "artist": "菊地成孔 ３ＤＡＹＳ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "新宿 ＰＩＴ ＩＮＮ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2625260",
+   "artist": "岸谷香",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "幸手市民文化体育館（アスカル幸手） さくらホール(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669937",
+   "artist": "来生たかお",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェスティバルホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639244",
+   "artist": "北谷琉喜",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "自由学園明日館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643872",
+   "artist": "キタニタツヤ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＧＬＩＯＮ ＡＲＥＮＡ ＫＯＢＥ(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627772",
+   "artist": "きたまえ↑２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌市民交流プラザ クリエイティブスタジオ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632569",
+   "artist": "吉川晃司",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "市民会館シアーズホーム夢ホール（熊本市民会館）(熊本県)",
+   "pref": "熊本県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644622",
+   "artist": "キック・アウト・ザ・ポップス！",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＲＡＺＹＭＡＭＡ ＫＩＮＧＤＯＭ(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638581",
+   "artist": "Kids meet Jazz！with May J. スペシャル・コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "枚方市総合文化芸術センター 関西医大 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671023",
+   "artist": "KID FRESINO",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェスティバルホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642338",
+   "artist": "城月梨奈",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "中目黒ＧＴプラザホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624770",
+   "artist": "キノコホテル",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｓｈｉｎｊｕｋｕ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670831",
+   "artist": "KIMIKA",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＨＩＢＵＹＡ ＰＬＥＡＳＵＲＥ ＰＬＥＡＳＵＲＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637755",
+   "artist": "奇妙礼太郎",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌市時計台ホール(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669624",
+   "artist": "奇妙礼太郎BAND",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京キネマ倶楽部(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671995",
+   "artist": "奇妙礼太郎BAND／在日ファンク",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "かつしかシンフォニーヒルズ モーツァルトホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642208",
+   "artist": "ＫＩＭ ＧＯＲＤＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｙｏｇｉｂｏ ＭＥＴＡ ＶＡＬＬＥＹ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642347",
+   "artist": "ＫＩＭ ＧＯＲＤＯＮ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＡＮＤＡ ＳＱＵＡＲＥ ＨＡＬＬ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642029",
+   "artist": "木村充揮",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "磔磔(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670304",
+   "artist": "木村カエラ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641659",
+   "artist": "木村徹二コンサート２０２７ 名古屋公演 ～熱唱！アイアンボイス～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 ビレッジホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670631",
+   "artist": "CAT POWER",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＸ ＴＨＥＡＴＥＲ ＲＯＰＰＯＮＧＩ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641137",
+   "artist": "Ｃａｒａｖａｎ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｊｕｋｅ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669827",
+   "artist": "CANDY TUNE",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京ガーデンシアター(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637488",
+   "artist": "ＣＡＮＤＹ ＴＵＮＥ 福山梨乃 生誕祭 ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＧＣ ＨＡＬＬ ＡＲＩＡＫＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641065",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｏｕｌ Ｐｏｗｅｒ(富山県)",
+   "pref": "富山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641066",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "長野ＣＬＵＢ ＪＵＮＫ ＢＯＸ(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640396",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "兵庫県立芸術文化センター ＫＯＢＥＬＣＯ大ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628908",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｈｏｕｓｅ 浜松 窓枠(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2615799",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ダイアモンドホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2612586",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸 太陽と虎(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2611986",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＹＥＢＩＳＵ ＹＡ ＰＲＯ(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627249",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "高知Ｘ－ｐｔ．(高知県)",
+   "pref": "高知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2611940",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＤＲＵＭ ＬＯＧＯＳ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2613134",
+   "artist": "キュウソネコカミ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639343",
+   "artist": "９ｂｉｃ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｔｕｄｉｏ Ｆｒｅｅｄｏｍ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643664",
+   "artist": "９ｂｉｃ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＵＰＥＲＮＯＶＡ ＫＡＷＡＳＡＫＩ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671174",
+   "artist": "9mm Parabellum Bullet",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "山形ミュージック昭和Ｓｅｓｓｉｏｎ(山形県)",
+   "pref": "山形県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671174",
+   "artist": "9mm Parabellum Bullet",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "水戸ライトハウス(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633874",
+   "artist": "京都橘大学吹奏楽部第２５回定期演奏会",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ロームシアター京都 メインホール(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642630",
+   "artist": "響都超特急２０２６ ～ＫＹＯＴＯ ＵＬＴＲＡ ＥＸＰＲＥＳＳ～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都パルスプラザ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671505",
+   "artist": "清塚信也 Piano Trio ツアー 2026-2027「Harmony」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸国際会館こくさいホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636489",
+   "artist": "清春",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "京都劇場(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633293",
+   "artist": "ＫＩＲＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ペニーレーン２４(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641497",
+   "artist": "ＫＩＲＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＤＲＵＭ Ｂｅ－１(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641628",
+   "artist": "ＫＩＲＩＴＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－ＥＡＳＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642162",
+   "artist": "ＫＩＮＤＡＭＡ’２６－’２７～謹賀魂～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641995",
+   "artist": "筋肉少女帯",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＱＵＩＤＲＯＯＭ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640042",
+   "artist": "祇園ＪＴＮ 中澤卓也 ウィンターライブ ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637269",
+   "artist": "祇園ＪＴＮ ＯＮＥ ＭＡＮ ＬＩＶＥ 元１９ 岩瀬敬吾",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637975",
+   "artist": "ギターウルフ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＩＮＳＡ(福岡県)／ホンダ楽器 アストロスペース(長崎県)／鹿児島ＳＲホール(鹿児島県)",
+   "pref": "福岡県／長崎県／鹿児島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638121",
+   "artist": "ギターウルフ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "広島クラブクアトロ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644923",
+   "artist": "ギターウルフ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "名古屋クラブクアトロ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644997",
+   "artist": "ギターウルフ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636364",
+   "artist": "第１９回 ぎふジャズフェスティバル",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ぎふしんフォーラム 大ホール(岐阜県)",
+   "pref": "岐阜県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637453",
+   "artist": "ギフト",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｃｌｕｂ ＳＯＮＩＣ ｉｗａｋｉ(福島県)",
+   "pref": "福島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643688",
+   "artist": "ギラ・ジルカ × 深井克則 Ｓｕｐｅｒ ＪＡＺＺ ＤＵＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627166",
+   "artist": "銀河鉄道の夜 タケカワユキヒデ ｗｉｔｈ ＳＵＺＵＫＩカルテット",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "愛三文化会館 もちのきホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628988",
+   "artist": "Ｑ．Ｉ．Ｓ．（北澤ゆうほ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京キネマ倶楽部(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641197",
+   "artist": "ＫＵＺＩＲＡ ｐｒｅｓｅｎｔｓ \"Ｇｏｔ Ｙｏｕｒ Ｂａｃｋ ＴＯＵＲ ２０２６\"",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "千葉ＬＯＯＫ(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641197",
+   "artist": "ＫＵＺＩＲＡ ｐｒｅｓｅｎｔｓ \"Ｇｏｔ Ｙｏｕｒ Ｂａｃｋ ＴＯＵＲ ２０２６\"",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＨＥＡＶＥＮ’Ｓ ＲＯＣＫ Ｕｔｓｕｎｏｍｉｙａ ＶＪ－２(栃木県)",
+   "pref": "栃木県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645860",
+   "artist": "楠木ともり",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "昭和女子大学 人見記念講堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642646",
+   "artist": "クズミミズク",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｅｒｂｉａｎ Ｎｉｇｈｔ(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632158",
+   "artist": "熊谷駿（ｓａｘ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "けんしん郡山文化センター 中ホール(福島県)",
+   "pref": "福島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641712",
+   "artist": "熊木杏里",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神田明神ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638178",
+   "artist": "熊本マリ（ｐ）／小林沙羅（Ｓ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "宗次ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640034",
+   "artist": "クミコ愛を歌う",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635819",
+   "artist": "クミコ×タブレット純 昭和ソングブック～昭和歌謡とシャンソンの贈り物～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "岡谷鋼機名古屋公会堂 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669787",
+   "artist": "kurage",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＡＬＭＩＧＨＴＹ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669787",
+   "artist": "kurage",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福岡Ｑｕｅｂｌｉｃｋ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633149",
+   "artist": "Ｋｕｒａｓｈｉｋｉ Ｐｌａｙｅｒｓ 鈴木泉芳コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "倉敷市芸文館 アイシアター(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634150",
+   "artist": "「Ｃｈｒｉｓｔｍａｓ ｗｉｔｈ ＲＯＬＬＹ！ ２０２６」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "パルテノン多摩 小ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624862",
+   "artist": "クリスマス・コンサート－山下伶クロマチックハーモニカ－",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜市鶴見区民文化センター サルビアホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632675",
+   "artist": "Ｘｍａｓファミリー☆コンサート クリスマスのおくりもの ～うたってかなでて♪キラキラ星空コンサート～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "福井県児童科学館（エンゼルランドふくい）スペースシアター(福井県)",
+   "pref": "福井県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669133",
+   "artist": "CRYAMY",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671744",
+   "artist": "クレイジーウォウウォ！！",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ＯＰ’ｓ(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671744",
+   "artist": "クレイジーウォウウォ！！",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "仙台ＲＯＣＫＡＴＥＲＩＡ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670654",
+   "artist": "クレイジーケンバンド",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ホクト文化ホール 中ホール(長野県)",
+   "pref": "長野県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670654",
+   "artist": "クレイジーケンバンド",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "戸田市文化会館(埼玉県)",
+   "pref": "埼玉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641567",
+   "artist": "黒坂黒太郎「ほ」の国コンサート コカリナと歌の調べ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "電気文化会館 ザ・コンサートホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642342",
+   "artist": "黒崎雅文",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "めぐろパーシモンホール 小ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638851",
+   "artist": "ＣＲＯＳＳＯＶＥＲ ＪＡＰＡＮ ２０２６ ｓｕｐｐｏｒｔｅｄ ｂｙ ＢＬＵＥ ＮＯＴＥ ＴＯＫＹＯ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京国際フォーラム ホールＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642059",
+   "artist": "ＫｒｏｓＳｐｈｅｒｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636452",
+   "artist": "Ｋｕ：ｕｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｌｉｖｅ Ｈｏｕｓｅ Ａｎｉｍａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671158",
+   "artist": "Ku:ui",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｅｌｌ．ＳＩＺＥ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641854",
+   "artist": "ＫＵＬＡ ＳＨＡＫＥＲ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ダイアモンドホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641805",
+   "artist": "ＫＵＬＡ ＳＨＡＫＥＲ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＩＧＣＡＴ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640855",
+   "artist": "九龍",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｅｌｌ．ＳＩＺＥ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641664",
+   "artist": "ＫｗａｎｇＳｏｏ ＃３９ＰＲＯＪＥＣＴ ＶＯＬ．５ ＮＯＮＳＴＯＰ ＬＩＶＥ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浅草花劇場(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670711",
+   "artist": "Good Grief",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "下北沢ＳＨＥＬＴＥＲ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643335",
+   "artist": "ＧＯＯＤＷＡＲＰ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＰＩＴ ＺＥＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645576",
+   "artist": "ＧＯＯＤ ＢＹＥ ＡＰＲＩＬ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＡＧＯＹＡ ＪＡＭＭＩＮ’(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638966",
+   "artist": "ＧＯＯＤ ＢＹＥ ＡＰＲＩＬ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "梅田クラブクアトロ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671102",
+   "artist": "GLIM SPANKY",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ダイアモンドホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671185",
+   "artist": "GLAY",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "マリンメッセ福岡Ａ館(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637942",
+   "artist": "ＧＲＥＡＴ３",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645444",
+   "artist": "ＫＥＩＫＯ ＬＥＥ Ｃｈｒｉｓｔｍａｓ Ｌｉｖｅ ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＩＢ(熊本県)",
+   "pref": "熊本県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632402",
+   "artist": "けいちゃん",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＮＥ ＣＵＢＥ ＳＨＩＢＵＹＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640334",
+   "artist": "ＣＨＥＭＩＳＴＲＹ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京ガーデンシアター(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2605120",
+   "artist": "ケルティック・クリスマス ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東海市芸術劇場 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620629",
+   "artist": "ケルティック・クリスマス２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "兵庫県立芸術文化センター 阪急 中ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636336",
+   "artist": "ケロポンズ ファミリーコンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "行方市文化会館(茨城県)",
+   "pref": "茨城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630275",
+   "artist": "研ナオコ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "西脇市市民交流施設 オリナスホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671576",
+   "artist": "Ken Yokoyama",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "横浜ベイホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672532",
+   "artist": "KEVIN MORBY",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "磔磔(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671184",
+   "artist": "ケーシーハシモト スタンダップコメディーLIVE",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "浜離宮朝日ホール 小ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2668746",
+   "artist": "ゲスの極み乙女",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "豊洲ＰＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634993",
+   "artist": "原始神母",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＥＸ ＴＨＥＡＴＥＲ ＲＯＰＰＯＮＧＩ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632984",
+   "artist": "幻奏法師／ＩＢＵＫＩ／宮田大樹／菊田雪心／縁来人／ＭｕＮｉ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "スペードボックス／ハートランド(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672319",
+   "artist": "現代サーカス集団 ながめくらしつ 『ライフワーク』",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "西神中央ホール(兵庫県)／西神中央ホール アートスペース(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2621693",
+   "artist": "ｇｏｅｔｈｅ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ヒューリックホール東京(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2624376",
+   "artist": "神戸国際ｔａｉｋｏ音楽祭２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸国際会館こくさいホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670301",
+   "artist": "Kobe Calling 2026",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸電子専門学校 北野館(兵庫県)／Ｚｏｏｍオンライン配信",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632180",
+   "artist": "交流コンサート 信長まつり 第４弾",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "マービーふれあいセンター 竹ホール(岡山県)",
+   "pref": "岡山県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634957",
+   "artist": "ＫＯＫＩＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京オペラシティ コンサートホール：タケミツメモリアル(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671816",
+   "artist": "KOGYARU",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 ビレッジホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632248",
+   "artist": "国府弘子 アコースティックトリオ ｗｉｔｈ 小野リサ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "黒崎ひびしんホール 大ホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2672136",
+   "artist": "小島麻由美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "磔磔(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671815",
+   "artist": "Cosmic Mauve",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＷＷＷ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669467",
+   "artist": "KOTORI pre. TORI ROCK FESTIVAL'26",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "豊洲ＰＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2620218",
+   "artist": "鼓童創立４５周年ツアー 鼓童十二月公演２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "文京シビックホール 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633148",
+   "artist": "子どもたちのための絆コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクトシティ浜松 中ホール(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641093",
+   "artist": "コドモパーティーIII",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "宮崎市民文化ホール 大ホール(宮崎県)",
+   "pref": "宮崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671531",
+   "artist": "KOHAKU",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＰｉＣＥ(北海道)／Ｓｈｉｂｕｙａ ＷＷＷ(東京都)／ＬＩＶＥ ＨＯＵＳＥ Ｐａｎｇｅａ(大阪府)",
+   "pref": "北海道／東京都／大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2646227",
+   "artist": "ｋｏｈａｍｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京キネマ倶楽部(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632979",
+   "artist": "古墳シスターズ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｐｏｔｉｆｙ Ｏ－Ｃｒｅｓｔ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633001",
+   "artist": "古墳シスターズ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＲＯＮＺＥ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638624",
+   "artist": "コブクロ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "大阪城ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641123",
+   "artist": "小松亮太＆アルゼンチン・ギタートリオ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "藤枝市民会館(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643770",
+   "artist": "小松亮太＆アルゼンチンギタートリオ 「タンゴの原点」",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "西神中央ホール(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670511",
+   "artist": "小松亮太＆オルケスタ・ティピカ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＴＨＥＡＴＲＥ１０１０(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632725",
+   "artist": "コロッケ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "市川市文化会館 大ホール(千葉県)",
+   "pref": "千葉県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633361",
+   "artist": "コロムビア歌謡ライブ ～花のステージ～ 〈第１２０回〉",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "古賀政男音楽博物館 けやきホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633559",
+   "artist": "Ｃｔｒｌ ＋ Ｕｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ Ｐａｎｇｅａ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645039",
+   "artist": "近藤房之助",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＢＬＵＥＳ ＡＬＬＥＹ ＪＡＰＡＮ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2644427",
+   "artist": "近藤真彦",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ホテルニューオータニ大阪 「鳳凰」(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669281",
+   "artist": "COPES",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＲＡＤ ＮＩＮＥ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669281",
+   "artist": "COPES",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＫＬＵＢ ＣＯＵＮＴＥＲ ＡＣＴＩＯＮ(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2669310",
+   "artist": "coldrain",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "豊洲ＰＩＴ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639208",
+   "artist": "５時 ＳＡＴ ＲＯＣＫ ＷＡＶＥ ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＯＭＴＥＣ ＰＯＲＴＢＡＳＥ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634804",
+   "artist": "五条院凌",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷区文化総合センター大和田 さくらホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670117",
+   "artist": "ゴスペラーズ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "鳥栖市民文化会館 大ホール(佐賀県)",
+   "pref": "佐賀県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670117",
+   "artist": "ゴスペラーズ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 フォレストホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2638212",
+   "artist": "ゴスペラーズ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "苗場プリンスホテル ブリザーディウム(新潟県)",
+   "pref": "新潟県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634932",
+   "artist": "Ｇｏｓｐｅｌ Ｊａｚｚ Ｎｅｗ Ｙｅａｒ Ｃｏｎｃｅｒｔ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "デンカ大牟田文化会館 大ホール(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623812",
+   "artist": "Ｇｏｄｉｅｇｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "アクリエひめじ 大ホール(兵庫県)／福岡市民ホール 大ホール(福岡県)",
+   "pref": "兵庫県／福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2614124",
+   "artist": "Ｇｏｄｉｅｇｏ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＨＫ大阪ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2627568",
+   "artist": "伍代夏子／純烈",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "近江八幡市文化会館 大ホール(滋賀県)",
+   "pref": "滋賀県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645023",
+   "artist": "Ｔｈｅ Ｇｏｄｆａｔｈｅｒ ＬＩＶＥ｜ゴッドファーザー シネマ・コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京国際フォーラム ホールＡ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2616010",
+   "artist": "ｇｏｎｖｕｔ（ゴンダタケシ＋高木フトシ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "池下ＣＬＵＢ ＵＰＳＥＴ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632430",
+   "artist": "ＧＯＩＮＧ ＵＮＤＥＲ ＧＲＯＵＮＤ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ｅｎｎ ３ｒｄ(宮城県)",
+   "pref": "宮城県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636607",
+   "artist": "ＧＯＩＮＧ ＵＮＤＥＲ ＧＲＯＵＮＤ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＬＩＶＥ ＨＯＵＳＥ ＦＥＶＥＲ(東京都)／Ｙｏｇｉｂｏ ＭＥＴＡ ＶＡＬＬＥＹ(大阪府)",
+   "pref": "東京都／大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2618223",
+   "artist": "ｇｏ！ｇｏ！ｖａｎｉｌｌａｓ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｈａｎｅｄａ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671791",
+   "artist": "災害支援基金コンサート",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "日本武道館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636185",
+   "artist": "西城秀樹 Ｗｅｌｃｏｍｅ ｂａｃｋ ｔｏ ＨＩＲＯＳＨＩＭＡ ２０２７",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "マリモホールディングス東区民文化センター ホール(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636329",
+   "artist": "斉藤和義",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "堺市民芸術文化ホール（フェニーチェ堺） 大ホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623025",
+   "artist": "斉藤和義",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｎｉｔｅｒｒａ日本特殊陶業市民会館 フォレストホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641500",
+   "artist": "斎藤圭土（ｐ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "シュイロ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641591",
+   "artist": "斎藤誠",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｄｕｏ ＭＵＳＩＣ ＥＸＣＨＡＮＧＥ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2668353",
+   "artist": "Saucy Dog",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "マリンメッセ福岡Ａ館(福岡県)",
+   "pref": "福岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2637238",
+   "artist": "ＳＯＵＴＨ ＹＡＡＤ ＭＵＺＩＫ 大忘年会 ２０２６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＵＮＨＡＬＬ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2639144",
+   "artist": "榊原大",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ｓｏｎｏｒｉｕｍ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643478",
+   "artist": "ＳＡＫＡ－ＳＡＭＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京キネマ倶楽部(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2643382",
+   "artist": "坂田佳子ＬＩＶＥ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "祇園ＪＴＮ(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633011",
+   "artist": "坂本冬美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｈｏｍｅ＆ｎｉｃｏホール 大ホール(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635823",
+   "artist": "坂本冬美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "フェニックス・プラザ エルピス 大ホール(福井県)／東京建物 Ｂｒｉｌｌｉａ ＨＡＬＬ 箕面 大ホール(大阪府)",
+   "pref": "福井県／大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2635763",
+   "artist": "坂本冬美",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ミズ ウェルビー ホール 大ホール(佐賀県)／ベネックス長崎ブリックホール 大ホール(長崎県)",
+   "pref": "佐賀県／長崎県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2632987",
+   "artist": "櫻井哲夫ライブｗｉｔｈ井上銘 ＩＮ ＥＢＩＮＡ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "海老名市文化会館 小ホール(神奈川県)",
+   "pref": "神奈川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640940",
+   "artist": "サクラ大戦３０周年オーケストラコンサート～継がれし旋律、華と共に～",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "文京シビックホール 大ホール(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2633988",
+   "artist": "錯乱前戦",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "渋谷ＣＬＵＢ ＱＵＡＴＴＲＯ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2616248",
+   "artist": "ＳｕｇＬａｗｄ Ｆａｍｉｌｉａｒ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2636819",
+   "artist": "笹川美和",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "あいおいニッセイ同和損保 ザ・フェニックスホール(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2645648",
+   "artist": "佐々木彩夏",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "東京体育館(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640183",
+   "artist": "佐々木幸男・山木康世",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ビバリーヒルズ(奈良県)",
+   "pref": "奈良県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640184",
+   "artist": "佐々木幸男・山木康世",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "都雅都雅(京都府)",
+   "pref": "京都府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2640185",
+   "artist": "佐々木幸男・山木康世",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "５ｔｈ－Ｓｔｒｅｅｔ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634448",
+   "artist": "佐々木亮介",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "淀橋教会 インマヌエル礼拝堂(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642515",
+   "artist": "佐々木亮介（ａ ｆｌｏｏｄ ｏｆ ｃｉｒｃｌｅ）",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｂｏｏｇｉｅ Ｍａｎ’ｓ Ｃａｆｅ ＰＯＬＥＰＯＬＥ(広島県)",
+   "pref": "広島県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671962",
+   "artist": "Suspended 4th",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "神戸 太陽と虎(兵庫県)",
+   "pref": "兵庫県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630800",
+   "artist": "さだ工務店",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ Ｎａｍｂａ（ＯＳＡＫＡ）(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2630943",
+   "artist": "さだ工務店",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＣＯＭＴＥＣ ＰＯＲＴＢＡＳＥ(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2629072",
+   "artist": "さだ工務店",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｚｅｐｐ ＤｉｖｅｒＣｉｔｙ（ＴＯＫＹＯ）(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2642809",
+   "artist": "ｓａｃｅ６",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＰＡＣＥ ＯＤＤ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2670987",
+   "artist": "saccharin",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "Ｓｈｉｂｕｙａ ＷＷＷ(東京都)／ＣＯＮＰＡＳＳ(大阪府)",
+   "pref": "東京都／大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2641895",
+   "artist": "第２７期札幌ジュニアジャズスクール ファイナルライブ",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "札幌市教育文化会館 大ホール(北海道)",
+   "pref": "北海道"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventBundleCd=b2671544",
+   "artist": "佐藤三兄弟",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＮＥＷ ＰＩＥＲ ＨＡＬＬ(東京都)",
+   "pref": "東京都"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2634646",
+   "artist": "佐藤栞",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ａｍＨＡＬＬ(大阪府)",
+   "pref": "大阪府"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628236",
+   "artist": "佐藤竹善",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "北國新聞赤羽ホール(石川県)",
+   "pref": "石川県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2628634",
+   "artist": "佐藤竹善",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ボトムライン(愛知県)",
+   "pref": "愛知県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "一般発売",
+   "rlsdate": "",
+   "venue": "ＳＯＵＮＤ ＳＨＯＷＥＲ ａｒｋ(静岡県)",
+   "pref": "静岡県"
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  },
+  {
+   "url": "https://ticket.pia.jp/pia/event.do?eventCd=2623727",
+   "artist": "佐藤竹善",
+   "saletype": "",
+   "rlsdate": "",
+   "venue": "",
+   "pref": ""
+  }
+ ]
+}

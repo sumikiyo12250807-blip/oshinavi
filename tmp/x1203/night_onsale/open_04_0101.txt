@@ -1,0 +1,10 @@
+rc=0
+lg=04 total=33 pages=4
+parsed items: 31 (fetched up to page 5)
+already in DB (eventCd一致): 29 | NOT in DB (new candidates): 2
+  うち 0件は同名の既存エントリあり＝投入時に統合を検討（旧実装はここを丸ごと捨てていた）
+written tmp/x1203/pia_open/04_0101.json
+ NEW |  | 松本シネマライツ共通鑑賞券 １２月－２月券 | 2026/12/1(火) ～ 2027/2/ | 
+ NEW |  | ミニシアター共通券１２／１～２／２８ | 2026/12/1(火) ～ 2027/2/ | 
+
+--stderr--
