@@ -1,0 +1,15 @@
+$ tools/build_ticketdive_entries.py --selftest
+rc 0
+selftest OK: 受付×公演の枠/発売前/R9年/売り切れ/分からない状態は載せない/公演日で締める/期限切れ・未公開/同日2公演/県の出所/ジャンルの語
+
+
+$ tools/gate_ticketdive_slots.py --selftest
+rc 0
+selftest OK: HTML の __NEXT_DATA__ から別の書き方で枠を作る/締切・売り切れ・発売日・カードの日付・県のずれで鳴る
+
+
+$ tools/gate_ticketdive_slots.py --report tmp/x1203/spot/gate_td_report.txt
+rc 2
+
+gate_ticketdive_slots: match=1374 ng=263 fetcherr=5 unknown=5 -> tmp/x1203/spot/gate_td_report.txt
+
