@@ -88,7 +88,8 @@ def page_windows(ed, today, now):
         if BT.is_seller_side(raw):
             continue
         types = [t for t in info.get('ticketTypes') or []
-                 if not (BT.is_seller_side(t.get('name')) and not re.search(r'取り置き|取置|チェキ', t.get('name') or ''))]
+                 if not (BT.is_seller_side(t.get('name')) and not re.search(r'取り置き|取置|チェキ', t.get('name') or ''))
+                 and not BT.is_donation_type(t.get('name'))]
         if not types:
             continue
         stream = bool(re.search(BT.STREAM_RE, raw))

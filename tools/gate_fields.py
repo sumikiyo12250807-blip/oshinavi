@@ -111,6 +111,14 @@ def artist_looks_like_title(e, ok=None):
     m2 = re.match(r'^(.*?)\s*[（(]笑[)）]\s*$', nm)
     if m2 and a == m2.group(1).strip():
         return True
+    # 🆕2026-12-03（抜き打ち 55461 茂山狂言会）＝出演者の欄が「同じ催しの別の回の公演名」（「…茂山狂言会 みんなで楽しく狂言会」⇔ 公演名「…お豆腐狂言会」）
+    #   ＝公演名と頭が10字以上同じで、そこから先が分かれ、分かれた先に公演の言葉がある時（「hozzy&田中ユウイチ(藍坊主)」のような名前＋説明は巻き込まない）
+    k = 0
+    while k < min(len(a), len(nm)) and a[k] == nm[k]:
+        k += 1
+    if k >= 10 and k < len(a) and k < len(nm) and \
+            re.search(r'TOUR|LIVE|ライブ|ライヴ|公演|上映|入場券|EDITION|イベント|ファイナリスト|狂言会|落語会|コンサート|vol\.|Vol\.', a[k:]):
+        return True
     return bool(ARTIST_TITLE.search(a))
 
 

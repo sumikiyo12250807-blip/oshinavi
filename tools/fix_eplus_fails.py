@@ -95,7 +95,8 @@ def apply_window(t, W, L):
             ty = fix_half_kana(W['label']) + ty[s.start():]
     if L and L.get('time') and W['ed'].isoformat() == L['date']:
         ty = set_scope_time(ty, L['time'])
-    if W['sd'] >= TODAY:
+    # 🆕2026-12-03（49921）＝今日の正午から受付中の窓を「12/3 12:00発売」と書いていた＝今日でも受付中なら締切の形
+    if W['sd'] > TODAY or (W['sd'] == TODAY and W.get('status') == 'before'):
         t['type'] = f"{head_of(ty)}{W['sd'].month}/{W['sd'].day} {W['st']}発売"
         t['startDate'] = W['sd'].isoformat()
     else:
@@ -123,7 +124,8 @@ def own_window(t, bl):
 def parse_report(path):
     txt = io.open(path, encoding='utf-8', errors='replace').read()
     out = []
-    for m in re.finditer(r'id(\d+) t(\d+) \[([^\]]+)\] ([^\n]*)\n\s+(\S+)', txt):
+    # 🆕2026-12-03 抜き打ち 49921 尾崎裕哉＝m-未登録窓は「t-1」と書かれる＝前の形（t(\d+)）では1行も読めず、黙って捨てていた
+    for m in re.finditer(r'id(\d+) t(-?\d+) \[([^\]]+)\] ([^\n]*)\n\s+(\S+)', txt):
         out.append({'id': int(m.group(1)), 'ti': int(m.group(2)), 'code': m.group(3), 'detail': m.group(4), 'url': m.group(5)})
     return out
 
@@ -146,6 +148,8 @@ def main():
             work[eid] = copy.deepcopy(EV[eid]['tickets'])
         return work[eid]
 
+    mfails = [f for f in fails if f['code'] == 'm-未登録窓']
+    fails = [f for f in fails if f['code'] != 'm-未登録窓']
     for f in fails:
         eid, ti, code, u = f['id'], f['ti'], f['code'], f['url']
         if eid not in EV:
@@ -236,6 +240,55 @@ def main():
             nt['type'] = fix_half_kana(nt['type'])
             added.setdefault(eid, []).append((ti, nt))
             log.append((eid, ti, code, '足した', nt['type']))
+
+    # 🆕2026-12-03 抜き打ち 49921 尾崎裕哉＝同じページに後から足された受付（2次・3次プレオーダー）を報告だけにして、
+    #   12/1〜12/3 のあいだ富山・新潟・大阪・京都の「いま申し込める抽選」が画面に無かった
+    #   ＝m-未登録窓（実ページで受付中・受付前・登録に無い）を足す。公演の括弧は同じ URL の登録の枠から写す
+    #   （同じ URL の枠の括弧が1種類に決まる時だけ＝複数公演のページで括弧を取り違えない）
+    for f in mfails:
+        eid, u = f['id'], f['url']
+        code = f['code']
+        if eid not in EV:
+            log.append((eid, -1, code, '触らず', '登録に無い')); continue
+        mm = re.search(r'(\d{4}-\d\d-\d\d) (\d{1,2}:\d\d)〜(\d{4}-\d\d-\d\d) (\d{1,2}:\d\d)', f['detail'])
+        if not mm:
+            log.append((eid, -1, code, '触らず', '窓が読めない ' + f['detail'])); continue
+        if u not in cache:
+            try:
+                cache[u] = fetch(u)
+            except Exception:
+                cache[u] = None
+        html = cache[u]
+        if not html:
+            log.append((eid, -1, code, '触らず', 'ページが読めない')); continue
+        bl = [b for b in blocks(html) if b['sd'].isoformat() == mm.group(1) and b['ed'].isoformat() == mm.group(3)
+              and b['status'] in ('open', 'before') and b['ed'] >= TODAY]
+        if len(bl) != 1:
+            log.append((eid, -1, code, '触らず', f'合う窓{len(bl)}')); continue
+        b = bl[0]
+        tks = T(eid)
+        same = [(j, x) for j, x in enumerate(tks) if x.get('url') == u]
+        scopes = {scope_of(x['type']).group(0) for _, x in same if scope_of(x['type'])}
+        if len(scopes) != 1:
+            log.append((eid, -1, code, '足せず', f'同じURLの枠の公演の括弧が{len(scopes)}種類 {b["label"]}')); continue
+        if any(x.get('startDate') == b['sd'].isoformat() and x.get('date') == b['ed'].isoformat() for _, x in same) \
+                or any(x.get('date') == b['ed'].isoformat() and b['label'] and b['label'] in x['type'] for _, x in same) \
+                or any(nt.get('url') == u and nt['date'] == b['ed'].isoformat() and nt.get('startDate') == b['sd'].isoformat()
+                       for _, nt in added.get(eid, [])):
+            log.append((eid, -1, code, '触らず', 'もう同じ窓がある')); continue
+        ty = f"{b['label']}{scopes.pop()}"
+        ld = parse_ld(html)
+        L = ld[0] if len(ld) == 1 else None
+        if L and L.get('time') and b['ed'].isoformat() == L['date']:
+            ty = set_scope_time(ty, L['time'])
+        nt = {'type': '', 'date': b['ed'].isoformat(), 'url': u, 'startDate': b['sd'].isoformat()}
+        if b['sd'] > TODAY or (b['sd'] == TODAY and b['status'] == 'before'):
+            nt['type'] = f"{ty}{b['sd'].month}/{b['sd'].day} {b['st']}発売"
+        else:
+            nt['type'] = f"{ty}〜{b['ed'].month}/{b['ed'].day} {b['et']}"
+        nt['type'] = fix_half_kana(nt['type'])
+        added.setdefault(eid, []).append((same[-1][0], nt))
+        log.append((eid, -1, code, '足した', nt['type']))
 
     for r in log:
         print(*r, sep=' | ')

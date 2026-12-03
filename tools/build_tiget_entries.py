@@ -162,6 +162,17 @@ SELLER_SIDE = re.compile(
 #   ⛔「通販だけのページは外す」は同じ日のうちに撤回＝通販を弾く条件は置かない。
 
 
+# 🆕2026-12-03 抜き打ち 57739 ここいろフェスタ＝TicketDive の「【５００円協賛（一口協賛）】」（寄付の券種・入場できない）が
+#   主催者の作った仮の公演（12/12 15:00）に結び付いていて「一般販売（12/12 15:00公演）」と出ていた。
+#   券種名だけで見る（公演名には使わない＝「〇〇協賛公演」を巻き込まない）
+DONATION_TYPE = re.compile(r'協賛|寄付|募金|カンパ|クラウドファンディング')
+
+
+def is_donation_type(name):
+    """寄付・協賛だけの券種か（入場券ではない）。券種名にだけ使う。"""
+    return bool(DONATION_TYPE.search(name or ''))
+
+
 def is_seller_side(name):
     """「出す側」の申込ページか（＝推しに会いに行く券ではない）。"""
     return bool(SELLER_SIDE.search(name or ''))

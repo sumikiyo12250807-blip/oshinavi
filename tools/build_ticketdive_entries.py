@@ -246,7 +246,8 @@ def build(ev, today, now=None, place_table=False):
         nm = BT.ticket_name(raw)
         sa, ea = jst_dt(info.get('startApply')), jst_dt(info.get('endApply'))
         types = [t for t in info.get('types') or []
-                 if not (BT.is_seller_side(t.get('name')) and not re.search(r'取り置き|取置|チェキ', t.get('name') or ''))]
+                 if not (BT.is_seller_side(t.get('name')) and not re.search(r'取り置き|取置|チェキ', t.get('name') or ''))
+                 and not BT.is_donation_type(t.get('name'))]
         if not types:
             continue
         any_sid = any(t.get('stageIds') for t in types)
