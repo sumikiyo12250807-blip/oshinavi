@@ -7,6 +7,8 @@
 - ✅ 20:50 heal_full 終わった（convert 61・HEAD比べ 消えた0・描画失敗0・commit 15203be）→ 20:5x 今日の5枚 fix_today04（b7b7a38）＋5400 の 12/6公演2枠 fix_5400b（ae07faa）＋61852 C.I.A. 配信の古い名前の枠を外し〜12/27 20:00（fix_61852）＝全部 commit だけ・夜の push に乗る
   - ⏳ 残り（朝の便で）：ヒールの**削除候補 168**（買える枠ゼロ・DELETE_GATE を通す）／**ぴあURL無効 2**＝36227 ティーファクトリー『AOI』『六号室』・57207 大阪プロレス（pia_kw_search で後継URL）／非ぴあ 60486・60778（売り場のページで確かめ）
 - （済）裏で **heal_full.py（隠れ枠ヒール全件・bnsfyzn83）**＝終わったら ①今日発売で締切の無い5枠（5400・50369・57516・59138・61423）＝道具 **tmp/x1204/fix_today04.py を作った**（ヒールのあと `python tmp/x1204/fix_today04.py` 1発・中身が変わった枠は⚠️で止まる・番人→commit まで入っている／見張り wait_heal.py）②✅ 20:3x 済み（べロティカ→ベロティカ 20か所・カード 61648 ほか・描画失敗0・commit 9ffd934）③commit
+- ✅ 22:19 夜の push 通った（ba403fb・公開の最終更新 22:12 を 22:23 に確かめた・今日発売のぴあ 51件適用・消えた0・締切なし0）
+- ▶ 22:2x ファンクラブの見回り 係2人（half_A 121組・half_B 120組）を出した → found_A/B.json・A/B_seen.txt を待つ
 - ▶ 22:0x 夜の便の鎖 night_chain04.py を裏で流した（bycq1b8i4・push の説明文に今夜の直しを足した）／push の見張り wait_push.py（bu4ebnkn6）→ push が通ったらファンクラブの見回り＝**用意済み**：表 241組を tmp/x1204/fc/half_A.json（121）・half_B.json（120）に分けた・係への頼み tmp/x1204/fc/prompt_patrol.md（{HALF}/{N} を入れて係2人）→ found_*.json を別の係が URL だけで読み直し（verify の形＝tmp/x1202/fc/verify_N2.json）→ tmp/x1202/fc/fc_apply02.py の形で新着へ → seen を mk_watchlist.py で表に足す
 - 🌙 **22:07 夜の便＝`python tmp/x1204/night_chain04.py` を裏で1本**（mk_night04.py で昨夜の写し・push_pm04 の文は今日の中身に差し替え済み・昨夜は push_pm03 が書き間違いで rc=1 だった＝鎖の push が通ったか night_chain04.txt で必ず見る）。鎖＝今日発売のぴあ → 夜の push → ぴあ発売前 → 発売中の足りない分 → e+ 出演者ページ＋TicketDive → FANY → **🆕 night_more04＝今朝の売り場7つ（ov_night04＝松竹・宝塚・チケットボード・ラグビー・チケットペイ・TIGET・Bリーグ）→ CoRich（corich04）** → 県
   - すちこ 20:1x「昨夜はそうでもなかった　今朝いっぱい集めてきてくれた　今夜今朝行ったところにも行ってみて」（今朝＝TIGET 1814件・チケットペイ 80件・松竹とBリーグは番人が鳴って入れず）
