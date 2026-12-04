@@ -1,0 +1,13 @@
+# tmr 材料（1事実1URL）
+- 2つのツアー「REWIND OF CLOUD NINE」「REWIND OF Joker Type 2」を同時開催 → https://natalie.mu/music/news/671903
+- CLOUD NINE＝15周年時のアルバム「CLOUD NINE」を携えた47都道府県ツアー「T.M.R. LIVE REVOLUTION '11-12 -CLOUD NINE-」のリバイバル → https://natalie.mu/music/news/671903
+- JT2＝3rdアルバム「triple joker」を携えた「64カ所68公演のツアー」「T.M.R. LIVE REVOLUTION '98 -Joker Type 2-」のリバイバル → https://natalie.mu/music/news/671903
+- 2026年5月13日の30周年ワンマン「令和8年度 新党革命 党大会 -開票-」（ファン投票の曲中心）の中で発表 → https://natalie.mu/music/news/671903
+- R9年 1/1(金・祝) 日本武道館「T.M.R. NEW YEAR PARTY'27 LIVE REVOLUTION」 → https://natalie.mu/music/news/671903
+- 日程（土=CLOUD NINE・日=JT2、NHKホール〜広島 4/3・4/4） → https://www.sonymusic.co.jp/artist/TMRevolution/info/583478
+- 金沢 1/16 開場17:00 開演18:00／1/17 開場15:00 開演16:00／福岡 1/23 開場17:30 開演18:00／料金 ￥11,000（税込／全席指定） → https://tmrv.net/
+- グッズ「CLOUD NINE Tシャツ」「Joker Type 2 Tシャツ」 → https://tmrv.net/
+- 1月〜4月公演 ￥11,000 全席指定 → https://tmrv.net/news/51
+- e+ 1/16 先着★一般発売 12/5(土)10:00〜R9年1/14(木)18:00 → https://eplus.jp/sf/detail/0121440001-P0030420P021001
+- e+ 1/17 先着★一般発売 12/5(土)10:00〜R9年1/15(金)18:00 → https://eplus.jp/sf/detail/0121440001-P0030421P021001
+- e+ 福岡 1/23 先着★一般発売 〜R9年1/22(金)20:00 受付中 → https://eplus.jp/sf/detail/0121440001-P0030419P021002
