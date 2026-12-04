@@ -23,3 +23,9 @@
 15:41:02 === tools/compact_events.py --apply rc 0
 15:41:23 === tools/gate_badge_render.js rc 0
 15:41:23 画面の番人 eplus 描画失敗0
+15:41:31 === tmp/x1112/commit.py tmp/x1204/msg_noon04e.txt tmp/x1204/noon04.txt rc 0
+18:49:25 === tools/gate_eplus_tour_shows.py --third rc 1
+18:49:25 e+ 公演の抜け 公演の抜け 67件 / 読めない 26件
+18:49:25 ぴあの見直し 組1 始め
+19:31:19 === tools/pia_soldout_sweep.py --group 1 --apply --resume rc 1
+19:31:19 組1 取りこぼし 0件
