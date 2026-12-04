@@ -1,0 +1,50 @@
+### C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/reconcile_pia.py --ids 51668,47117,7996 rc=0
+=== reconcile_pia (today=2026-12-04) 対象3件 ===
+
+✅ id=7996 Banksia Trio／須川崇志／林正樹／石若 | 登録1=ぴあ1 一致 ／ ぴあ外1枠は対象外
+✅ id=47117 小林香里／植村理葉／渡邉辰紀 | 登録1=ぴあ1 一致
+✅ id=51668 須賀貴匡／黄川田雅哉／村井友映／西尾まり | 登録2=ぴあ2 一致
+
+=== 集計: OK 3 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0 ===
+=== QC照合カバレッジ: 照合できた枠 4/4 ===
+=== ぴあ外の売り場を明示した枠 1件は対象外（このゲートでは見ていない＝別途要確認） ===
+
+
+### C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/reconcile_eplus.py --ids 55580,7996 rc=0
+=== reconcile_eplus (today=2026-12-04) 対象2エントリ / e+チケット3枠 ===
+🟠CAST 出演欄にあって登録の出演者に無い名前 1エントリ → tmp/eplus_cast_missing.json（tools/fix_cast_missing.py --apply が足す）
+  id7996 須川崇志[ベース] / 林正樹[ピアノ] / with Strings and Special Guests
+✅ FAIL 0 — 全チケットが実ページのLDと一致（機械検証済み）
+
+
+### C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/gate_fany_slots.py --src tmp/fany_gate_1204.json rc=1
+gate_fany_slots: 一致829 / 食い違い748 / 🚨生データ突合3 / 出演者が売り場にいない2 / 一覧落ち0 / 判定不能57 / リンクだけ9 / 期間外(未照合)0 → tmp/gate_fany_report.txt
+
+
+### C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/gate_fields.py rc=1
+が無い（新着・振り分けで fes を足す）: FUSION MOVE FES Vol.4
+  R id64020 名前にフェス/FES なのに fes の札が無い（新着・振り分けで fes を足す）: 2/28(日)「ユキFEST ～Guitarist ユキ Birthday Li
+  R id64029 名前にフェス/FES なのに fes の札が無い（新着・振り分けで fes を足す）: KYUSHU SHOEGAZER FESTIVAL2027
+  H2 id867 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 追加販売（東京 12/1公演）11/21 12:00発売
+  H2 id2342 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（神奈川 R9年 3/5公演）11/1 10:00発売
+  H2 id2342 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（神奈川 R9年 3/6公演）11/1 10:00発売
+  H2 id3533 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 当日料金/一般発売（福岡 11/23公演）〜11/23 17:00
+  H2 id4690 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（京都 R9年 2/27公演）11/23 10:00発売
+  H2 id4690 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（岩手）（岩手 R9年 3/13公演）11/23 10:00発売
+  H2 id5400 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 当日引換券（東京 11/29公演）11/28 12:00発売
+  H2 id5400 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 当日引換券（東京 11/15公演）11/14 12:00発売
+  H2 id7326 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（香川 12/5公演）10/3 10:00発売
+  H2 id8405 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売.（広島 12/6公演）10/10 10:00発売
+=== 🆕11/4 件数だけ（止めない）: N+ 括弧の2つ目以降の県 0 / P 会期の外に枠 0 / H2 隠れたぴあ枠 68 / R 名前にフェスで fes なし 新着 43・既存 6 / S1 links.eplus がどの枠にも無い 0 / S2 e+ 同じ公演に別番号の枠 3 / S3 links.pia の公演に枠なし 0 / T 出演者に「ゲスト:」札 6 ===
+=== 集計: A 0 / B 1 / C 5 / D 0 / F 0 / G 0 / H 122 / I 19 / K 0 / L 0 / N 0 / M 287（既存 318・止めない） / O 4（既存 40・止めない） ===
+=== 🆕11/26: U 別の公演の受付が混ざった 0 / Q 会期の行の県の抜け 0 ===
+  V id5846 会場の欄に 岡山・東京 の会場が無い＝fill_venue_from_slots --apply: the band apart
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 20件（売り場を見て手で直すか venue_ok へ）: 356,690,1334,1724,1792,2475,5360,5371,8396,31148,43278,49290,51759,51842,52356,52363,53766,53795,55864,56966
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 1（道具で読めない 20） ===
+
+
+### node tools/gate_badge_render.js rc=0
+今日=2026-12-04 00:00：カード21154件・枠35161（売切表示7689・時刻付き25286）・A違反0・B0・C0・描画失敗0（10.8秒）
+今日=2026-12-04 23:59：カード21154件・枠35161（売切表示7689・時刻付き25176）・A違反0・B0・C0・描画失敗0（10.1秒）
+
+

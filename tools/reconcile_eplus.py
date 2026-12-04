@@ -21,6 +21,10 @@ from eplus_fill_performers import performers as _performers   # 🆕12/1 (p) 出
 import unicodedata
 
 
+_ROLE_ONLY = re.compile(r'(ピアノ|ヴァイオリン|バイオリン|ヴィオラ|ビオラ|チェロ|コントラバス|ベース|ドラムス?|ギター|フルート|クラリネット|オーボエ|ファゴット|ホルン|トランペット|トロンボーン|サックス(フォン)?|パーカッション|打楽器|ハープ|オルガン|チェンバロ|鍵盤|声楽|ソプラノ|メゾ・?ソプラノ|アルト|テノール|バリトン|バス|指揮|作曲|編曲|語り|朗読|歌|ボーカル|ヴォーカル|司会|MC|ゲスト|演奏|管弦楽|合唱|共演|独奏|伴奏)'
+                        r'([・/／](ピアノ|ヴァイオリン|バイオリン|ヴィオラ|チェロ|ギター|フルート|歌|ボーカル|作曲|編曲|指揮))*')
+
+
 def _cast_key(s):
     """名前の比べ方（reconcile_pia と同じ）＝空白・中黒・括弧の中を落とし、全角半角をそろえる"""
     return re.sub(r'[\s　・･\.。/／&＆\-‐ー〜~]|\([^()]*\)|（[^（）]*）', '', unicodedata.normalize('NFKC', s or '')).lower()
@@ -352,6 +356,18 @@ def main():
                     x = x.strip()
                     k = _cast_key(x)
                     # 「高本一郎 リュート」＝名前のあとに楽器・役が付く形は、最初の語でも比べる（55409 で既に足した3人が鳴った）
+                    k1 = _cast_key(x.split()[0]) if x.split() else ''
+                    if len(k1) >= 2 and k1 in _art:
+                        continue
+                    # 🆕2026-12-04 抜き打ち 55580 千住真理子＝「丸山滋(ピアノ)」を括弧で切ると「ピアノ」が1人分の名前になり、
+                    #   fix_cast_missing がカードに「ピアノ」を足すところだった＝楽器・役の言葉だけの切れ端は名前にしない
+                    if _ROLE_ONLY.fullmatch(unicodedata.normalize('NFKC', x).strip(' []［］')):
+                        continue
+                    # 🆕2026-12-04 抜き打ち 7996 Banksia Trio＝「須川崇志[ベース]」の角括弧の役名と「with Strings and Special Guests」の添え書き
+                    x = re.sub(r'\s*[\[［][^\]］]*[\]］]\s*', ' ', x).strip()
+                    if not x or re.match(r'(?i)(with|and)\s', x) or re.search(r'(?i)guests?$|ほか$|他$', x):
+                        continue
+                    k = _cast_key(x)
                     k1 = _cast_key(x.split()[0]) if x.split() else ''
                     if len(k1) >= 2 and k1 in _art:
                         continue

@@ -1,0 +1,14 @@
+12/4 昼の抜き打ち30件（commit だけ）：🔴0・🟠5・🟡2 → 🟠は全部直して番人まで
+
+- 51668 ガラスの動物園：ぴあが後から足した「当日引換券（12/9〜13公演）12/5 10:00発売」が無かった → heal_stale_deadlines --ids で足した（ぴあの見直しが3日ごとに拾う型・照合 一致）
+- 55580 千住真理子：e+ の座席選択先行（12/12〜12/16）が無かった → reconcile_eplus の m-未登録窓 → fix_eplus_fails で足した（FAIL 0）
+- 47117 小林香里：ぴあの共演2人（植村理葉・渡邉辰紀）を出演者に
+- 7996 Banksia Trio：e+ のメンバー3人（須川崇志・林正樹・石若駿）を出演者に
+- 42827 シチュエーション大喜利：売り場から消えた「生姜猫 カンサイ」を外した
+番人の直し：
+- gate_fany_slots に「カードにいて売り場の出演者にいない名前」を足した（枠しか見ていなかった）。売り場のデータのどこにも名前の芯が無いときだけ鳴る（飾り・わざと足した札で鳴らない＝54→19）・exit 1
+- tools/fix_fany_cast.py 新設＝その報告から名前を外す（外すと空になるカードは触らない）→ 17件直した（logs/removed_2026-12-04.md）
+- reconcile_eplus の出演者の比べ方：「丸山滋(ピアノ)」の「ピアノ」・「須川崇志[ベース]」の角括弧・「with Strings and Special Guests」を名前にしない（今夜の fix_cast_missing がカードに「ピアノ」を足すところだった）
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm4CY8WnxaZo79rz8ENW

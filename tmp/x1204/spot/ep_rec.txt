@@ -1,0 +1,6 @@
+=== reconcile_eplus (today=2026-12-04) 対象1エントリ / e+チケット1枠 ===
+🟠CAST 出演欄にあって登録の出演者に無い名前 1エントリ → tmp/eplus_cast_missing.json（tools/fix_cast_missing.py --apply が足す）
+  id55580 ピアノ
+🚨 FAIL 1件（この枠だけ実ページで見直す）:
+  id55580 t-1 [m-未登録窓] 実頁のbefore窓 2026-12-12 10:00〜2026-12-16 20:00 が登録に無い
+        https://eplus.jp/sf/detail/1119360105-P0030150P021002

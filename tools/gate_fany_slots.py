@@ -45,6 +45,23 @@ except Exception:
 REPORT = 'tmp/gate_fany_report.txt'
 
 
+def _cn(x):
+    """出演者の名前を比べる形に（空白・全角空白を落とす）。"""
+    return re.sub(r'[\s　]+', '', x or '')
+
+
+def _core(x):
+    """名前の芯：「ほか」「他」「（ゲスト）」「(所属)」「ゲスト：」などの飾りを落とす。飾りだけ・案内文なら空。"""
+    s = _cn(x)
+    s = re.sub(r'[（(][^）)]*[）)]', '', s)
+    s = re.sub(r'(ほか|他)?(ゲストあり)$', '', s)
+    s = re.sub(r'(ほか|他|and\s*more[！!]*)$', '', s, flags=re.I)
+    s = re.sub(r'^(ゲスト|MC|ネタ|漫才|客演|出演)[:：]', '', s)
+    if not s or re.search(r'未定|決まり次第|決定次第|多数|座員|選手|第[一二三]部', s):
+        return ''
+    return s
+
+
 def key(t):
     """比べる骨格＝券種名つきバッジ・締切・印の3点（url は比べない＝申込idは変わりうる）。"""
     return (t.get('type'), t.get('date'), bool(t.get('soldout')),
@@ -187,6 +204,7 @@ def main():
             same[(p.get('event_id'), iso, p.get('venue_id'))] += 1
     gmap['_same_day'] = same
     page = collections.defaultdict(list)
+    page_cast = collections.defaultdict(set)   # 🆕2026-12-04 売り場の出演者（組み直した artist）
     perfs = collections.defaultdict(list)
     perf2fid = {str(p.get('id')): str(p.get('event_id')) for p in data['performances']}
     for p in data['performances']:
@@ -194,8 +212,10 @@ def main():
         e, _ = BF.build_one(p, today, gmap, collections.Counter())
         if e:
             page[str(p.get('event_id'))] += e['tickets']
+            page_cast[str(p.get('event_id'))] |= {_cn(x) for x in (e.get('artist') or '').split('／') if _cn(x)}
 
     ng, ok, gone, linkonly, rawng, nodetail, outrange = [], 0, [], [], [], [], []
+    castng = []   # 🆕2026-12-04 抜き打ち 42827 シチュエーション大喜利＝カードの「生姜猫 カンサイ」が売り場の出演者から消えていた。枠しか見ていなかったので鳴らなかった
     rng_to = (data.get('range') or {}).get('to')
     for fid, entries in sorted(reg.items()):
         # 🚨「links.fany を足しただけ」のエントリ（枠はぴあ等で持っている）は突合対象外。
@@ -211,6 +231,15 @@ def main():
         rc = raw_stream_check(fany_slots, perfs.get(fid, []))
         if rc:
             rawng.append((fid, entries, rc))
+        if len(entries) == 1 and not entries[0].get('_fanyEvents') and page_cast.get(fid):
+            # カードにいて売り場にいない出演者（1公演1枚のカードだけ＝畳んだカードは他の公演の出演者を持つので見ない）
+            #   組み立ての名前と比べると、組み立てが落とす飾り（「ほか」「(ゲスト)」）や、わざと足した札（NMB48）で54件鳴った（12/4 試し）
+            #   ＝売り場のデータのどこ（出演の欄・公演名・説明）にも名前の芯が無いときだけ鳴らす
+            raw = _cn(json.dumps(perfs.get(fid, []), ensure_ascii=False))
+            gone_cast = [x for x in (entries[0].get('artist') or '').split('／')
+                         if _core(x) and _cn(x) not in page_cast[fid] and _core(x) not in raw]
+            if gone_cast:
+                castng.append((fid, entries[0], gone_cast))
         rk = {key(t) for t in fany_slots}
         gk = {key(t) for t in page.get(fid, [])}
         if fid not in page and rng_to and not perfs.get(fid) and all(
@@ -262,6 +291,9 @@ def main():
                                                      (entries[0].get('name') or '')[:40]))
         for m in rc:
             rep.write('    %s\n' % m)
+    rep.write('\n=== 🆕カードにいて売り場の出演者にいない名前 %d件（売り場で消えた・入れ替わった）===\n' % len(castng))
+    for fid, e, names in castng:
+        rep.write('--- event/detail/%s  id%s %s\n    売り場にいない: %s\n' % (fid, e['id'], (e.get('name') or '')[:40], ' / '.join(names)))
     rep.write('\n=== 一覧から落ちたイベント（詳細ページの受付も全部 受付終了＝公演終了）===\n')
     for fid, entries in gone:
         for e in entries:
@@ -280,9 +312,9 @@ def main():
                   % (e['id'], n, e.get('date'), (e.get('name') or '')[:34],
                      (e.get('venue') or '')[:18]))
     rep.close()
-    print('gate_fany_slots: 一致%d / 食い違い%d / 🚨生データ突合%d / 一覧落ち%d / 判定不能%d / リンクだけ%d / 期間外(未照合)%d → %s'
-          % (ok, len(ng), len(rawng), len(gone), len(nodetail), len(linkonly), len(outrange), REPORT))
-    return 1 if (ng or rawng) else 0
+    print('gate_fany_slots: 一致%d / 食い違い%d / 🚨生データ突合%d / 出演者が売り場にいない%d / 一覧落ち%d / 判定不能%d / リンクだけ%d / 期間外(未照合)%d → %s'
+          % (ok, len(ng), len(rawng), len(castng), len(gone), len(nodetail), len(linkonly), len(outrange), REPORT))
+    return 1 if (ng or rawng or castng) else 0
 
 
 def _selftest():
