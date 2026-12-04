@@ -4,7 +4,7 @@
 - 🎬 動画＝**12/7・12/8 の4本はすちこが TikTok と YouTube に予約済み（6日の夜まで埋まった）**＝20:47 の声かけは渡すもの無し。表紙 Downloads/oshinavi_120[78]_*_thumb.jpg（tmp/x1204/vid/mk_thumb1207_1208.py）・文 https://claude.ai/artifact/P7uYoN4JNUXS3r7AW4TXMd（独立FC ❌0）▶ 次は 12/9 発売の分＝05:23 に歌詞
 - 🐦 X 12/5 発売の5本＝18:47 に予約一覧で5本とも指紋と頭の文が一致（tmp/x1204/x/sched_check.txt）
 - ⚠️ 19:3x メモリ不足で裏3本が止められた → 後始末済み（鍵 noon04_sweep を外した・index.html は HEAD と同じ・ぴあの見直し 組1 は取りこぼし0・commit 済み・noon04.done）
-- ▶ 裏で **heal_full.py（隠れ枠ヒール全件・bnsfyzn83）**＝終わったら ①tmp/x1204/peek_today.txt を見て今日発売で締切の無い5枠（5400・50369・57516・59138・61423）を鍵の中で手で直す（tmp/x1203/fix_today.py の形）②カード 61648 の名前「べロティカ」→「ベロティカ」（公演名どおり）③commit
+- ▶ 裏で **heal_full.py（隠れ枠ヒール全件・bnsfyzn83）**＝終わったら ①今日発売で締切の無い5枠（5400・50369・57516・59138・61423）＝道具 **tmp/x1204/fix_today04.py を作った**（ヒールのあと `python tmp/x1204/fix_today04.py` 1発・中身が変わった枠は⚠️で止まる・番人→commit まで入っている／見張り wait_heal.py）②✅ 20:3x 済み（べロティカ→ベロティカ 20か所・カード 61648 ほか・描画失敗0・commit 9ffd934）③commit
 - 🌙 **22:07 夜の便＝`python tmp/x1204/night_chain04.py` を裏で1本**（mk_night04.py で昨夜の写し・push_pm04 の文は今日の中身に差し替え済み・昨夜は push_pm03 が書き間違いで rc=1 だった＝鎖の push が通ったか night_chain04.txt で必ず見る）。鎖＝今日発売のぴあ → 夜の push → ぴあ発売前 → 発売中の足りない分 → e+ 出演者ページ＋TicketDive → FANY → **🆕 night_more04＝今朝の売り場7つ（ov_night04＝松竹・宝塚・チケットボード・ラグビー・チケットペイ・TIGET・Bリーグ）→ CoRich（corich04）** → 県
   - すちこ 20:1x「昨夜はそうでもなかった　今朝いっぱい集めてきてくれた　今夜今朝行ったところにも行ってみて」（今朝＝TIGET 1814件・チケットペイ 80件・松竹とBリーグは番人が鳴って入れず）
 - 🎫 **今夜ファンクラブの見回りも**（すちこ 20:1x）＝memory project_fc_watchlist_weekly の月曜の形を今夜＝`.claude/state/fc_watchlist.json` の組を係2人に半分ずつ → 見つかった先行は別の係が URL だけで読み直し → 一致した分だけ新着へ。夜の push のあと（係は同時2人まで・裏の重い道具は鎖の1本だけ）
