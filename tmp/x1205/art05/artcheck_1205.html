@@ -1,0 +1,206 @@
+<title>記事3本 確認用</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root { --bg:#fbf9fb; --fg:#26202a; --muted:#6d6473; --card:#ffffff; --line:#e7dfe9; --accent:#b0336f; --note:#fff4e5; --font:"Noto Sans JP", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#17141a; --fg:#ece6ef; --muted:#a79fae; --card:#211d25; --line:#352f3a; --accent:#f07fb2; --note:#2e2418; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#17141a; --fg:#ece6ef; --muted:#a79fae; --card:#211d25; --line:#352f3a; --accent:#f07fb2; --note:#2e2418; color-scheme:dark; }
+body { background:var(--bg); color:var(--fg); font-family:var(--font); font-size:16px; line-height:1.8; margin:0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:12px 48px; }
+.wrap { max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+h1 { font-size:20px; margin:8px 0 0; text-wrap:balance; }
+h2 { font-size:17px; margin:0 0 8px; color:var(--accent); }
+a { color:var(--accent); overflow-wrap:anywhere; }
+.note { background:var(--note); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.note ul { margin:4px 0 0; padding-left:20px; }
+nav { display:flex; flex-wrap:wrap; gap:6px 14px; }
+article { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+.txt { white-space:pre-wrap; overflow-wrap:anywhere; }
+.meta { font-size:14px; color:var(--muted); }
+.src { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; }
+</style>
+
+<div class="wrap">
+<h1>12/5 の記事3本（12/6〜12/9 発売の組）</h1>
+<div class="note"><b>見てほしいところ</b><ul><li>独立の確かめ（別の係が、書いた係の材料を見ずに公式・売り場を自分で開き直した）＝🔴1🟠3🟡7。開場開演・料金・発売と締切・引用・曜日は合っていた</li><li>直したところ＝新喜劇：沖縄 R9年 1/17 を外した（FANY で2回とも予定数終了）・「1回の申込みで1公演・10枚まで」を外した（購入の条件）・「いま買える回」を「一般発売が始まっている」に・寛平の願いの引用を外した（ツアーでなくエール・ソングの話だった）</li><li>直したところ＝髙木竜馬：経歴の4行（ピアノの森の役・オーケストラとの共演・アルバムの枚数・大学の講師）を外した・「座席を選んで買える」を外した・「ほかの会場も」を「イープラスで売っているほかの会場も」に（兵庫はイープラスで売っていない）／Sadie：Tune のトークゲストを「出たのよ」に（10/23 に済んだ出演）</li><li>12/5 夕＝髙木竜馬の締めの1行「浴びてらっしゃい」を「会ってらっしゃい」に（すちこ「浴びてらっしゃいがまた増えて来た」）</li><li>書かなかったところ＝Sadie のドリンク代（公式にもイープラスにも書いていない＝確かめられない）</li><li>登録の直し＝髙木竜馬 千葉の一般発売に e+ の締切 R9年 4/4 11:00 を入れた（commit 済み）</li></ul></div>
+<nav><a href="#shinkigeki">新喜劇出前ツアー2026（長崎 R9年 3/22・12/6／石川 3/21・12/7 一般発売）</a><a href="#takagi">髙木竜馬 ピアノ・リサイタルツアー2027（千葉 R9年 4/4・12/9 一般発売）</a><a href="#sadie">Sadie TOUR 2027（岡山 R9年 1/10・広島 1/11・12/6 一般発売）</a><a href="#src">出典URL</a></nav>
+<article id="shinkigeki"><h2>新喜劇出前ツアー2026（長崎 R9年 3/22・12/6／石川 3/21・12/7 一般発売）</h2><div class="meta">1478字</div><div class="txt">吉本新喜劇
+寛平GMプロデュース公演『新喜劇出前ツアー2026』～コテコテのお笑い お届けします～
+R9年 3/22(月・祝) 11:00 長崎 他
+チケット販売日時 12/6(日) 10:00 一般発売
+
+吉本新喜劇の『新喜劇出前ツアー2026』で、長崎と石川の一般発売が始まるのよ。
+R9年 3/22(月・祝)のベネックス長崎ブリックホール 大ホールと、3/21(日・祝)の金沢歌劇座で、どちらも1日2回の公演なの。
+まずは、「出前」がどういうことなのかを話させて。
+吉本新喜劇のGM（ゼネラルマネージャー）の間寛平がプロデュースして、自分で座長を務めるツアーよ。
+ぴあの記事は、「今一番面白い&quot;コテコテ”な吉本新喜劇を全国各地のファンに届ける企画」と紹介しているわ。
+「2022年の全国9カ所から年々規模を拡大し」、今回は7カ月かけて全国25カ所を回るの。
+舞台は、「吉本新喜劇の特別公演と、人気芸人たちによる漫才やコントを楽しめるバラエティの2部構成」なの。
+「毎回各地の公演ごとにキャストを組み換えている」から、街ごとに顔ぶれが変わるのね。
+なんばグランド花月で人気を博したネタを、拡大版で楽しめるそうよ。
+2026年8月の埼玉・春日部の幕開けを、デイリースポーツは「新喜劇を日本の皆の宝物にしたい」という寛平の悲願から始まったツアーと伝えているわ。
+その日、寛平は「絶対に手抜きをせずに、全員が汗をかいてやる新喜劇をずっとやっていきたい」と語ったの。
+本人の言葉では、「年々パワーアップしてますから、去年よりすごい新喜劇にご期待ください」よ。
+ここからが、長崎と石川の顔ぶれの話。
+長崎の出演は、売り場では「間寛平、アキ、ほか」と載っているわ。
+石川は、「吉本新喜劇：間寛平、アキ、すっちー、他」よ。
+ここからが日時と料金の話。
+長崎は、第1部が開場10:30・開演11:00、第2部が開場14:15・開演14:45なの。
+石川は、1回目が開場10:15・開演11:00、2回目が開場14:15・開演15:00よ。
+料金はどちらも全席指定で、前売6,800円なの。
+ここからがチケットの話。
+FANYチケットの長崎の一般発売は12/6(日) 10:00からで、R9年 3/20(土) 23:59まで受け付けるわ。
+石川は12/7(月) 10:00からで、R9年 3/19(金) 23:59までよ。
+どちらも先着順なの。
+㊟予定枚数に達し次第終了よ。
+ほかの街も、FANYチケットの一般発売が始まっているわ。
+山形市民会館 大ホールのR9年 1/23(土)は、バラエティに月亭方正、とろサーモン、もう中学生ほかよ。
+リンクステーションホール青森のR9年 1/24(日)は、ネタにテンダラー、相席スタートほかなの。
+須賀川市文化センター 大ホールのR9年 2/13(土)は、バラエティに中川家、相席スタート、ビスケットブラザーズほかよ。
+iichikoグランシアタのR9年 2/23(火・祝)は、ネタにCOWCOW、テンダラー、コロコロチキチキペッパーズほかなの。
+高山市民文化会館 大ホールのR9年 1/31(日)と、ザ・ヒロサワ・シティ会館 大ホールのR9年 2/14(日)も受付中よ。
+富山県民会館 ホールのR9年 1/30(土)は、イープラスの先着一般発売でR9年 1/29(金) 18:00まで受け付けているわ。
+札幌と旭川のR9年 3/13(土)・3/14(日)は、12/19(土) 10:00に一般発売なの。
+GMが自分で運んでくる、できたてのコテコテ。
+春の長崎と金沢で、冷めないうちに笑い倒してらっしゃい✨</div></article>
+<article id="takagi"><h2>髙木竜馬 ピアノ・リサイタルツアー2027（千葉 R9年 4/4・12/9 一般発売）</h2><div class="meta">1257字</div><div class="txt">髙木竜馬
+髙木竜馬 ピアノ・リサイタルツアー2027
+R9年 4/4(日) 14:00 千葉
+チケット販売日時 12/9(水) 10:00 一般発売
+
+ピアニスト髙木竜馬の「髙木竜馬 ピアノ・リサイタルツアー2027」で、千葉の一般発売が始まるのよ。
+R9年 4/4(日)の、千葉市文化センター アートホールなの。
+まずは、どんな曲を弾くリサイタルなのかを話させて。
+このツアーには、AとBの2つのプログラムがあるわ。
+千葉で弾くのはAプログラムで、ベートーヴェンのピアノ・ソナタが3曲並ぶの。
+第8番 ハ短調 作品13「悲愴」と、第14番 嬰ハ短調 作品27-2「月光」よ。
+そして最後が、第29番『ハンマークラヴィーア』変ロ長調 Op.106なの。
+名前の付いたソナタ3つを、1回の公演で続けて聴けるってわけ。
+Bプログラムは、「悲愴」「月光」のあとに、ラフマニノフの前奏曲「鐘」、ドビュッシーの「月の光」、ショパンの「英雄」ポロネーズなどが続くわ。
+グリーグの抒情小曲集から「トロルドハウゲンの婚礼の日」も入っているわ。
+ムソルグスキーの組曲「展覧会の絵」から「バーバ・ヤガー」と「キエフの大門」、アルカンの「騎士」作品17も弾くの。
+㊟曲目・曲順は変わることがあるわ。
+ここからが、髙木竜馬がどんなピアニストなのかの話。
+イープラスの紹介では、「室内楽奏者としても共演者からの信頼が厚く」と紹介されているわ。
+ここからが日時と料金の話。
+千葉は開場13:15・開演14:00よ。
+主催は特定非営利活動法人 千葉中央おやこ劇場で、千葉市文化振興財団が共催なの。
+料金は全席指定で、一般4,500円、学生(U-25)2,500円なの。
+ここからがチケットの話。
+イープラスの先着一般発売は12/9(水) 10:00からよ。
+R9年 4/4(日) 11:00まで受け付けるの。
+イープラスで売っているツアーのほかの会場も、先着一般発売が始まっているわ。
+広島県民文化センター多目的ホールのR9年 2/13(土)はBプログラムで、開場13:00・開演14:00、全席指定5,000円なの。
+柳川市民文化会館 白秋ホールのR9年 2/23(火・祝)はAプログラムで、開場13:30・開演14:00、自由席で一般4,500円よ。
+あいおいニッセイ同和損保 ザ・フェニックスホールのR9年 3/20(土)はAプログラムで、開場13:00・開演13:30なの。
+浜離宮朝日ホールのR9年 3/22(月・祝)もAプログラムで、開場13:30・開演14:00よ。
+大阪と東京は、全席指定5,000円、学生3,000円なの。
+受付はどの会場も、公演の日の11:00までよ。
+ツアーの前には、ヴァイオリンの東亮汰とのデュオ・リサイタルもあって、R9年 1/9(土)の府中の森芸術劇場 ウィーンホールと、1/11(月・祝)の京都コンサートホール アンサンブルホールムラタで開かれるわ。
+「悲愴」で始まって、「ハンマークラヴィーア」で終わる午後。
+春の千葉で、ベートーヴェンの3つの顔に会ってらっしゃい✨</div></article>
+<article id="sadie"><h2>Sadie TOUR 2027（岡山 R9年 1/10・広島 1/11・12/6 一般発売）</h2><div class="meta">1330字</div><div class="txt">Sadie
+Sadie TOUR 2027 THE BLEEDING BLACK MASS
+R9年 1/10(日) 17:30 岡山 他
+チケット販売日時 12/6(日) 10:00 一般発売
+
+Sadieの全国ツアー「Sadie TOUR 2027 THE BLEEDING BLACK MASS」で、岡山と広島の一般発売が始まるのよ。
+R9年 1/10(日)の岡山IMAGEと、1/11(月・祝)の広島セカンド・クラッチの2日続きなの。
+まずは、このツアーの前に届く新しいアルバムの話をさせて。
+12/23(水)に、ニューアルバム「PANDRA」が出るわ。
+公式サイトでは、「12年ぶりのオリジナルアルバム」と告げているの。
+「先行シングル“悪の花”を含む全曲新曲収録」よ。
+収録曲は10曲で、1曲目が「Valhalla」、2曲目が「悪の花」なの。
+「CRUEL」「DEVIL OR ANGEL」「Withered rain」「BLACK HOLE」「UNFAIR」と続くわ。
+そのあとに「die in obscurity」「STAY REAL」、最後が「白銀-shirogane-」よ。
+限定盤には、「白銀-shirogane-」のMusic Videoが付いてくるの。
+先に出たシングル「悪の花」は、テレビ東京の音楽番組「超⚡️超音波」の10月度エンディングテーマになったわ。
+「悪の花」のMusic Videoは、フルで50万回の再生を超えたのよ。
+フジテレビ系の音楽情報番組「Tune」の「Hot Tune」コーナーにも、トークゲストで出たのよ。
+アルバムの発売日の12/23(水)には、東京で「PANDRA」のリリース記念イベントも開かれるわ。
+年明けすぐに回るこのツアーは、新しいアルバムを出したばかりのSadieに会える場所ってわけ。
+ここからが、ツアーの回り方の話。
+R9年 1/8(金)の滋賀U☆STONEで始まって、岡山、広島、浜松、名古屋と回るわ。
+1月は新横浜、さいたま新都心、川崎、福岡の2日間と続くの。
+2月は神戸、松山、OSAKA MUSE、KYOTO MUSE、柏、水戸よ。
+3月はSPiCE SAPPOROの2日間、郡山、仙台MACANAで、R9年 3/13(土)がツアーの最後なの。
+福岡DRUM Be-1の1/30(土)とSPiCE SAPPOROの3/7(日)は、開場15:00・開演15:30の早い時間よ。
+そのあと3/21(日)には、22周年のワンマン「Sadie 22nd Anniversary Live DEVIL’S TABOO」がZepp Shinjukuで開かれるわ。
+こちらは開場16:45・開演17:30で、ツアーと同じ前売7,700円なの。
+ここからが日時と料金の話。
+岡山も広島も、開場17:00・開演17:30よ。
+料金は前売で、税込7,700円なの。
+ここからがチケットの話。
+イープラスの先着一般発売は、12/6(日) 10:00からよ。
+岡山はR9年 1/9(土) 18:00まで、広島はR9年 1/10(日) 18:00まで受け付けるわ。
+暗い祈りの名前を持つツアーで、12年ぶりの新しい曲たちが鳴る。
+冬の岡山と広島で、黒いミサに加わってらっしゃい✨</div></article>
+<article id="src"><h2>出典URL（組ごと・どの文 → どのURL）</h2><div class="src"># 12/5 記事3本の出典
+
+## shinkigeki.md（新喜劇出前ツアー2026）
+- GMの寛平が座長・「コテコテ」を全国に届ける企画・9カ所から25カ所・「おっちゃん・おばちゃん」・2部構成・キャストの組み換え・拡大版のネタ・「年々パワーアップ」
+<a href="https://lp.p.pia.jp/article/news/500487/index.html">https://lp.p.pia.jp/article/news/500487/index.html</a>
+- 2026年8月の春日部の幕開け・「宝物にしたい」悲願・「絶対に手抜きをせずに」
+<a href="https://www.daily.co.jp/gossip/2026/08/18/0020718266.shtml">https://www.daily.co.jp/gossip/2026/08/18/0020718266.shtml</a>
+- 長崎 第1部の出演・開場開演・6,800円・FANY 一般 12/6(日) 10:00〜R9年 3/20(土) 23:59・先着・1公演10枚まで・予定枚数で終了
+<a href="https://ticket.fany.lol/reception/66794/53016">https://ticket.fany.lol/reception/66794/53016</a>
+- 長崎 第2部の開場開演
+<a href="https://ticket.fany.lol/reception/66794/53017">https://ticket.fany.lol/reception/66794/53017</a>
+- 石川 1回目の出演・開場開演・6,800円・FANY 一般 12/7(月) 10:00〜R9年 3/19(金) 23:59
+<a href="https://ticket.fany.lol/reception/76434/60686">https://ticket.fany.lol/reception/76434/60686</a>
+- 石川 2回目の開場開演
+<a href="https://ticket.fany.lol/reception/76434/60687">https://ticket.fany.lol/reception/76434/60687</a>
+- 沖縄 1/17 のネタ出演・受付中
+<a href="https://ticket.fany.lol/reception/69228/54764">https://ticket.fany.lol/reception/69228/54764</a>
+- 山形 1/23 のバラエティ出演・受付中
+<a href="https://ticket.fany.lol/reception/70541/55455">https://ticket.fany.lol/reception/70541/55455</a>
+- 青森 1/24 のネタ出演・受付中
+<a href="https://ticket.fany.lol/reception/70637/55497">https://ticket.fany.lol/reception/70637/55497</a>
+- 福島 2/13 のバラエティ出演・受付中
+<a href="https://ticket.fany.lol/reception/73205/58232">https://ticket.fany.lol/reception/73205/58232</a>
+- 大分 2/23 のネタ組・受付中
+<a href="https://ticket.fany.lol/reception/70643/55500">https://ticket.fany.lol/reception/70643/55500</a>
+- 岐阜 高山 1/31 受付中
+<a href="https://ticket.fany.lol/reception/70530/55458">https://ticket.fany.lol/reception/70530/55458</a>
+- 茨城 2/14 受付中
+<a href="https://ticket.fany.lol/reception/73319/58238">https://ticket.fany.lol/reception/73319/58238</a>
+- 富山 1/30 のイープラス先着一般発売 〜R9年 1/29(金) 18:00
+<a href="https://eplus.jp/sf/detail/3939450001-P0030009P021001">https://eplus.jp/sf/detail/3939450001-P0030009P021001</a>
+- 札幌 3/13 の一般発売 12/19(土) 10:00
+<a href="https://ticket.fany.lol/reception/77552/61373">https://ticket.fany.lol/reception/77552/61373</a>
+- 旭川 3/14 の一般発売 12/19(土) 10:00
+<a href="https://ticket.fany.lol/reception/77557/61378">https://ticket.fany.lol/reception/77557/61378</a>
+
+## takagi.md（髙木竜馬）
+- ツアー名の表記（髙）
+<a href="https://ryomatakagi.com/information/1381">https://ryomatakagi.com/information/1381</a>
+- A・Bプログラムの曲目・曲目変更の注意・各会場のプログラムと料金・千葉の主催と共催・紹介文の引用・『ピアノの森』・共演オーケストラ・アルバム2枚・京都市立芸術大学・東亮汰とのデュオ 1/9・1/11
+<a href="https://eplus.jp/ryoma/">https://eplus.jp/ryoma/</a>
+- 千葉 4/4 の開場開演・イープラス先着一般発売 12/9(水) 10:00〜R9年 4/4(日) 11:00・座席選択
+<a href="https://eplus.jp/sf/detail/2909250001-P0030033P021002">https://eplus.jp/sf/detail/2909250001-P0030033P021002</a>
+- 広島 2/13 の開場開演・受付中・〜2/13 11:00
+<a href="https://eplus.jp/sf/detail/2909250001-P0030029P021001">https://eplus.jp/sf/detail/2909250001-P0030029P021001</a>
+- 柳川 2/23 の開場開演・受付中・〜2/23 11:00
+<a href="https://eplus.jp/sf/detail/2909250001-P0030030P021002">https://eplus.jp/sf/detail/2909250001-P0030030P021002</a>
+- 大阪 3/20 の開場開演・受付中・〜3/20 11:00
+<a href="https://eplus.jp/sf/detail/2909250001-P0030031P021002">https://eplus.jp/sf/detail/2909250001-P0030031P021002</a>
+- 東京 浜離宮 3/22 の開場開演・受付中・〜3/22 11:00
+<a href="https://eplus.jp/sf/detail/2909250001-P0030032P021002">https://eplus.jp/sf/detail/2909250001-P0030032P021002</a>
+
+## sadie.md（Sadie）
+- ツアーの全日程・開場開演（福岡 1/30・札幌 3/7 の15:30開演）・22周年ワンマン DEVIL’S TABOO
+<a href="https://sadierevival.com/news/30576">https://sadierevival.com/news/30576</a>
+- 正式なツアー名・22周年ワンマンの名前と開場開演・全公演前売7,700円（税込）
+<a href="https://sadierevival.com/news/30916">https://sadierevival.com/news/30916</a>
+- 「12年ぶりのオリジナルアルバム」・「先行シングル“悪の花”を含む全曲新曲収録」
+<a href="https://sadierevival.com/news/30575">https://sadierevival.com/news/30575</a>
+- 「PANDRA」12/23発売・収録10曲・限定盤の「白銀-shirogane-」Music Video
+<a href="https://sadierevival.com/news/31284">https://sadierevival.com/news/31284</a>
+- 12/23 の東京のリリース記念イベント
+<a href="https://sadierevival.com/news/31443">https://sadierevival.com/news/31443</a>
+- 「超⚡️超音波」10月度エンディングテーマ・Music Video 50万回・「Tune」「Hot Tune」
+<a href="https://sadierevival.com/news">https://sadierevival.com/news</a>
+- 岡山 1/10 の開場開演・イープラス先着一般発売 12/6(日) 10:00〜R9年 1/9(土) 18:00
+<a href="https://eplus.jp/sf/detail/0161560001-P0030213P021001">https://eplus.jp/sf/detail/0161560001-P0030213P021001</a>
+- 広島 1/11 の開場開演・イープラス先着一般発売 12/6(日) 10:00〜R9年 1/10(日) 18:00
+<a href="https://eplus.jp/sf/detail/0161560001-P0030214P021001">https://eplus.jp/sf/detail/0161560001-P0030214P021001</a>
+</div></article>
+</div>
