@@ -3,7 +3,9 @@
 - ✅ 06:2x 12/9 のまとめ2本を携帯へ送った → すちこ「動画すごくいいわ　背景もぴったりだわ」＝OK（memory feedback_video_propose_new_ideas に通った形を足した）▶ 予約はすちこ（文 https://claude.ai/artifact/Sed4osohSDLBNyH9CcqjLm ）／表紙2枚を作って送った（Downloads/oshinavi_1209_owarai_thumb.jpg・oshinavi_1209_jpop_thumb.jpg・tmp/x1206/vid/thumb1209.py）
 - ✅ 05:1x 12/6 のアラーム14本（.claude/state/alarms_20261206.txt）
 - 🔄 05:48 朝の道具を写した（tmp/x1206/mk_morning06.py・残りの日付0・fany_1205n あり）→ **tmp/x1206/run_am06.py を裏で**＝夜通しの鎖（night_more05 → pref05n）の終わりを待つ → count_night（最終の数 tmp/x1206/count_night_final.txt）→ morning_chain.py → am_seq06.py（当てる → e+ 発売日を過ぎた枠 → 新着の直し → **朝の push** → 振り分け）／記録 run_am06.txt・morning_chain.txt・am_seq06.txt
-- 🔄 06:32 夜通しの終わりを待たずに **am_seq06.py を裏で**（当てる → e+ → 新着の直し → 朝の push → 振り分け）＝run_am06（待ちの道具）は止めた。夜通しの残り（Bリーグ → CoRich → 県）は夜の push に乗せる
+- 🎵 07:3x **Suno をつなぐ途中**＝すちこが `claude mcp add --transport http suno https://api.suno.com/mcp`（設定は入った・状態「要ログイン」）→ /mcp の一覧に出ない＝Claude Code の開き直しが要る ▶ 🆕07:4x すちこ「帰ってきたらやる　仕事だ」＝開き直しは**すちこが帰ってから**（携帯を鳴らさない・帰ってきた時に一言） → 開き直し後：/mcp で suno にログイン → **アラームを .claude/state/alarms_20261206.txt から入れ直す**（session-only で消える）→ 12/10 お笑いの歌詞で1曲試す（ダウンロード回数にどう数えるかを確かめる・すちこのスタイルのプロンプトを聞く）
+- ✅ 06:48 **朝の push**（cf18f3d・公開の最終更新 12/6 06:42 を 06:52 に確かめた・止める行0・描画失敗0）＝期限切れの削除・昨日発売のぴあのヒール・e+ 発売日を過ぎた枠・新着の直し・夜通しの新着／カード 21,163 → 07:12 振り分け 204件（logs/assigned_2026-12-06.md・X 投稿の取りこぼし3件も入った・commit＝夜の push）
+- ✅ 06:32 夜通しの終わりを待たずに **am_seq06.py を裏で**（当てる → e+ → 新着の直し → 朝の push → 振り分け）＝run_am06（待ちの道具）は止めた。夜通しの残り（Bリーグ → CoRich → 県）は夜の push に乗せる
 - ✅ 06:31 morning_chain おわり＝削除 一致678（候補だけ568・独立だけ2 は消さない）・ヒール 25件（直す22・枠0の3件は削除の点検へ）
 - 🔄 06:25 すちこ「朝のルーチンは始まってる？」＝夜通しがまだ Bリーグ → CoRich → 県 で、朝は待ちのままだった → **morning_chain.py だけ先に裏で始めた**（重い道具は Bリーグと2本まで・鍵で順番）。run_am06 は夜通しの終わりで count_night → morning_chain（済みは飛ばす）→ am_seq06（push まで）
 - 📊 05:48 夜通しの数（途中）＝カード 21,598 → 21,760（+162）・新着 936 → 1,098：ぴあ 61・TicketDive 54・FANY 41・チケットボード 3・e+ 2・チケットペイ 1・消えた0（TIGET ほかはまだ集めている）

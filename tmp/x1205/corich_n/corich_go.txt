@@ -1,0 +1,18 @@
+08:37:46 開始
+08:55:48 === tools/corich_harvest.py --pages -1 --start-pages -1 --out tmp/x1205/corich_n/corich_harvest_full.jso rc 0
+08:55:48 === tools/build_corich_entries.py tmp/x1205/corich_n/corich_harvest_full.json --out tmp/x1205/corich_n/c rc 0
+08:55:48 組み上がり 49件
+08:55:48 クリック計測 そのまま
+08:55:54 === tools/inject_corich.py tmp/x1205/corich_n/corich_built_full.json --apply --same-name-ok --report tmp rc 0
+08:55:57 既存カードに CoRich のボタン 2件
+08:56:00 === tools/compact_events.py --apply rc 0
+08:56:01 新しく入った 20件（id [65146]〜[65165]）・CRCRLF 0
+08:56:03 === tools/gate_fields.py rc 1
+08:56:05 === tools/check_order.js rc 1
+08:56:20 === tools/gate_badge_render.js rc 0
+08:56:20 番人 1：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 15 [65146, 65147, 65148, 65149, 65150, 65152, 65153, 65154, 65155, 65156, 65159, 65161, 65163, 65164, 65165]
+08:56:22 番人に出た 15件を外した：[(65146, '『拝啓』'), (65147, 'インプロ・ミニ・フェスティバル vol.24'), (65148, '水泡に帰す'), (65149, '蠅取り紙'), (65150, '第87回「a・la・ALA・Live」'), (65152, '妊婦クラッシュ'), (65153, 'HUNGER'), (65154, '喝采匡仇討噺'), (65155, 'バッカーノ！'), (65156, '勝者と敗者'), (65159, 'INDEPENDENT in キビるフェス'), (65161, '聖域'), (65163, '『HUNTER×HUNTER』THE STAGE 4 前編'), (65164, 'MANKAI STAGE『A3!』ACT3!'), (65165, 'NARUTO-ナルト-')]
+08:56:24 === tools/gate_fields.py rc 1
+08:56:26 === tools/check_order.js rc 1
+08:56:41 === tools/gate_badge_render.js rc 0
+08:56:41 番人 2：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
