@@ -1,6 +1,8 @@
 # ▶▶ 12/6(日)（道具は tmp/x1206）
 - 🎵📌 いまの歌詞（「歌詞出して」と言われたらこのリンクをすぐ出す）＝12/10(木)発売まとめ2本（① お笑い 4組 ② J-POP 7組）https://claude.ai/artifact/Tz1XzescDaLmecrbPCMDuE ＝登録と機械で突き合わせ 食い違い0（むっく＝おおさか ほか せんこう）・読みは係が Wikipedia ほかで（気になるあの娘・cacao高橋・友井賢太郎は確かめられず外した・滝音＝たきおん・空前メテオ＝くうまえ めてお）・12/5〜12/9 に歌った桂文珍・柳家喬太郎・ザ・ニュースペーパー・東京大衆歌謡楽団は外した（tmp/x1206/vid/lyrics1210.py）・Suno 残り44本（12/28 に戻る・1日2本のままで足りる）
 - ✅ 05:1x 12/6 のアラーム14本（.claude/state/alarms_20261206.txt）
+- 🔄 05:48 朝の道具を写した（tmp/x1206/mk_morning06.py・残りの日付0・fany_1205n あり）→ **tmp/x1206/run_am06.py を裏で**＝夜通しの鎖（night_more05 → pref05n）の終わりを待つ → count_night（最終の数 tmp/x1206/count_night_final.txt）→ morning_chain.py → am_seq06.py（当てる → e+ 発売日を過ぎた枠 → 新着の直し → **朝の push** → 振り分け）／記録 run_am06.txt・morning_chain.txt・am_seq06.txt
+- 📊 05:48 夜通しの数（途中）＝カード 21,598 → 21,760（+162）・新着 936 → 1,098：ぴあ 61・TicketDive 54・FANY 41・チケットボード 3・e+ 2・チケットペイ 1・消えた0（TIGET ほかはまだ集めている）
 
 # ▶▶ 12/5(土)（道具は tmp/x1205）
 ## 🧳 引き継ぎ（12/5 22:1x・すちこが /clear・すちこは就寝）
