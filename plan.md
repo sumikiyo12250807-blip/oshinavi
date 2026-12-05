@@ -1,4 +1,13 @@
 # ▶▶ 12/5(土)（道具は tmp/x1205）
+## 🧳 引き継ぎ（12/5 22:1x・すちこが /clear・すちこは就寝）
+- 再開の合図＝アラーム（23:43 番人・12/6 02:37 と 05:17 夜通しの見回り・05:23 歌詞 12/10 分・12/7 10:37 FC）か、すちこの「おはよう」。**まず CronList**（消えていたら入れ直す）
+- 🌙 **夜の鎖 tmp/x1205/night_chain05.py が裏で動いている**（22:01 開始・記録 night_chain05.txt・段ごとに .cdone）＝night_1205（22:05 以降 今日発売のぴあ heal）→ push_pm05（**夜の push＝今日2回目**・記録 push_pm05.txt）→ night_collect05（🆕**0:30 まで待ってから集める**＝すちこ「収集は夜中でいいわ　混まない時間に」）→ night_onsale05 → overnight_1205（e+・止め 03:00）→ night_fany05 → night_more05（新しい売り場7つ＋CoRich）→ pref05n。**止まっていたら**＝鍵 tmp/x1112/index.lock と index.html の差分を確かめて、.cdone の無い段から night_chain05.py を回し直す（1本ずつ・メモリ）。push_pm05 が blocked なら止めた行を直して押す
+- 🔎 22:1x **12/6 の X 投稿の公演の取りこぼし（手順8）**＝tmp/x1205/x/audit_1206.py を裏で（night_1205 の .cdone を待ってから・ぴあを同時2本引かない）→ 結果 audit_1206.txt ▶ 本当の抜けは組み立て → 新着へ（足すのは新着なので、朝の振り分けと push で画面に出る）
+- 🌅 **朝の報告**＝夜通しで何件集めたか（カードの数 はじめ→おわり・新着の数・売り場ごと）＝tmp/x1204/count_night.py の形。すちこ「明日の朝もたくさん集めて来たほうこくまってます」
+- 🎬 **12/9 のまとめ2本は書き出し済み**＝Downloads/oshinavi_1209_owarai_matome(_x).mp4（63.6秒・K-POP ランウェイ）・oshinavi_1209_jpop_matome(_x).mp4（87.0秒・フラが奥と手前ですれ違う→サビで1列→花のきらきら）・6コマ見て OK・文 https://claude.ai/artifact/Sed4osohSDLBNyH9CcqjLm （YouTube だけ説明の2行目に oshinavi.jp＝12/16 に GA4 で見る）▶ 朝すちこに見せて OK なら予約してもらう（表紙は未作成＝tmp/x1204/vid/mk_thumb1207_1208.py の形で作れる）
+- 🆕 決まり（memory）＝動画は OK を待たず試し動画まで自分で進める・20分ごとのアラームで続ける（feedback_video_selfrun_to_trial）／夜の鎖は声かけを待たず 22:07 より前に回し始める・収集は 0:30 から（project_overnight_harvest・番人 alarm_guard ③ 22:30 に鎖の記録が無ければ止める）
+- 🌙 お疲れ様の質問は 12/6 の夜へ＝vendor_sweep_daily を `!` で／indigo la End モバイル先行／カンフェティの Cloudflare／Mrs. GREEN APPLE Pontaパス／記事3本の OK → 公開／公開済み7本の「浴びてらっしゃい」を直すか／Sadie 61333 と 55319・新喜劇 54987
+- ▶ 12/6 昼の便に、今日抜けたぴあの見直しの組（12/5）も足す／36751 蝶の如し 山形（ぴあに行が無い）・同じぴあの枠が2枚＝3117↔20348 佐野元春・56984↔61362 VULFPECK
 - ▶ 05:47 朝の鎖 morning_chain.py（期限切れ・ヒール・削除の下見）＋ am_seq05.py（当てる → e+ 発売日を過ぎた枠 → 新着の直し → **朝の push** → 振り分け）を裏で（mk_morning05.py で昨日の写し）
 - ✅ 06:12 **朝の push**（deb51d8・公開の最終更新 12/5 06:06 を確かめた）→ 07:01 振り分け 2028件（お笑い556・アイドル532・J-POP489…・新着の残り578＝札なし226＋番人に出た分・logs/assigned_2026-12-05.md・commit＝夜の push）
 - ✅ 07:02 gate_today_started に出たぴあ2枠（17345 踊る大捜査線 THE MUSEUM・20212 ジミー大西 京都展）を heal（20212 は足し算）→ 締切なし0・消えた0・描画失敗0・commit
