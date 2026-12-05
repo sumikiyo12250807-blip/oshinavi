@@ -1,0 +1,21 @@
+p tempo_check.py rc=0
+.float64(2.28), 87.2, np.float64(0.201))]
+snare [(np.float64(5.01), 67.8, np.float64(0.184)), (np.float64(3.17), 135.6, np.float64(0.203)), (np.float64(2.9), 101.8, np.float64(0.516)), (np.float64(2.89), 81.4, np.float64(0.215)), (np.float64(2.21), 178.0, np.float64(0.154)), (np.float64(2.13), 76.4, np.float64(0.033))]
+all [(np.float64(4.83), 67.8, np.float64(0.184)), (np.float64(2.94), 135.6, np.float64(0.203)), (np.float64(2.93), 101.8, np.float64(0.516)), (np.float64(2.72), 81.4, np.float64(0.522)), (np.float64(2.13), 178.0, np.float64(0.154)), (np.float64(2.08), 127.2, np.float64(0.452))]
+
+
+p transcribe2.py rc=0
+done
+
+
+o tempo_check.py rc=0
+), (np.float64(2.92), 69.4, np.float64(0.684))]
+snare [(np.float64(6.03), 104.0, np.float64(0.096)), (np.float64(4.46), 83.2, np.float64(0.09)), (np.float64(4.11), 138.6, np.float64(0.216)), (np.float64(3.43), 62.4, np.float64(0.08)), (np.float64(3.33), 156.0, np.float64(0.08)), (np.float64(3.26), 69.4, np.float64(0.108))]
+all [(np.float64(5.8), 104.0, np.float64(0.096)), (np.float64(4.03), 83.2, np.float64(0.661)), (np.float64(3.94), 138.6, np.float64(0.216)), (np.float64(3.28), 156.0, np.float64(0.272)), (np.float64(3.28), 69.4, np.float64(0.684)), (np.float64(3.1), 62.4, np.float64(0.08))]
+
+
+o transcribe2.py rc=0
+done
+
+
+おわり
