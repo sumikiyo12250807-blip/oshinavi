@@ -1,6 +1,7 @@
 # ▶▶ 12/7(月)（道具は tmp/x1207）
 - 🎵📌 いまの歌詞（「歌詞出して」と言われたらこのリンクをすぐ出す）＝12/11(金)発売まとめ2本（① お笑い 4組 ② J-POPとアイドル 5組）https://claude.ai/artifact/Sq3CsPw3qY5sRHrcqsU7Qk ＝登録と機械で突き合わせ 食い違い0（一之輔＝おかやま ほか・宮沢和史＝ひょうご ほか・HoRookies＝ほるきーず とうきょう ほか・半崎美子 せんこう）・読みは係が出典で（cherry fizz・MerryLink は確かめられず外した）・12/9 志らく・12/10 歌心りえ は外した・NMB48 入れない（tmp/x1207/vid/lyrics1211.py）・Suno 残り44本（12/28 に戻る・1日2本で足りる）▶ 曲は Suno MCP で作って聞かせる（ジャンルの候補→すちこが選ぶ）
 - ⏰ アラーム .claude/state/alarms_20261207.txt（14本）
+- 🔄 05:5x 朝の道具を写した（tmp/x1207/mk_morning07.py・残りの日付0・fany_1206n あり）→ **morning_chain.py と am_seq07.py を裏で**（am_seq は morning_chain.done を待って 当てる → e+ → 新着の直し → **朝の push** → 振り分け）／夜通しは night_more06 の途中（松竹ほか → CoRich → 楽天・こくちーず → 県）＝夜の残りは夜の push に乗る／夜通しの数 05:17 時点 +104（TicketDive 60・ぴあ 23・FANY 19・e+ 2）
 
 # ▶▶ 12/6(日)（道具は tmp/x1206）
 ## 🧳 引き継ぎ（12/6 21:2x・すちこが /clear・すちこは就寝「後はよろしくね　おやすみなさい」）
