@@ -179,6 +179,27 @@ def cast_ok(ev):
     return not GF.artist_looks_like_title(ev, ok)
 
 
+OFFICIAL_X = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artist_official_x.json")   # collect_official_x.py が書く
+_OX = None
+
+
+def official_x(nm):
+    """🆕12/7 すちこ「かえて」＝フォロワー調べで本人・公式の X が見つかった名前（人・グループの名前だと確かめられた）"""
+    global _OX
+    if _OX is None:
+        try:
+            _OX = json.load(open(OFFICIAL_X, encoding="utf-8"))
+        except FileNotFoundError:
+            _OX = {}
+    return norm(nm) in _OX
+
+
+def official_names(ev):
+    """出演者の欄が公演名と同じ（cast_ok が偽）カードでも、公式の X が見つかった名前だけは名前ページにする（12/7）。
+    売り場に出演者の記載が無い分（artist_nocast＝公演名「ASKA」のように名前そのものが公演名）も、公式の X で人・組と確かめられた名前なら作る"""
+    return [n for n in artist_names(ev) if official_x(n)]
+
+
 def title_like_name(nm, ev):
     """名前が公演名そのもの（長い・空白入り）＝「あばれる君 熱血授業in掛川」「◯◯対◯◯ 明治安田J2リーグ」。
     出演者の欄に公演名が入ったまま番人（gate_fields M）の言葉に当たらなかった形＝確実ではないので名前ページにしない
@@ -203,7 +224,7 @@ def only_title_source(nm, evs):
         return False
     if _GF_OK is None and evs:
         cast_ok(evs[0])
-    if nm in _GF_OK[0]:
+    if nm in _GF_OK[0] or official_x(nm):   # 🆕12/7 公式の X が見つかった名前は確かめ済みとみなす
         return False
     if _CC is None:
         try:
@@ -578,7 +599,8 @@ def build(today):
         # 🆕🚨10/27 すちこ「確実じゃなきゃ載せるべきじゃない　もし載せるなら、完璧なゲートをちゃんと作らなきゃ」→「A」
         #   名前ページは「売り場の出演者の欄から取れた名前」だけ＝出演者の欄が公演名のまま（gate_fields M）のエントリからは作らない
         #   （「怪談和尚・三木大雲の怪談説法」「柳家喬太郎 独演会」が名前になっていた）。作品名（『』）のページはそのまま
-        for nm in [n for n in (artist_names(ev) if cast_ok(ev) else []) if not title_like_name(n, ev)] or work_names(ev):
+        #   🆕12/7 すちこ「かえて」＝出演者の欄が公演名のままでも、公式の X が見つかった名前（official_names）は作る
+        for nm in [n for n in (artist_names(ev) if cast_ok(ev) else official_names(ev)) if not title_like_name(n, ev)] or work_names(ev):
             k = norm(nm)
             if not k:
                 continue
