@@ -1,6 +1,10 @@
 # ▶▶ 12/7(月)（道具は tmp/x1207）
 ## 🔁 引き継ぎ（12/7 夜 /clear 前・すちこ「クリアするから引継ぎお願いね」）
 - 🚨 まず CronList でアラームが残っているか見る（消えていたら .claude/state/alarms_20261207.txt から入れ直す＝22:07 夜の便・23:43 番人・12/8 05:23 歌詞）
+- 🎵📌 **いまの歌詞＝12/12(土)発売まとめ2本**（① お笑い 8組 ② J-POP 8組）tmp/x1208/vid/suno_owarai_1212j.txt・suno_jpop_1212j.txt（「歌詞出して」はチャットに全文）＝登録と突き合わせ 食い違い0（lyrics1212_check.txt）・曲の雰囲気の候補を出して すちこの選び待ち／Suno 残り＝道具 42・画面は4本少ない＝約38・12/28 まで 20日
+- 🌅 05:17 引き継ぎ＝未push 3本（ぴあ 発売前 89件・発売中/受付中 26＋14件＝新着へ 129件・振り分けは朝）＋commit_sweep が commit 中（vendor_sweep の直し＋楽天 19件）／こくちーずは 2900名目あたりを収集中（06:10 で止まる）→ そのあと鎖は overnight_1207・night_fany07・night_more07（ov_night・CoRich）・pref07n が残り＝朝の便と重い道具が3本以上にならないように見る／59145 はぴあが開いてから
+- 🌙 03:xx vendor_sweep 終わり → 950件は全部 FANY の正しい直しと確かめた（tmp/x1207/cmp950.txt・cmp_one.txt）→ tmp/x1207/commit_sweep.py が鍵待ち→画面の番人→commit（結果 commit_sweep.txt）＝朝は commit できたかだけ見る
+- 🌙 02:37 見回り＝鎖は night_extra07（楽天 19件を index.html に入れた＝65553〜65571・こくちーず途中）。🚨「HEAD比べで枠が消えた 950件」で commit を見送り＝原因は すちこが打った vendor_sweep_daily の heal_tiget・heal_ticketdive・heal_fany --apply（1585件当てた）がまだ commit されずに index.html に乗っているため ▶ **朝の便で**：vendor_sweep の終わり（tmp/vendor_sweep_daily.txt）を見て、HEAD比べの 950件を売り場どおりか抜き取りで確かめ→楽天 19件・こくちーずと一緒に commit／60844 祇園＝heal_fany で入っていた（済み）／59145 長崎サクソフォン＝ぴあが夜中の点検（sorry.pia.jp）で引けない→朝に pia_kw_search と e+ で引き直し
 - ✅ 23:43 番人＝夜の push 済み（origin/main 98fe15b・公開の最終更新 22:12・未push 0・記事 mangeki.html 200）／鎖は night_collect07 の途中（night_extra07＝楽天・こくちーずを overnight の前へ移した）／vendor_sweep_daily（すちこが打った）も裏で動いている・鍵なし・空き 5.2GB ▶ 02:37 の見回りで：60844 に祇園／59145 長崎サクソフォンの引き直し／e+ ツアーの抜け（noon07_tour.txt）／assign07 の KEY に CoRich・B.LEAGUE（commit だけ・朝の push）
 - ✅ 22:0x すちこ「OKだよ」→ 記事3本（mangeki・akiken・fusuya）を組んで commit eb0fe4d（tmp/x1207/art07/publish3b.py）＝夜の push で公開／すちこは寝た（「夜勤お願いします」）
 - ❓ お疲れ様の残りの質問（1つずつ）＝12/5 の記事3本（新喜劇・髙木竜馬・Sadie＝tmp/x1205/art05/artcheck_1205.html）の OK／観覧券ではない9件／indigo la End モバイル先行／カンフェティ／Mrs. GREEN APPLE Pontaパス／「浴びてらっしゃい」7本／こくちーずの入れ方／荻野目・かが屋・和田唱・舟木のツアーをまとめるか ▶ すちこに `! python tools/vendor_sweep_daily.py` を頼んだ（打ったかは未確認）
