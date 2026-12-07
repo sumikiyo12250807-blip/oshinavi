@@ -51,7 +51,8 @@ def main():
         if not evs:
             P.append(nm); continue
         good = [e for e in evs if B.cast_ok(e)]
-        if not good:
+        # 🆕12/8 公式の X が見つかった名前（tools/artist_official_x.json）は、出演者の欄が公演名のままでも本当の名前＝鳴らさない（12/7 すちこ「かえて」）
+        if not good and not B.official_x(nm):
             Q.append((nm, evs[0]['id'], evs[0].get('artist')))
         if nm.lower() in B.GENRE_WORDS and not any(nm == (e.get('name') or '').strip() for e in evs):
             R.append(nm)
