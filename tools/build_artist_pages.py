@@ -586,6 +586,14 @@ def rest_html(num, r, today, stamp):
 
 
 def build(today):
+    # 🆕12/7 すちこ「最初からこう表示できるように仕組み変えれる？」＝作るたびに公式 X の表を作り直す（手で回さなくてよい）
+    global _OX
+    try:
+        import collect_official_x
+        collect_official_x.main()
+        _OX = None
+    except Exception as ex:
+        print("collect_official_x 失敗（前の表のまま作る）:", ex)
     _n = datetime.now()
     stamp = f"{today.year}年{today.month}月{today.day}日 {_n:%H:%M}"
     events = [e for e in A.extract_events_array("index.html") if e.get("verified") is True and e.get("genre") != "new"]
