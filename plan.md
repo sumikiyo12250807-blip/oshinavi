@@ -1,6 +1,7 @@
 # ▶▶ 12/7(月)（道具は tmp/x1207）
 ## 🔁 引き継ぎ（12/7 夜 /clear 前・すちこ「クリアするから引継ぎお願いね」）
 - 🚨 まず CronList でアラームが残っているか見る（消えていたら .claude/state/alarms_20261207.txt から入れ直す＝22:07 夜の便・23:43 番人・12/8 05:23 歌詞）
+- ✅ 23:43 番人＝夜の push 済み（origin/main 98fe15b・公開の最終更新 22:12・未push 0・記事 mangeki.html 200）／鎖は night_collect07 の途中（night_extra07＝楽天・こくちーずを overnight の前へ移した）／vendor_sweep_daily（すちこが打った）も裏で動いている・鍵なし・空き 5.2GB ▶ 02:37 の見回りで：60844 に祇園／59145 長崎サクソフォンの引き直し／e+ ツアーの抜け（noon07_tour.txt）／assign07 の KEY に CoRich・B.LEAGUE（commit だけ・朝の push）
 - ✅ 22:0x すちこ「OKだよ」→ 記事3本（mangeki・akiken・fusuya）を組んで commit eb0fe4d（tmp/x1207/art07/publish3b.py）＝夜の push で公開／すちこは寝た（「夜勤お願いします」）
 - ❓ お疲れ様の残りの質問（1つずつ）＝12/5 の記事3本（新喜劇・髙木竜馬・Sadie＝tmp/x1205/art05/artcheck_1205.html）の OK／観覧券ではない9件／indigo la End モバイル先行／カンフェティ／Mrs. GREEN APPLE Pontaパス／「浴びてらっしゃい」7本／こくちーずの入れ方／荻野目・かが屋・和田唱・舟木のツアーをまとめるか ▶ すちこに `! python tools/vendor_sweep_daily.py` を頼んだ（打ったかは未確認）
 - ✅ 今夜済み（commit だけ・**22:07 の夜の push に全部乗る**）：昼の便の直し fb7a8a0／トップのタイトル・説明文 a44bcc1（12月14日ごろ Search Console で押される割合を比べる）／名前のページ＝数字で始まる名前 7fa3c71・公式 X の例外 56c34fd・自動で表を作り直す d09dcce／来場特典6枚を入場券のカード 39864 に 5a4e2d1
