@@ -1,6 +1,8 @@
 # ▶▶ 12/7(月)（道具は tmp/x1207）
 ## 🔁 引き継ぎ（12/7 夜 /clear 前・すちこ「クリアするから引継ぎお願いね」）
 - 🚨 まず CronList でアラームが残っているか見る（消えていたら .claude/state/alarms_20261207.txt から入れ直す＝22:07 夜の便・23:43 番人・12/8 05:23 歌詞）
+- 🌅 06:0x assign08 に B.LEAGUE（gate_bleague_slots を通った分だけ）を足した＝今朝の after_push08 から効く／CoRich は番人の道具が無い＝振り分けずに新着に残る（番人を作るのは次）／59145＝ぴあ・e+ とも見つからない→「消すのは誤り」の前提で係に主催・会場・他の売り場を探させ中
+- 🌅 05:5x 朝の便＝commit_sweep は鍵の入れ子で 03:xx〜05:47 止まっていた→止めて直して commit b1fb85b（描画失敗0）／tmp/x1208/mk_morning08.py で朝の道具を作り morning_chain・am_seq08 を裏で（push_am08 が朝の push・after_push08 が振り分け）／pool_fix08 は tmp/fany_1207n.json を使う＝夜通しの night_fany07 が作る（鎖はまだ overnight の前）▶ 見ること：59145 長崎サクソフォン（ぴあの点検明け）・am_seq08.txt
 - 🎵📌 **いまの歌詞＝12/12(土)発売まとめ2本**（① お笑い 8組 ② J-POP 8組）tmp/x1208/vid/suno_owarai_1212j.txt・suno_jpop_1212j.txt（「歌詞出して」はチャットに全文）＝登録と突き合わせ 食い違い0（lyrics1212_check.txt）・曲の雰囲気の候補を出して すちこの選び待ち／Suno 残り＝道具 42・画面は4本少ない＝約38・12/28 まで 20日
 - 🌅 05:17 引き継ぎ＝未push 3本（ぴあ 発売前 89件・発売中/受付中 26＋14件＝新着へ 129件・振り分けは朝）＋commit_sweep が commit 中（vendor_sweep の直し＋楽天 19件）／こくちーずは 2900名目あたりを収集中（06:10 で止まる）→ そのあと鎖は overnight_1207・night_fany07・night_more07（ov_night・CoRich）・pref07n が残り＝朝の便と重い道具が3本以上にならないように見る／59145 はぴあが開いてから
 - 🌙 03:xx vendor_sweep 終わり → 950件は全部 FANY の正しい直しと確かめた（tmp/x1207/cmp950.txt・cmp_one.txt）→ tmp/x1207/commit_sweep.py が鍵待ち→画面の番人→commit（結果 commit_sweep.txt）＝朝は commit できたかだけ見る
