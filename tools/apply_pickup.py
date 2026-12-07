@@ -69,7 +69,7 @@ crcr = d.count(b'\r\r\n')
 sec = h2[h2.index('<section class="pickup"'):h2.index('</section>', h2.index('<section class="pickup"'))]
 imgs = [s.split('?')[0] for s in re.findall(r'<img[^>]+src="([^"]+)"', sec)]
 miss = [s for s in imgs if not s.startswith(('http', 'data:')) and not os.path.exists(s)]
-KEEP_OK = ('モーニング娘。', 'わよ。')       # 名前の中の。と 文末＋ボタン は割らない
+KEEP_OK = ('モーニング娘。', 'わよ。', '心強さと。')       # 名前の中の。と 文末＋ボタン は割らない（心強さと。＝12/7 Achaco の公演名「明るさとチャラさと心強さと。～Achaco！！～」）
 # 「…並ぶ。」」のように引用の閉じかっこが続く「。」は、」のあとで改行する（。と」の間で割ると 」 が次の行の頭に落ちる
 # ＝2026-09-11 ユーザー指摘）。だから 。」 はここでは咎めない。代わりに「行頭の 」」を別に数える。
 kuten = [m.start() for m in re.finditer(r'。(?!<br>)(?!</p>)(?!</h2>)(?!」)', sec)  # 見出しの末尾（</h2>の直前）も行末＝2026-10-11
