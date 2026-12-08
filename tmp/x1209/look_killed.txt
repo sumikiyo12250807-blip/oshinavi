@@ -1,0 +1,21 @@
+今 06:37:29
+.git/index.lock False
+index.html.lock False
+.claude/state/index_html.lock False
+git index.html:
+
+cdf992ed46ae 12/9 朝の push（今日1回目）＝夜通し（ぴあ発売前 70・発売中・受付中 34・こくちーず ほか＝新着）・12/12 のまとめ動画の道具・e+ の発売日を過ぎた枠の締切・期限切れの削除・昨日 12/8 発売のぴあの締切・新着の直し（今朝の振り分けは夜の push）：prepush（畳み・会期・県・会場・欄・半角カナ・画面・並び・枠0・AI/artist ページ＝最終更新・compact）
+8be4e2cce200 12/9 朝（commit だけ・朝の push に乗る）：振り分けの前の直し＝新着の FANY を heal_fany（昨夜 04:0x〜05:1x の一覧で枠を今の状態に・出演者も）→ 番人／新着の出演者の欄が公演名のままの分を refetch_artist --pool --apply・画面の番人 描画失敗0・HEAD比べ 消えた0
+da53a20390b6 12/9 朝の便（commit だけ・朝の push に乗る）：期限切れの削除＝check_expired の候補と独立再導出（削除は誤りという前提）が一致した分だけ・割れた分は残す（数は tmp/x1209/del_apply_out.txt）・logs/removed_2026-12-09.md・bak index.html.bak_1209_del
+
+== tmp/x1209/nassign09/log.txt
+06:19 tools/gate_tiget_slots.py --ids 43440,43441,51894,62298,62377,62446,62654,62655, rc=2
+06:25 tools/gate_fany_slots.py --ids 60923,60926,65706,65707,65708,65709,65710,65711,6 rc=1
+06:29 tools/gate_ticketdive_slots.py --ids 53251,57846,57857,57914,58396,58553,58840,6 rc=2
+06:32 tools/reconcile_eplus.py --ids 39349,39382,39993,43607,43609,47133,47992,48031,4 rc=1
+== tmp/x1208/night_chain08.txt
+01:17:01 night_onsale08.py rc=0
+01:17:01 night_extra08.py 開始
+06:11:55 night_extra08.py rc=0
+06:11:55 overnight_1208.py 開始
+index.html 更新 06:16:48
