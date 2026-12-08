@@ -41828,6 +41828,14 @@ feat.Fate Piece Entertainments／Squall Line／i Moon／Arch Angel／&amp;youth!
       if ((!t.startDate || parseDateStr(t.startDate) <= today) && parseDateStr(t.date) < today && !(t.startDate && t.startDate === t.date && (today - parseDateStr(t.date)) <= 2 * 86400000)) {
         return "";
       }
+      // 🆕2026-12-09 すちこ「時刻まで確認して」（Achaco!! の先行「〜12/8 11:00」が 11 時を過ぎても その日のうちは「販売中」に見えた）＝
+      //   締切が今日で、締切の時刻を過ぎた枠は、日付の変わるのを待たずに出さない（上の「締切を過ぎた枠は出さない」と同じ扱い）
+      if (t.date === todayStr && t.startDate !== t.date && !t.saleUntilSoldOut && !t.saleEndUnknown && _endTm) {
+        const [_eh, _em] = _endTm[1].split(":").map(Number);
+        const _endAt = new Date(today);
+        _endAt.setHours(_eh, _em, 0, 0);
+        if (now > _endAt) return "";
+      }
       // 表示ルール:
       //  1. startDate 有り + 未来 → 「発売開始まで あとX日」(urgent/soon/normal) 表示日付=startDate
       //  2. startDate 有り + 販売中(今日 >= startDate かつ 今日 <= date) → 「販売中」(selling) 表示日付=date(終了日)

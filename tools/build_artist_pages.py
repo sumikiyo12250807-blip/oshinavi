@@ -249,6 +249,23 @@ def work_names(ev):
     return [("ミュージカル" if "ミュージカル" in src else "") + f"『{t}』"]
 
 
+END_TM = re.compile(r"〜\s*(?:R\d+年\s*)?\d{1,2}/\d{1,2}\s*(\d{1,2}):(\d{2})")
+
+
+def end_time_passed(t, d, today):
+    """🆕2026-12-09 すちこ「時刻まで確認して」＝締切が今日で、締切の時刻（「〜12/8 11:00」の 11:00）を作る時点で過ぎていれば True。
+    （Achaco!! の先行〜12/8 11:00 を 12/8 22:13 に作ったページが「販売中」と出していた）"""
+    if A.parse(d) != today or t.get("saleUntilSoldOut") or t.get("saleEndUnknown") or t.get("startDate") == d:
+        return False
+    tail = re.sub(r"^.*[）)]", "", t.get("type") or "")   # （…公演）の中の開演時刻を締切と読まない
+    m = END_TM.search(tail)
+    if not m:
+        return False
+    h, mi = int(m.group(1)), int(m.group(2))
+    end_at = datetime(today.year, today.month, today.day) + timedelta(hours=h, minutes=mi)
+    return datetime.now() > end_at
+
+
 def ticket_rows(ev, today):
     """これから発売・販売中の枠（売り切れ・終わった枠は出さない）。"""
     out = []
@@ -260,6 +277,8 @@ def ticket_rows(ev, today):
             if sd and A.parse(sd) >= today:
                 key, state = sd, "発売前"
             elif d and A.parse(d) >= today:
+                if end_time_passed(t, d, today):
+                    continue
                 key, state = d, "販売中"
             else:
                 continue

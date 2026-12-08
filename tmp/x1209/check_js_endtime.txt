@@ -1,0 +1,8 @@
+renderCard の script 1
+node --check rc=0 
+OK 今朝1時で締切 → 出さない
+OK 今夜23:59で締切 → 出す
+OK 開演時刻だけ → 出す
+OK 予定枚数まで → 出す
+OK 発売日＝締切 → 出す
+全部 OK
