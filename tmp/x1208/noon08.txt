@@ -17,3 +17,9 @@
 18:51:47 🚨 発売時刻を過ぎたのに締切の無い枠がある＝noon08_gate_today.txt を見て、売り場のページで直す（あたしが見る）
 18:52:02 === tools/gate_badge_render.js rc 0
 18:52:02 画面の番人 today 描画失敗0
+18:52:08 === tmp/x1112/commit.py tmp/x1208/msg_noon08.txt tmp/x1208/noon08.py tmp/x1208/noon08.txt rc 0
+20:27:18 === tools/reconcile_eplus.py --third rc 1
+20:32:14 === tools/fix_eplus_fails.py tmp/x1208/noon08_rec_eplus.txt --apply rc 0
+20:32:18 === tools/compact_events.py --apply rc 0
+20:32:32 === tools/gate_badge_render.js rc 0
+20:32:32 画面の番人 eplus 描画失敗0
