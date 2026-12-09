@@ -14,8 +14,11 @@
   - ⏳ 13:4x 昼の便 noon09.py（今日発売の昼の最遅は 13:00・18:00 の2枠は夜）
   - 📊 14:5x 数字の日報 tmp/x1209/numbers_1209.md＝X 7日 表示 99.2K（-19%）・フォロワー 96（+1）／GA4 28日 2,096（AI から 72）／SC 7日 クリック 342・表示 1.23万／YouTube 12/8 J-POP サンタ 779回でいちばん・登録者 3／今日は新しく変えない（🎄と名前の頭の判定待ち）／TikTok は Studio 待ち
   - ✅ 15:1x 今日発売の番人のぴあ5枠＝全部 予定枚数終了 → 売り切れの印＋飛び先（fix_today09・commit）▶ 残り 55010 マッシュル試写会 e+ 2枠＝e+ が「混雑のお知らせ」で読めない→夜の便で ▶ 36231↔61835 ヘッダ・ガブラーは同じぴあの公演の2枚＝夜の push 前の同じカード点検で
-  - ⏳ 15:1x 記事3本＝見取り図寄席in長崎（12/13 一般）・読響 高崎 広上淳一×服部百音（12/11）・歌心りえ 御園座（12/10）＋埼玉（12/11）＝係に材料と本文（tmp/x1209/art09）▶ 15:2x 独立FC 🔴1（盆踊りの記事はデイリースポーツでなく Lmaga.jp）🟠1 🟡4 を直した → 本文をチャットに全文・確認ページ https://claude.ai/artifact/TZVGNt7VLKQyhCC318RFtx ＝すちこの OK 待ち（OK のあと publish3 の形で pickup/a/ に・夜の push）
+  - ⏳ 15:1x 記事3本＝見取り図寄席in長崎（12/13 一般）・読響 高崎 広上淳一×服部百音（12/11）・歌心りえ 御園座（12/10）＋埼玉（12/11）＝係に材料と本文（tmp/x1209/art09）▶ 15:2x 独立FC 🔴1（盆踊りの記事はデイリースポーツでなく Lmaga.jp）🟠1 🟡4 を直した → 本文をチャットに全文・確認ページ https://claude.ai/artifact/TZVGNt7VLKQyhCC318RFtx ▶ ✅ すちこ「3本記事OK」→ pickup/a/mitorizu・yomikyo・utagokoro.html・台帳・CD/宿ボタン・カードの記事ボタン・描画失敗0・commit（夜の push で公開）
     - 登録のずれ（FC）：45417 歌心りえ 御園座・54908 埼玉 は枠に飛び先なし（ぴあ eventCd=2640198・2643829）／55307 は東京 12/23「Sing A Love」と埼玉 4/24「Sing Out Loud」を1枚に＝別のツアー／同じ公演の重なり＝7901・51877・53955（JVSO 大阪 1/4）・48664・55177（服部百音 横浜 8/1）＝夜の同じカード点検で
+  - ⏳ 16:0x 番人の声＝今日の最遅の発売は 15:00 → 昼便の隠れ枠ヒール（heal_stale --build→--apply）をもう一度＝noon09 のぴあの見直しが終わってから（ぴあを2本同時に叩かない）／vendor_sweep_daily はすちこがパソコンで `! python tools/vendor_sweep_daily.py`（お疲れ様で一言）
+  - ⏳ 16:1x X 準備（12/10 発売 135件・tmp/x1209/x）＝下ごしらえ済み（material_1210・count_rest・rank_1210）▶ フォロワーの係（names_1210.txt 86行・fol_brief.md）は係の空きを待って出す（同時2人まで）▶ 🚨 rank の「愛美 47万」は谷富愛美・緋乃愛美の取り違え
+  - ⏳ 16:1x すちこ「昨日できた動画と今朝作った動画をyoutubeとTikTokに上げたいから文章考えて」「インスタにも載せてみることにした」＝12/12・12/13 の4本の文（TikTok・YouTube・🆕インスタ）を係に（tmp/x1209/vid/brief_sns.md）→ 独立FC → 表紙 → ページ（memory project_instagram_reels_same_videos 新設）▶ ✅ 17:1x 独立FC 🔴0🟠0🟡3 → 表紙4枚 Downloads/oshinavi_1212・1213_owarai/jpop_thumb.jpg（tmp/x1209/vid/thumb.py）・ページ https://claude.ai/artifact/JmVSpsFVNMbkP1BBfmT72K ＝すちこが手で TikTok・YouTube・インスタに ▶ フォロワーの係を出した（86行）
   - TicketDive 404 の4件＝61134〜61136 ALBUM 冬空編 2〜4部（1部 61133 は画面にあり）・64331 Breakthrough vol.16＝売り場のページが消えた。新着のまま置いて、明日も 404 なら外す
   - 残る型：TicketDive の1カードに公演ページが2〜3個（58396・58553・60693・60711・60799・65004・65647）＝カードを分ける要あり／ページが無くなった 61134〜61136・64331（DELETE_GATE で見る）／e+ 16件（番人の b-発売日ズレ・c-死枠）
   - 手で見る：会場が読めなかった 49093 プロセカ・52439 THE THREE VIOLINISTS・61028 天皇杯
