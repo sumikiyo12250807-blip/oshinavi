@@ -85,6 +85,10 @@ def main():
         if not r:
             rep.append('🚨 id=%d %s ｜ %s' % (e['id'], nm, why)); bad += 1
             continue
+        # 🆕12/9 64770「金環◎食」＝CoRich の公演名が「削除予定」に変わっていた（主催が 64766 の方に載せ直した）＝振り分けない
+        if re.search(r'削除予定|^削除$', r.get('name') or ''):
+            rep.append('🚨 id=%d %s ｜ CoRich の公演名が「%s」＝主催が取り下げたページ' % (e['id'], nm, r.get('name'))); bad += 1
+            continue
         diff = []
         if (r.get('name') or '') != (e.get('name') or ''):
             diff.append('公演名 %s → %s' % (e.get('name'), r.get('name')))
@@ -117,9 +121,12 @@ def main():
                 r = fix.get(e['id'])
                 if not r:
                     continue
+                # 🆕12/9 ほかの売り場の枠は残す（64335＝TicketDive の枠が CoRich の枠で上書きされた）。ほかの売り場があるカードは会期・会場・県も触らない
+                others = [t for t in e.get('tickets') or [] if 'corich.jp' not in (t.get('url') or '')]
                 for k in ('tickets', 'date', 'dateLabel', 'venue', 'prefecture', '_corichIds', '_skipped_slots'):
-                    if k in r:
+                    if k in r and not (others and k in ('date', 'dateLabel', 'venue', 'prefecture')):
                         e[k] = r[k]
+                e['tickets'] = others + list(r.get('tickets') or [])
                 e['verifiedAt'] = TODAY
                 n += 1
             a0, b0, _ = C.locate(s)

@@ -77,7 +77,12 @@ def cast_missing(ev, urls):
     out, seen = [], set()
     for u in urls:
         for x in CAST.get(u) or []:
-            k = _cast_key(x)
+            # 🆕12/9 ぴあの欄「通崎睦美(木琴／お話)」が括弧の中の／で「通崎睦美(木琴」「お話)」に切れて、どちらも
+            #   「登録に無い」と鳴っていた（61014・60980・65506 ほか 7件が新着に止まった）＝閉じていない括弧は外し、括弧の残り（「お話)」）は名前にしない
+            xn = unicodedata.normalize('NFKC', x or '')
+            if ')' in re.sub(r'\([^()]*\)', '', xn) and '(' not in re.sub(r'\([^()]*\)', '', xn):
+                continue
+            k = _cast_key(re.sub(r'\([^()]*$', '', xn))
             # 🆕12/1 夜 同じ人が楽器の括弧違いで3回入った（id28「辻彩奈(vl)／辻彩奈／辻彩奈(Vn)」）＝括弧を外した名前で1回だけ
             if len(k) < 2 or k in art or k in seen:
                 continue

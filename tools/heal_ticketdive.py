@@ -52,6 +52,14 @@ def heal_one(e, built):
     notes = []
     tickets = e.get('tickets') or []
     others = [t for t in tickets if 'ticketdive.com' not in (t.get('url') or '')]
+    # 🆕12/9 作り直しは会場の県が読めないと「一般販売（12/22公演）」と県なしの名前で組む＝登録の時に会場名の検索で埋めた県
+    #   （カードの prefecture・1県だけ）を枠の名前に戻す（12/9 新着 160枠が「（東京 12/22公演）」→「（12/22公演）」になった）
+    cp = (e.get('prefecture') or '').strip()
+    if cp and '・' not in cp and not built.get('prefecture'):
+        for t in built['tickets']:
+            t['type'] = re.sub(r'（(?=(\d|R\d)[^（）]*公演）)','（%s ' % cp, t.get('type') or '', count=1)
+        if built.get('dateLabel') and cp not in built['dateLabel']:
+            built['dateLabel'] = (built['dateLabel'] + ' ' + cp).strip()
     e['tickets'] = others + built['tickets']
     if not others and (built['date'] != e.get('date') or built['dateLabel'] != e.get('dateLabel')):
         notes.append('カードの日付: %s ｜ %s → %s ｜ %s' % (e.get('date'), e.get('dateLabel'), built['date'], built['dateLabel']))

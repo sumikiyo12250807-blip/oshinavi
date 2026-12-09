@@ -149,6 +149,11 @@ def main():
         for t in rebuilt:
             rep.write('    新: %s | %s%s%s\n' % (t.get('type'), t.get('date'), ' 売切' if t.get('soldout') else '',
                                               ' 販売終了' if t.get('saleEnded') else ''))
+        # 🆕12/9 作り直しが会場の県を読めず「●予約（12/19公演）」と県なしで組んだ枠に、カードの県（1県だけ・登録時に会場名で埋めた）を戻す
+        cp = (e.get('prefecture') or '').strip()
+        if cp and '・' not in cp:
+            for t in rebuilt:
+                t['type'] = re.sub(r'（(?=(\d|R\d)[^（）]*公演）)', '（%s ' % cp, t.get('type') or '', count=1)
         e['tickets'] = others + rebuilt
         # 🆕🚨2026-11-05 カードの日付も売り場に合わせる（すちこ「日付の間違いは一番やってはいけない間違い・ゲートがダメなんだよね」）
         #   ＝主催者が公演日を変えると、受付だけ新しい日付・カードは古い日付のまま残っていた
