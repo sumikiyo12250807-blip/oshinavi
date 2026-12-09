@@ -1,6 +1,7 @@
 # ▶▶ 12/10(木)（道具は tmp/x1210）
 - 🎵 いまの歌詞＝12/14 発売のまとめ2本 tmp/x1210/vid/suno_owarai_1214.txt・suno_jpop_1214.txt（05:3x 出した・登録と突き合わせ 食い違い0・読みは係が出典で確かめた・闇牙アル／CØDE:LOVER は読みの出典なし＝外した）▶ ジャンルの候補3つを出した → すちこ「２と３」＝お笑いはカントリー（6efa80fa・b1df6590）・J-POP は 80年代シティポップ（600ec2b7・518e44b3）で作った → すちこが聞いて1曲ずつ選ぶ（Suno 残り 40本・12/28 に戻る）
 - 🌅 朝＝夜通しの残り（overnight_1209・night_fany09・night_more09・pref09n・night_extra09）は今夜へ回した＝tmp/x1209/*.cdone に defer（🚨今夜の鎖を作る前に defer の .cdone を消す）▶ 朝の鎖 tmp/x1210/morning_go10.py（night_chain09.done を待って morning_chain → am_seq10＝削除・ヒール・e+・新着の直し・朝の push・振り分け）を裏で ▶ 🚨振り分けのあと、ぴあだけの新着を heal→振り分け（tmp/x1209/cover/pia_pool09.py を写す）
+- ✅ 05:54 夜通しおわり（ぴあ発売中 22件も新着へ）▶ ✅ 06:12 朝の push 通った（8eab323..18ed484・公開の最終更新 12/10 06:07・止めた行0・描画失敗0／同じ公演の別売り場 230組は迷う分＝報告だけ）▶ ✅ 06:34 振り分け 442件（お笑い 197・J-POP 81・アイドル 56・クラシック 35 ほか・logs/assigned_2026-12-10.md・commit）→ 新着の残り 160（札なし 48・e+ 番人 15・TicketDive 15・B.LEAGUE 2 ほか）▶ 🔄 ぴあだけの新着を heal→振り分け tmp/x1210/cover/pia_pool10.py（裏で）▶ 朝の道具の commit 末尾のセッションURLが古い写しだった＝x1210 の道具は直した
 - ⏰ 05:2x 今日のアラーム13本＋12/11 05:23 歌詞を入れた（.claude/state/alarms_20261210.txt）
 - 🌙 夜通しの鎖＝05:19 まで止まった段なし（overnight_1208・night_fany08・night_more08・pref08n・night_collect09 rc=0）・今 night_onsale09
 
