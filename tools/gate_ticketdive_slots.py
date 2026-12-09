@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 
 _KEEP = []
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -178,7 +179,9 @@ def check_entry(e, ed, today, now):
         if st.date().isoformat() >= today and len(ap) == 1 and ap[0] not in (e.get('prefecture') or ''):
             ng.append('住所の県 %s がカードの県「%s」に無い' % (ap[0], e.get('prefecture')))
     ev = ed.get('event') or {}
-    if ev.get('name') and ev['name'] != e.get('name'):
+    # 🆕12/9 「#ﾆｷﾌﾟﾚ」と「#ニキプレ」の全角半角だけの違いは同じ名前（NFKC・空白を無視）
+    _nk = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))
+    if ev.get('name') and _nk(ev['name']) != _nk(e.get('name')):
         ng.append('公演名が違う: 登録「%s」／ページ「%s」' % (e.get('name'), ev['name']))
     return ng, unknown
 

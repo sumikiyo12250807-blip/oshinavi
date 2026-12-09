@@ -31,6 +31,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 
 _KEEP = []          # 🚨ラッパーを生かしておく入れ物（下を読む）
 
@@ -210,7 +211,8 @@ def main():
         # 🆕2026-11-19 抜き打ち 37905 UPstream・45660 TODOWARA（tmp/x1119/spot/rootcause.md B）＝登録のあとで売り場の出演者が
         #   入れ替わった／足されたのに、出演者の欄は登録の時のまま（ヒールは tickets だけ）。売り場に出演者リンクがある時は
         #   出演者の顔ぶれも比べる＝違えば 🚨（heal_tiget が売り場どおりに差し替える）
-        _na = lambda s: re.sub(r'[\s　]', '', s or '')
+        # 🆕12/9 「「あわ」」と「｢あわ｣」・「ピントコンビ」と「ﾋﾟﾝﾄｺﾝﾋﾞ」のような全角半角だけの違いで 31件中 約25件が鳴っていた＝NFKC でそろえて比べる
+        _na = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))
         # 🆕2026-11-27 抜き打ち 22520（「楽屋A寄席 in 喜楽館vol.3」→ 売り場は「神戸フリー寄席」）＝枠が一致すると
         #   heal_tiget まで行かず、公演名の変化はどこにも出なかった。1ページだけのカードは公演名も比べて 📝 で出す
         #   （heal_tiget は名前を触らない決まり＝報告を見て手で直す。直すまで毎日鳴る）
