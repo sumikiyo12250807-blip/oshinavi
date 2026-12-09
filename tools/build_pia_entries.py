@@ -953,7 +953,10 @@ def pia_cast(h, fav=True):
     return out
 
 
-def build(cand):
+def build(cand, keep_soldout=False):
+    """keep_soldout=True（🆕12/9 すちこ「ぴあの新着は毎日全部載せる」）＝買える枠が0でも、これからの公演の
+    「予定枚数終了・完売」の行があれば、その枠を soldout の印付きで作る（9/18「売切れでも公演がこれからなら載せる」）。
+    新しく集める時（このファイルを直接回す時）だけ True。ヒール（heal_stale_deadlines が import して呼ぶ）は今まで通り。"""
     allrows, htmls = [], []
     gone = []
     notices = []   # 🆕11/12 (このページのURL, [(受付名, 受付期間)])＝告知文にだけ出ている先行を下で枠にする
@@ -981,6 +984,15 @@ def build(cand):
         k = (r['perfdate'], r['perf_end'], r['venue'], r['title'], r['state'])
         if k in seen: continue
         seen.add(k); rows.append(r)
+    _today = datetime.date.today().isoformat()
+    if not rows and keep_soldout:
+        # 🆕12/9 12/8 夜の発売中の足し分で 71件中37件が「skip(売切)」で落ちていた＝売り切れだけの公演を新しく載せていなかった
+        for r in allrows:
+            if (r.get('state') == '受付終了' and re.search(r'予定枚数|完売|売り?切', r.get('stt') or '')
+                    and (r.get('perf_end') or r.get('perfdate') or '') >= _today):
+                k = (r['perfdate'], r['perf_end'], r['venue'], r['title'], 'sold')
+                if k in seen: continue
+                seen.add(k); rows.append(dict(r, _sold=True))
     if not rows:
         # 【購入ボタンが無言で死ぬ罠】参照先のeventCdがぴあ側で無効化されている＝0枠ではない。
         # 削除候補に出すと販売中の興行を消すので例外で止める（[[PiaEventGone]]）。
@@ -1018,6 +1030,12 @@ def build(cand):
     tickets = []
     for r in rows:
         suf, iso, sd = parse_when_row(r)
+        if r.get('_sold'):
+            # 売り切れの枠＝締切は読めれば締切・読めない／過ぎていれば公演日（DELETE_GATE「売り切れなら消さずに soldout」・公演日を過ぎたら消える）
+            pe0 = r.get('perf_end') or r['perfdate']
+            if not iso or iso < _today or iso > pe0:
+                suf, iso = '', pe0
+            sd = None
         if not iso:
             # 【最重要】買えると判定したカードの日付が解析できない＝取りこぼし。
             # 黙ってcontinueすると枠が無言で消える(2026-06-23の全取りこぼしの真因)。
@@ -1029,6 +1047,8 @@ def build(cand):
         _pf = '・'.join(r['prefs']) if r['prefs'] else '全国'   # 複数県は全部載せる(字は小さめ表示)。県名取れなければ全国
         ks = drop_labels_in_name(kenshu(r['title']), cand.get('artist'))
         t = {'type': f"{ks}（{_pf} {mdr}公演）{suf}", 'date': iso}
+        if r.get('_sold'):
+            t['soldout'] = True; t['soldoutSince'] = _today
         # disambiguate() が「同じ文言のバッジ」を見分けるのに使う。出口で必ず消す。
         t['_venue'] = r.get('venue') or ''
         t['_title'] = r.get('title') or ''
@@ -1495,9 +1515,10 @@ if __name__ == '__main__':
     cands = json.load(open(sys.argv[1], encoding='utf-8'))
     out, skip = [], []
     for c in cands:
-        e = build(c)
+        e = build(c, keep_soldout=True)
         (out.append(e) if e else skip.append(c['newid']))
-        sys.stderr.write(f"  {c['newid']} {'OK' if e else 'skip(売切)'}\n")
+        _so = e and all(t.get('soldout') for t in e.get('tickets') or [])
+        sys.stderr.write(f"  {c['newid']} {('OK(全部予定枚数終了)' if _so else 'OK') if e else 'skip(買える枠も売り切れの枠も無い)'}\n")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     sys.stderr.write(f"構築 {len(out)} 件 / skip {skip}\n")
     # 対応表に無いサブカテゴリ＝下書きジャンルが名前fallback＝レビューで人が見る枠。
