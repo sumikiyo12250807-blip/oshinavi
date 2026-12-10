@@ -1,4 +1,7 @@
 # ▶▶ 12/11(金)（道具は tmp/x1211）
+- ✅ 05:54 夜通しのぴあ発売中＝新着 32件（reconcile OK 32・commit b838c2d）＝夜通しの合計 +133（20,970→21,103）
+- ⚠️ 06:1x 朝の鎖 morning_go11 もメモリ不足で止められた（push_am11 の commit の途中・prepush の止める行0）→ 鍵（commit）を外して tmp/x1211/push_am11_resume.py で commit 5987c13・✅ **朝の push 済み**（公開の最終更新 12/11 06:10 を 06:22 に確かめた）
+- 🔄 06:2x 振り分け after_push11 → assign11 を回している ▶ 次＝ぴあだけの新着 tmp/x1211/cover/pia_pool11.py（写した・確かめ済み）
 - 🌅 05:4x すちこ「おはよう」▶ 夜通し＝カード 20,970→21,071（+101＝ぴあ発売前の新着 [66527]〜[66627]）・楽天 新しい公演0・ぴあ発売中は回っている ▶ 残り（overnight_1210・night_fany10・night_more10・pref10n・こくちーず）は今夜へ＝tmp/x1210/*.cdone に defer（🚨今夜の鎖を作る前に消す）▶ 朝の鎖 tmp/x1211/morning_go11.py（night_chain10.done を待って morning_chain → am_seq11）を裏で・FANY の一覧は tmp/fany_1208n.json（昨夜作っていない）▶ 🚨振り分けのあと、ぴあだけの新着を heal→振り分け（pia_pool を写す）
 - 🎵 12/15 の歌詞を 05:4x に出した＝ジャンルの返事待ち
 - ⏰ 今日のアラーム14本＋12/12 05:23 歌詞（.claude/state/alarms_20261211.txt）
