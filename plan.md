@@ -1,4 +1,6 @@
 # ▶▶ 12/11(金)（道具は tmp/x1211）
+- 🆕🚨 07:xx すちこ OK「プッシュの件それでお願いします」＝**12/11〜 push は昼 13:30〜14:00（本日発売の締切のあと）と夜 19:45（X 投稿の前）**・朝と 22:07 は commit だけ（memory feedback_push・PLAYBOOK・day・番人3つ・alarm_guard を直した）▶ 今日は朝 6:10 に押した＝昼は commit・19:45 が今日の最後（アラーム bcb036f0）
+- ✅ 06:37 振り分け 126件（commit 1cf5ef1）＋ぴあだけ 3件・新着の残り 155（札なし 48）／🔄 07:xx 昨夜回らなかった段（overnight_1210＝e+ 出演者・TicketDive → FANY → night_more → 県 → こくちーず）を night_chain10 の続きで回し直した（すちこ「総合的には減ってしまった」＝夜通し +133・朝の削除 257）
 - ✅ 05:54 夜通しのぴあ発売中＝新着 32件（reconcile OK 32・commit b838c2d）＝夜通しの合計 +133（20,970→21,103）
 - ⚠️ 06:1x 朝の鎖 morning_go11 もメモリ不足で止められた（push_am11 の commit の途中・prepush の止める行0）→ 鍵（commit）を外して tmp/x1211/push_am11_resume.py で commit 5987c13・✅ **朝の push 済み**（公開の最終更新 12/11 06:10 を 06:22 に確かめた）
 - 🔄 06:2x 振り分け after_push11 → assign11 を回している ▶ 次＝ぴあだけの新着 tmp/x1211/cover/pia_pool11.py（写した・確かめ済み）
