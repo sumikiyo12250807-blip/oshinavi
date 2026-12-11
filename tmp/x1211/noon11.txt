@@ -23,3 +23,24 @@
 16:16:24 === tools/compact_events.py --apply rc 0
 16:16:58 === tools/gate_badge_render.js rc 1
 16:16:58 画面の番人 eplus 描画失敗0
+16:17:11 === tmp/x1112/commit.py tmp/x1211/msg_noon11e.txt tmp/x1211/noon11.txt rc 0
+19:29:49 === tools/gate_eplus_tour_shows.py --third rc 1
+19:29:49 e+ 公演の抜け 公演の抜け 53件 / 読めない 34件
+19:29:49 ぴあの見直し 組2 始め
+19:45:01 開始
+19:45:01 続き（夜の push のために止めた見直し）: push_pm11.done を待つ
+19:48:31 noon11.done を置いた＝全件のヒール → 7枠の直しが動く。fix_gt.done を待つ
+21:18:01 ぴあの見直し 組2 始め
+22:36:17 === tools/pia_soldout_sweep.py --group 2 --apply --resume rc 0
+22:36:18 組2 取りこぼし 81件
+22:41:00 === tools/heal_stale_deadlines.py --ids 731,738,1934,3126,3475,3629,4898,5201,5371,5472,6105,6 rc 0
+22:41:02 === tools/heal_stale_deadlines.py --apply --ids 731,738,1934,3126,3475,3629,4898,5201,5371,547 rc 0
+22:41:02 sweep 止まった 12：['738', '1934', '3126', '3475', '3629', '4898', '20348', '33852', '36228', '39916', '51702', '53726']
+22:41:05 === tools/heal_union_stale.py --ids-src --apply rc 0
+22:41:08 === tmp/heal_head_compare_1805.py rc 0
+22:41:08 組 HEAD比べ 枠が消えたエントリ 1件（全 21084件中）
+22:41:11 === tools/compact_events.py --apply rc 0
+22:44:02 === tools/reconcile_pia.py --ids 731,738,1934,3126,3475,3629,4898,5201,5371,5472,6105,6314,700 rc 1
+22:44:02 組 照合し直し OK 74 / 🚨MISSING 1 / ⚠️DROP 0 / 💤STALE 6 / ❌FETCH 0 / ❌QC 3
+22:44:02 🚨 見直しの heal で枠が消えた or 画面の番人＝commit しない（あたしが見る）
+22:44:02 おわり
