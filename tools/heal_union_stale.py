@@ -36,6 +36,13 @@ m = re.search(r'(  const EVENTS = )(\[.*?\])(;)', src, re.S)
 events = json.loads(m.group(2))
 by = {e['id']: e for e in events}
 SRC = 'tmp/heal_ids.json' if '--ids-src' in sys.argv else 'tmp/heal_stale.json'   # 10/22：--ids で取り直した分は heal_ids.json
+# 11/11：--ids-src を付け忘れると朝の古い取り直し（heal_stale.json）で今日発売の締切を「発売」に戻した（25271・50814・26959）
+#   → 指定が無いときは新しく作られたほう（直前の --build）を使う
+if '--ids-src' not in sys.argv and '--full-src' not in sys.argv:
+    import os
+    if os.path.getmtime('tmp/heal_ids.json') > os.path.getmtime('tmp/heal_stale.json'):
+        SRC = 'tmp/heal_ids.json'
+print('取り直し元:', SRC)
 built = {o['id']: o for o in json.load(io.open(SRC, encoding='utf-8')) if o.get('status') == 'convert'}
 OLD_FORM = re.compile(r'\d{1,2}/\d{1,2}\s*\d{1,2}:\d{2}\s*発売\s*$')
 
@@ -77,6 +84,17 @@ for i in ids:
     if stale:
         print('id%-5s 古い発売日の取り直しを捨てる %d枠：%s' % (i, len(stale), ' ／ '.join(n.get('type') for n in stale)))
         new = [n for n in new if n not in stale]
+    # 12/11（55864 ラグビー 1/10 公演）：ぴあの取り直しが、発売前の公演に「M/D HH:MM発売」の形と
+    #   「〜締切（startDate=発売日・まだ先）」の形の2枚を作る＝締切の形は画面で「発売開始まで あと n 日」の横に締切が出る（画面の番人 A）。
+    #   同じ券種の「M/D HH:MM発売」の形の発売日がまだ先なら、締切の形は足さない
+    #   （取り直しの締切の形は startDate が空で、下の置き換えで「発売」の形の元の枠から発売日を受け継いでしまう）
+    pre = [n for n in new if not OLD_FORM.search(n.get('type') or '') and not n.get('soldout') and any(
+        x is not n and OLD_FORM.search(x.get('type') or '') and (x.get('startDate') or x.get('date') or '') > TODAY
+        and H.base_type(x.get('type')) == H.base_type(n.get('type'))
+        for x in new + old)]
+    if pre:
+        print('id%-5s 発売前なのに締切の形の取り直しを捨てる %d枠：%s' % (i, len(pre), ' ／ '.join(n.get('type') for n in pre)))
+        new = [n for n in new if all(n is not p for p in pre)]
     gone, kept = [], []
     for t in old:
         rep = [n for n in new if replaces(n, t)]
