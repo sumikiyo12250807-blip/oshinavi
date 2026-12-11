@@ -1,0 +1,11 @@
+# aikawa 材料（文 → URL）
+- 公演名「相川七瀬 LIVE 2027 〜Rock 'N' Roll Journey〜 in 奈良」・2027年2月27日（土）開場15:45 開演16:30・なら100年会館 大ホール・全席指定 8,800円（税込）・当日券500円UP・一般発売12月12日（土）〜（なら100年会館・ぴあ・イープラス）・主催 奈良テレビ放送／なら100年会館 → https://www.naratv.co.jp/aikawa-nanase/
+- 同じページの上の方に「一般発売： 10月3日（土）10:00 ～」という古い表記が残っている（プレイガイドの欄は12月12日）→ 同上
+- 「平成の音楽シーンを席巻したロッククイーンが、奈良に降臨！」「平成から時代を超えて愛される彼女のパワフルな歌声とショーで、この冬、一緒にアツくなりませんか？」・先着一般発売 2026/12/12(土)10:00～2027/2/21(日)18:00・開場15:45 開演16:30 → https://eplus.jp/sf/detail/4624640001-P0030001P021001
+- ぴあ 一般発売 2026/12/12(土) 10:00より・読み「アイカワナナセ」・車椅子席は奈良テレビ放送へ → https://t.pia.jp/pia/event/event.do?eventCd=2636429
+- 公式の公演名「AIKAWA NANASE LIVE 〜Rock’N’Roll Journey 2027〜」・奈良 2/27、美濃加茂市文化会館 3/4（開場18:00 開演18:30）、一宮市民会館 3/20（開場16:15 開演17:00）、たつの市総合文化会館 赤とんぼ文化ホール 3/22(月・祝)（開場15:15 開演16:00）→ https://www.nanase.jp/news/2245/
+- ベストアルバム「Rock’N’Roll Journey 〜30th Annniversary Best〜」2026.2.11・「次の時代へと力強く旅(Journey)を続ける…決定版ベストアルバム」・収録曲 → https://www.nanase.jp/release/2091/
+- 「Red」が「現在までに270万枚を超えるメガヒットを記録」・7月7日「七瀬の日」Live・年末「MOON DANCE」アコースティックLive → https://www.nanase.jp/profile/
+- Billboard Live Tour 2027 〜MOON DANCE〜（横浜 2/6・大阪 2/11・東京 2/16）→ https://www.nanase.jp/news/2238/
+- 「ROCK KINGDOM TOUR 2026-FINAL 日本武道館」11/2 → https://www.nanase.jp/information/
+- 岐阜 12/19 10:00・愛知 12/21 9:00 の一般発売 → OSHINAVI の登録（id 57156・59070）
