@@ -1,5 +1,7 @@
 # ▶▶ 12/11(金)（道具は tmp/x1211）
 - 🆕🚨 07:xx すちこ OK「プッシュの件それでお願いします」＝**12/11〜 push は昼 13:30〜14:00（本日発売の締切のあと）と夜 19:45（X 投稿の前）**・朝と 22:07 は commit だけ（memory feedback_push・PLAYBOOK・day・番人3つ・alarm_guard を直した）▶ 今日は朝 6:10 に押した＝昼は commit・19:45 が今日の最後（アラーム bcb036f0）
+- 🌙 17:5x 集めの鎖（bknpp0twx）＝night_more10・県は済み（12:49）・**こくちーず（night_extra10 kokuchpro）は作りどおり 0:30 まで待っている**（止まりではない）→ そのあと after_chain_word（e+ 出演者）▶ 🚨22:07 の夜の便で別の鎖を作る時は、この鎖と同じ段（night_extra10・after_chain_word）を重ねない・見張りは置き直す（watch_chain は 60分変化なしで鳴るので、0:30 まで鳴らない形に）
+- 🐦 17:0x X 4本（主役あいみょん）確認ページ https://claude.ai/artifact/Xfh7pbFe1eDofx2x1UG2Nm ▶ ✅ 18:1x すちこ「Xok」→ 4本を予約（19:31 まとめ①・19:46 お笑い動画・20:01 J-POP 動画・20:16 主役あいみょん／指紋・時刻・動画とも OK・予約一覧で4本を確かめた・動画は tmp/video/matome1212x に 10MB 未満へ詰めて check_x_video OK）🆕 予約の JS は投稿の窓（role=dialog）の中だけを触る形にした（家のタイムラインの欄と取り違えない）
 - ✅ 06:37 振り分け 126件（commit 1cf5ef1）＋ぴあだけ 3件・新着の残り 155（札なし 48）／🔄 07:xx 昨夜回らなかった段（overnight_1210＝e+ 出演者・TicketDive → FANY → night_more → 県 → こくちーず）を night_chain10 の続きで回し直した（すちこ「総合的には減ってしまった」＝夜通し +133・朝の削除 257）
 - ✅ 05:54 夜通しのぴあ発売中＝新着 32件（reconcile OK 32・commit b838c2d）＝夜通しの合計 +133（20,970→21,103）
 - ⚠️ 06:1x 朝の鎖 morning_go11 もメモリ不足で止められた（push_am11 の commit の途中・prepush の止める行0）→ 鍵（commit）を外して tmp/x1211/push_am11_resume.py で commit 5987c13・✅ **朝の push 済み**（公開の最終更新 12/11 06:10 を 06:22 に確かめた）
