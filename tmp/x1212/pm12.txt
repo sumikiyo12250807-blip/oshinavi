@@ -1,0 +1,16 @@
+19:29:53 開始（noon12.done あり）
+19:29:53 今日発売のまま: {'pia': 45, 'eplus': 11, 'other': 22}
+19:29:54 === tools/heal_stale_deadlines.py rc 0
+21:07:23 === tools/heal_stale_deadlines.py --build rc 0
+21:07:25 === tools/heal_stale_deadlines.py --apply rc 0
+21:07:25 pm 止まった 49：['21', '756', '1308', '1334', '1401', '2121', '2342', '2496', '2990', '3127', '3481', '3493', '3533', '3879', '4489', '4500', '4634', '4690', '4898', '5044']
+21:07:28 === tools/heal_union_stale.py --ids-src --apply rc 0
+21:07:31 === tmp/heal_head_compare_1805.py rc 0
+21:07:31 HEAD比べ 枠が消えたエントリ 0件（全 21032件中）
+21:07:33 === tools/compact_events.py --apply rc 0
+21:07:36 === tools/check_order.js rc 1
+21:07:37 === tools/gate_today_started.py rc 1
+21:07:37 今日発売の番人 今日 2026-12-12 21:07 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：44
+21:07:38 今日発売のまま残り: {'pia': 43, 'eplus': 11, 'other': 22}
+21:07:55 === tools/gate_badge_render.js rc 0
+21:07:55 画面の番人 pm 描画失敗0
