@@ -70,7 +70,13 @@ for a, b in M.items():
         s = s.replace('%s%sp' % (k, yd), '%s%sp' % (k, td))
     s = s.replace("'night%s'" % yd, "'night%s'" % td)
     s = s.replace("'%s'" % Y0.isoformat(), "'%s'" % T0.isoformat()).replace(md(Y0), md(T0))
-    s = s.replace('_dt.datetime(%d, %d, %d, 22, 5)' % (Y0.year, Y0.month, Y0.day), '_dt.datetime(%d, %d, %d, 22, 5)' % (T0.year, T0.month, T0.day))
+    # 🆕12/12 夜：待つ時刻が 22:05 以外（23:05 など）だと前の晩の日付のまま写り、待たずに走っていた＝時刻を問わず日付だけ替える
+    s = re.sub(r'_dt\.datetime\(%d, %d, %d, (\d+), (\d+)\)' % (Y0.year, Y0.month, Y0.day),
+               lambda m: '_dt.datetime(%d, %d, %d, %s, %s)' % (T0.year, T0.month, T0.day, m.group(1), m.group(2)), s)
+    # 🆕12/12 夜：前の晩だけの「〜.done を待つ」が鎖に残ると今夜は永遠に待つ＝写した先に無い .done 待ちを知らせる
+    for w in re.findall(r"while not os\.path\.exists\('(tmp/x%s/[^']+\.done)'\)" % t, s):
+        if not os.path.exists(w) and not any(w.endswith(x) for x in ('night_collect%s.done' % td,)):
+            log.append('⚠️ %s が %s を待っている（今夜は作られない印かも＝鎖を見直す）' % (b, w))
     if a.startswith('push_pm'):
         s = re.sub(r"msg = \('%s夜の push.*?\\n\\n'" % re.escape(md(T0)),
                    "msg = ('%s夜の push（今日2回目）＝昼の便・夜の便（今日発売のぴあの締切）・その日の直しと X 準備：prepush（畳み・会期・県・会場・欄・二重登録・今日発売の締切なし・画面・並び・枠0・AI/artist ページ＝最終更新・compact）\\\\n\\\\n'" % md(T0), s, flags=re.S)
