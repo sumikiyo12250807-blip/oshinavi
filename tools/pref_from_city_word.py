@@ -13,17 +13,26 @@ CITY = [('横浜', '神奈川'), ('川崎', '神奈川'), ('名古屋', '愛知'
         ('松山', '愛媛'), ('高知', '高知'), ('徳島', '徳島'), ('長崎', '長崎'), ('大分', '大分'), ('宮崎', '宮崎'), ('盛岡', '岩手'),
         ('秋田', '秋田'), ('青森', '青森'), ('山形', '山形'), ('郡山', '福島'), ('富山', '富山'), ('福井', '福井'), ('甲府', '山梨'),
         ('秋葉原', '東京'), ('渋谷', '東京'), ('新宿', '東京'), ('池袋', '東京'), ('下北沢', '東京'), ('原宿', '東京'), ('六本木', '東京'), ('品川', '東京')]
+#  🆕12/12 抜き打ち 64358「秋葉原Galaxy / SOUNDNOTE AKIHABARA／…」＝会場が2つ（「/」入り）で読み飛ばしていた
+#   → 「/」「／」で切った会場の1つ1つが、どれも同じ1つの県に当たる時だけ入れる（英字の街の名前も見る）
+CITY += [('AKIHABARA', '東京'), ('SHIBUYA', '東京'), ('SHINJUKU', '東京'), ('IKEBUKURO', '東京'), ('SHIMOKITAZAWA', '東京'), ('HARAJUKU', '東京'),
+         ('ROPPONGI', '東京'), ('UMEDA', '大阪'), ('SHINSAIBASHI', '大阪'), ('NAMBA', '大阪'), ('YOKOHAMA', '神奈川'), ('NAGOYA', '愛知'),
+         ('SAPPORO', '北海道'), ('SENDAI', '宮城'), ('FUKUOKA', '福岡'), ('HAKATA', '福岡'), ('KOBE', '兵庫'), ('KYOTO', '京都'), ('HIROSHIMA', '広島')]
 NG = ['東京都', '京都市内某所を除く']   # 「東京都」に「京都」が入る
 apply = '--apply' in sys.argv
 o = io.open('tmp/pref_from_city_word.txt', 'w', encoding='utf-8')
-def judge(v):
-    if not v or '／' in v or '/' in v or 'ほか' in v or '全国' in v:
-        return None
-    w = v
+def judge1(w):
     for n in NG:
         w = w.replace(n, '')
-    hit = {p for c, p in CITY if c in w}
+    w = w.upper()
+    hit = {p for c, p in CITY if c.upper() in w}
     return hit.pop() if len(hit) == 1 else None
+def judge(v):
+    if not v or 'ほか' in v or '全国' in v:
+        return None
+    parts = [x.strip() for x in re.split(r'[／/]', v) if x.strip()]
+    ps = {judge1(x) for x in parts}
+    return ps.pop() if len(ps) == 1 and None not in ps else None
 def run(E):
     got = []
     for e in E:
@@ -35,7 +44,7 @@ def run(E):
     return got
 if apply:
     LK = 'tmp/x1112/index.lock'
-    while True:
+    while '--nolock' not in sys.argv:
         try:
             fd = os.open(LK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, b'city_pref'); os.close(fd); break
         except FileExistsError:
@@ -51,7 +60,8 @@ if apply:
         assert '\r\r\n' not in t2
         io.open('index.html', 'w', encoding='utf-8', newline='').write(t2)
     finally:
-        os.remove(LK)
+        if '--nolock' not in sys.argv:
+            os.remove(LK)
 else:
     got = run(C.load(io.open('index.html', encoding='utf-8', newline='').read()))
 o.write('%s %d 件\n' % ('入れた' if apply else '候補', len(got)))

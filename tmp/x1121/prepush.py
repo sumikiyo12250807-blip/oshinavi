@@ -26,6 +26,7 @@ try:
     run(['tools/fill_span_from_slots.py', '--apply'], 2)
     run(['tools/fill_slot_pref.py', '--apply'], 2)
     run(['tools/fill_entry_pref.py', '--apply'], 2)
+    run(['tools/pref_from_city_word.py', '--apply', '--nolock'], 2)  # 12/12〜 県が空で会場名に1つの県の街の名前（抜き打ち 64358 秋葉原＝会場が2つで読み飛ばしていた）＝夜通しだけでなく push 前にも
     run(['tools/fill_label_pref.py', '--apply'], 2)     # 11/26〜 会期の行の県に、これからの公演の県を足す（抜き打ち 27303）
     run(['tools/fill_venue_from_slots.py', '--apply'], 2)  # 11/17〜 鍵は prepush が持っている＝--lock を付けない（入れ子にしない）
     run(['tools/fix_stale_rep_link.py', '--apply'], 2)  # 11/20〜 大きいリンクが締切の過ぎた枠だけを指す（抜き打ち 44612）
