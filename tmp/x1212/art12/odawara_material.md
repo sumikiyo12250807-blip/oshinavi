@@ -1,0 +1,12 @@
+# odawara 材料（文 → URL）
+- 公演名・2027年2月12日（金）18:15開場／19:00開演・小田原三の丸ホール 大ホール・出演 中川家、COWCOW、ガクテンソク、バイク川崎バイク、ビスケットブラザーズ、ミキ、オズワルド、他・一般発売 12/13（日）10:00・前売4,500円／当日5,000円・前売完売時は当日券なしの場合・出演者変更あり・車いすは購入前にFANYチケット問い合わせ・主催・企画・制作 吉本興業株式会社 → https://live.yoshimoto.co.jp/live/live-33948/
+- FANY 一般発売 先着 2026/12/13(日) 10:00～公演日1日前 23:59・開場18:15 開演19:00 → https://ticket.fany.lol/event/detail/23980
+- FANY 1回の先着申込は『10枚まで』・予定枚数に達し次第受付終了 → https://ticket.fany.lol/reception/77594/61394
+- ぴあ 一般発売 2026/12/13(日) 10:00（429 で本文は取れず・検索結果の抜粋で確認）→ https://t.pia.jp/pia/event/event.do?eventCd=2690888
+- 中川家＝兄弟コンビ・「中川家ブルース～地下鉄御堂筋線～」・剛のギター、礼二が御堂筋線の特徴を紹介 → https://natalie.mu/music/news/333360
+- ガクテンソク よじょう／奥田修二・兵庫県宝塚市・趣味 → https://profile.yoshimoto.co.jp/talent/detail?id=2870
+- バイク川崎バイク＝ピン芸人・「BKBショートショート小説集 電話をしてるふり」→ https://natalie.mu/profile/7178
+- ビスケットブラザーズ ファンタジーテイストのコント・原田の言葉（雑誌「+act.」のインタビュー）→ https://natalie.mu/owarai/news/461319
+- ミキ 「MIKI OFFICIAL BOOK ミキ、兄弟、東京」・亜生 ティモン役・TBS「王様のブランチ」→ https://profile.yoshimoto.co.jp/talent/detail?id=5104
+- オズワルド 伊藤俊介・畠中悠・劇場版クレしん 声の出演・伊藤のエッセイ本 → https://profile.yoshimoto.co.jp/talent/detail?id=6711
+- COWCOW 持ちネタ「あたりまえ体操」・「あたりまえちゃんねる」・善し／多田 → https://natalie.mu/owarai/news/474914
