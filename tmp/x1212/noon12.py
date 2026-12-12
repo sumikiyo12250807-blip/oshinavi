@@ -119,7 +119,7 @@ def push_noon():
     stamp = re.search(r'id="lastUpdated">([^<]*)<', io.open('index.html', encoding='utf-8').read()).group(1)
     W('手元の最終更新 ' + stamp)
     p = subprocess.run(['git', 'push', 'origin', 'main'], capture_output=True, text=True, encoding='utf-8', errors='replace')
-    W('push rc=%d %s' % (p.returncode, p.stderr[-300:]))
+    W('push rc=%d %s' % (p.returncode, re.sub(r'github\.com/[^/\s]+/', 'github.com/***/', p.stderr[-300:])))  # 持ち主の名前を書かない（12/12 記録の番人で止まった）
     if p.returncode == 0:
         import urllib.request
         time.sleep(150)
