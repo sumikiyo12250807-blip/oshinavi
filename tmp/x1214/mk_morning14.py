@@ -10,7 +10,10 @@ MAP = [('2026-12-13', '@D14@'), ('2026-12-12', '2026-12-13'), ('@D14@', '2026-12
        ('12/13', '@S14@'), ('12/12', '12/13'), ('@S14@', '12/14'),
        ('fany_1211n.json', 'fany_1213n.json'), ('fany_1212n.json', 'fany_1213n.json'),
        ('night_fany12', 'night_fany13'), ('night_chain12', 'night_chain13'),
-       ('bak_1213_', 'bak_1214_')]
+       ('bak_1213_', 'bak_1214_'),
+       # 🆕12/14 agent_del/scan.py の dt.date(2026, 12, 13) が写らず、独立の点検が昨日の日付で回った（一致0＝何も消えず）
+       ('dt.date(2026, 12, 13)', '@T14@'), ('dt.date(2026, 12, 12)', 'dt.date(2026, 12, 13)'), ('@T14@', 'dt.date(2026, 12, 14)')]
+# 🚨次の朝に写す時は、この MAP の日付を全部1日ずつ進めてから（日付の書き方が違う行は写し残しの点検 left にも出ない）
 o = io.open(T + 'mk_morning14.txt', 'w', encoding='utf-8')
 os.makedirs(T + 'agent_del', exist_ok=True)
 for f in F:
