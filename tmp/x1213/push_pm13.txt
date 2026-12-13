@@ -1,0 +1,61 @@
+19:45:57 始め 鍵=noon13_sweep8
+19:57:18  --apply rc 0
+fill_label_pref: 直す 2件 / apply=True → C:/Users/user/oshinavi/tmp/fill_label_pref.txt
+=== tools/fill_venue_from_slots.py --apply rc 0
+fill_venue_from_slots: 直す 0 / 会場は本当に1つ 0 / ぴあ・e+ の受付が無く読めない 46 428,1554,2133,3944,4088,4838,5339,5459,5597,5886,6412,6539,7541,8287,17323,22712,23634,29309,29888,34296,36750,38692,40653,46036,50742,51699,51843,52355,52357,52359,53752,55345,55371,55992,55994,56974,56990,57001,59924,60313
+書いた 0件・venue_ok 28件
+=== tools/fix_stale_rep_link.py --apply rc 0
+   https://eplus.jp/sf/detail/1385010001-P0030194P021001 → https://eplus.jp/sf/detail/1385010001-P0030188P021001
+fix_stale_rep_link: 付け替え 1 → 書いた
+=== tools/fix_stale_rep_link.py rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_halfwidth_kana.py --apply rc 0
+fix_halfwidth_kana: 半角カナの欄 0（0件）
+=== tools/fill_genre_keywords.py --apply --nolock rc 0
+fill_genre_keywords: 足した 0件 {}
+=== tools/merge_cross_vendor.py --apply --nolock rc 0
+merge_cross_vendor: まとめた 0組 ／ 迷うので残した 219組
+=== tools/gate_cross_vendor_dup.py rc 4
+gate_cross_vendor_dup: 同じ公演が別の売り場で2枚 220組 → tmp/gate_cross_vendor_dup.txt
+=== tools/fold_parts.py --check rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/gate_fields.py rc 1
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 22件（売り場を見て手で直すか venue_ok へ）: 356,690,693,1334,5360,5371,31148,39932,43278,45975,49290,51759,51842,52356,52363,53766,53795,55864,57000,57164,61028,66580
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 22） ===
+=== tools/gate_dup_cards.py rc 0
+二重登録 0組
+=== tools/gate_today_started.py rc 0
+今日 2026-12-13 19:55 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+=== tools/gate_badge_render.py --today 2026-12-13,2026-12-14 rc 0
+[現在の index.html] 今日=2026-12-13 00:00：カード20839件・枠35358（売切表示8910・時刻付き23686）・A違反0・B0・C0・描画失敗0（9.9秒）
+[現在の index.html] 今日=2026-12-13 23:59：カード20839件・枠34925（売切表示8910・時刻付き23181）・A違反0・B0・C0・描画失敗0（9.3秒）
+[現在の index.html] 今日=2026-12-14 00:00：カード20839件・枠33836（売切表示8497・時刻付き22694）・A違反0・B0・C0・描画失敗0（9.2秒）
+[現在の index.html] 今日=2026-12-14 23:59：カード20839件・枠33543（売切表示8497・時刻付き22296）・A違反0・B0・C0・描画失敗0（9.6秒）
+=== tools/check_order.js rc 1
+     - 【投票ページ】FIRST DREAM リクエストアワー2026 | 【12/9】投票ページ（東京 12/31公演）12/9 0:00発売
+     - 【投票ページ】FIRST DREAM リクエストアワー2026 | 【12/10】投票ページ（東京 12/31公演）12/10 0:00発売
+     - 【投票ページ】FIRST DREAM リクエストアワー2026 | 【12/11】投票ページ（東京 12/31公演）12/11 0:00発売
+     - 【投票ページ】FIRST DREAM リクエストアワー2026 | 【12/12】投票ページ（東京 12/31公演）12/12 0:00発売
+=== tools/check_zero_badge.js rc 2
+  あと  1日 id67195 公演2026-12-14  スーパーマラドーナ／十九人(ASH&Dコーポレーション)／大王／豪快
+  あと  2日 id17052 公演2026-12-15  馬場桜佑／小篠亮介／田中綾美／峯崎圭輔
+  … ほか336件
+=== tools/build_ai_page.py rc 0
+wrote 377 pages + sitemap.xml + index.html本体SSR埋込 (18815 tickets, today=2026-12-13)
+files 110 / 公式の名前 1390 -> C:\Users\user\oshinavi\tools\artist_official_x.json
+artist pages 13239 + 受付中なし 19006 + artists.html + sitemap (today=2026-12-13)
+=== tools/gate_artist_pages.py rc 0
+=== gate_artist_pages (today=2026-12-13) 一覧 13239組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+=== tools/compact_events.py --apply rc 0
+index.html：20839件  27.61MB → 27.61MB（-0.00MB）
+
+19:57:18 止める行: []
+20:02:37 commit rc=0  
+20:02:37 手元の最終更新 最終更新：2026年12月13日 19:56
+20:03:29 push rc=0  To https://github.com/***/oshinavi.git
+   07f4f6988023..85477c969a2a  main -> main
+
+20:06:01 公開の最終更新 最終更新：2026年12月13日 13:45
+20:07:03 公開の最終更新 最終更新：2026年12月13日 19:56

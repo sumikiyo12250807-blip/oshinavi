@@ -1,0 +1,5 @@
+events 21538 delete 699 keep 718
+reasons(all) {"longrun_word": 442, "longrun_word_in_ticket": 145, "ticket_text_md_year_ambiguous": 85, "text_year_2027+": 46, "ticket_flag_saleEndUnknown": 17, "entry_flag_showSalePeriod": 10, "text_md_year_ambiguous": 9, "ticket_deadline_future": 8, "ticket_text_md_future": 8, "text_reiwa9+": 7, "entry_flag_saleEndUnknown": 5, "text_md_future": 2, "ticket_flag__alive": 1}
+reasons(primary) {"longrun_word": 442, "longrun_word_in_ticket": 107, "ticket_text_md_year_ambiguous": 73, "text_year_2027+": 40, "ticket_flag_saleEndUnknown": 17, "text_md_year_ambiguous": 9, "ticket_deadline_future": 8, "entry_flag_showSalePeriod": 7, "text_reiwa9+": 7, "entry_flag_saleEndUnknown": 5, "text_md_future": 2, "ticket_flag__alive": 1}
+
+--stderr--

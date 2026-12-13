@@ -1,0 +1,36 @@
+rc=0
+[1/31] 2156 convert 2枠
+[2/31] 3676 convert 4枠
+[3/31] 7561 convert 9枠
+[4/31] 23574 convert 4枠
+[5/31] 25018 convert 1枠
+[6/31] 36768 convert 1枠
+[7/31] 44213 convert 1枠
+[8/31] 45414 convert 1枠
+[9/31] 47050 convert 1枠
+[10/31] 53520 convert 1枠
+[11/31] 55314 convert 1枠
+[12/31] 55371 convert 6枠
+[13/31] 60366 convert 3枠
+[14/31] 60371 convert 3枠
+[15/31] 60378 convert 3枠
+[16/31] 61324 🚨ぴあURLが無効化（3回とも）＝削除NG・後継URLを探す (上原理生)  → python tools/pia_kw_search.py "上原理生"
+[17/31] 61414 convert 1枠
+[18/31] 61415 convert 1枠
+[19/31] 61464 convert 6枠
+[20/31] 61857 convert 3枠
+[21/31] 62002 convert 1枠
+[22/31] 62043 convert 8枠
+[23/31] 64427 convert 1枠
+[24/31] 65481 convert 2枠
+[25/31] 65949 買える枠ゼロ→削除候補（単独リトライ2回でも0枠）
+[26/31] 66527 🚨ぴあURLが無効化（3回とも）＝削除NG・後継URLを探す (ASIAN KUNG-FU GENERATION)  → python tools/pia_kw_search.py "ASIAN KUNG-FU GENERATION"
+[27/31] 66543 🚨ぴあURLが無効化（3回とも）＝削除NG・後継URLを探す (マーチングバンド（吹奏楽）)  → python tools/pia_kw_search.py "マーチングバンド（吹奏楽）"
+[28/31] 66605 convert 1枠
+[29/31] 66606 convert 1枠
+[30/31] 66942 買える枠ゼロ→削除候補（単独リトライ2回でも0枠）
+[31/31] 66997 convert 88枠
+
+=== convert 26 / 削除候補 2 / 🚨ぴあURL無効化 3 → tmp/heal_ids.json (適用は --apply) ===
+   ※ぴあURL無効化は削除候補ではない。pia_kw_search.py で後継URLを探すこと。
+
