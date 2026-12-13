@@ -1,0 +1,32 @@
+12/14 05:17
+カード 20839 → 20870・増えた 31 [('ぴあ', 29), ('e+', 2)]・消えた 0
+新着（genre new）471
+== tmp/x1213\night_word30\gate_fields.txt 03:43
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 21） ===
+
+--stderr--
+== tmp/x1213\night_word30\hc.txt 03:43
+枠が消えたエントリ 0件（全 20868件中）
+
+--stderr--
+== tmp/x1213\night_word30\msg.txt 03:43
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm48KJEd5Ez9uEb73YBD
+== tmp/x1213\night_word30\commit.txt 03:43
+rc=0
+
+--stderr--
+== tmp/x1213\night_word30\overnight.txt 03:43
+03:43 tools/gate_fields.py rc=1 === gate_fields (today=2026-12-14) 対象20870件 === | === 🆕11/4 件数だけ（止めない）: N+ 括弧の2つ目以降の県 0 / P 会期の外に枠 0 / H2 隠れたぴあ枠 93 / R 名前にフェスで fes なし 新着 10・既存 6 / S1 links.eplus がどの枠に
+03:43 tmp/heal_head_compare_1805.py rc=0 
+03:43 tmp/x1112/commit.py tmp/x1213/night_word30/msg.txt rc=0 
+== tmp/x1213\count_night14.txt 05:17
+
+== 動いている python
+\Users\user\AppData\Local\Programs\Python\Python312\python.exe -X utf8 C:/Users/user/oshinavi/tmp/x1213/night_chain13.py
+\Users\user\AppData\Local\Programs\Python\Python312\python.exe -X utf8 C:/Users/user/oshinavi/tmp/x1213/watch_chain13.py
+C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tmp/x1213/overnight_1213.py
+C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tmp/x1213/night_word30/td_night.py
+ppData\Local\Programs\Python\Python312\python.exe tools/gate_ticketdive_slots.py --built tmp/x1115/ticketdive/built.json
+\Users\user\AppData\Local\Programs\Python\Python312\python.exe -X utf8 C:/Users/user/oshinavi/tmp/x1213/count_night14.py
