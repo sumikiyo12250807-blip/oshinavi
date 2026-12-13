@@ -20,10 +20,12 @@ if CFG.get('kami'):
         s_ = max(PW_ * 1.08 / g.width, PH_ * 1.08 / g.height)
         ST.append(g.resize((int(g.width * s_), int(g.height * s_)), Image.LANCZOS))
     NST = len(ST)
-    _end = CHUNKS_END
+    # 12/14 すちこ「紙芝居が終わるの早い・終わってからが長い」＝歌の終わりでなく曲の終わりまで12枚を均等に・扉は曲の終わる約2.6秒前から閉じる
+    _cl = DUR - 2.6
+    _end = _cl - 1.5
     STT = [0.0]
     for k in range(1, NST):
-        tt = _end * k / (NST - 1)
+        tt = _cl * k / NST
         j = int(np.argmin(np.abs(beats - tt)))
         STT.append(float(beats[j]))
     log.write('紙芝居 %d 枚・切り替え %s\n' % (NST, ['%.1f' % x for x in STT]))
