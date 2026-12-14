@@ -1,4 +1,5 @@
 # ▶▶ 12/14(月)（道具は tmp/x1214）
+- 🔌 **20:1x 電源を入れ直した**：✅1 鍵を外した（python 0本）／⏳2 夜の push＝tmp/x1214/push_pm14.py を裏で（記録 push_pm14.txt）／✅3 SNS 12/18 の道具 commit（edf3c8b）／✅6 アラーム入れ直し 20:47・22:07・23:43・05:23／✅ 20:1x Gmail の見回り＝OSHINAVI あて0件 ▶ push のあと 4（ぴあ 組2 --resume）→ 5（td_day14）を1本ずつ
 - 🔌 **19:0x すちこ「メモリ確保のためにいったん電源切る」＝引き継ぎ（電源を入れ直したら上から順に）**
   1. 鍵 tmp/x1112/index.lock に「noon14_sweep8」が残っている＝python が1本も動いていないのを確かめてから消す
   2. 夜の push（今日2回目）がまだ＝prepush → push（memory feedback_push.md・feedback_build_ai_page_before_push.md を全文読んでから）。乗るもの：見取り図寄席のまとめ・FIRST DREAM 締切・画面の締切の判定の直し・left7・削除2件・検索窓（昼に出た分を除く）。🚨X の 20:01 より後になるのは仕方ない＝早めに
