@@ -69,6 +69,42 @@ def item(a, href):
             f'    <span class="pk-i-name">{H.escape(a["name"])}</span>{ls}\n  </a>')
 
 
+# 2026-12-14 すちこ「記事が増えて来たから、名前で検索できるようにして」＝一覧の中だけを探す軽い窓
+#  アーティスト名・公演名・会場・日付の行の文字で探す。全角/半角・カタカナ/ひらがな・大文字/小文字・空白の揺れを拾う
+SEARCH_CSS = """    .pickup .pk-sbox { margin: 10px 0 16px; padding: 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(224,64,251,.28), rgba(0,229,255,.18)); border: 2px solid var(--accent); box-shadow: 0 0 18px rgba(224,64,251,.35); }
+    .pickup .pk-slabel { display: block; font-size: 15px; font-weight: 900; color: #fff; margin: 0 0 8px 2px; letter-spacing: .03em; }
+    .pickup .pk-search { display: block; width: 100%; box-sizing: border-box; padding: 13px 14px 13px 42px; font-size: 16px; font-weight: 700; color: #111; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23e040fb' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 12px center; border: none; border-radius: 10px; }
+    .pickup .pk-search::placeholder { color: #8a6a95; font-weight: 700; }
+    .pickup .pk-search:focus { outline: 3px solid #fff; outline-offset: 2px; }
+    .pickup .pk-none { display: none; padding: 14px 2px; font-size: 14.5px; }
+    .pickup a.pk-item.pk-hide { display: none; }
+    .pickup .pk-none + a.pk-item { border-top: 1px solid var(--border); }"""
+
+SEARCH_JS = """<script>
+(function () {
+  var box = document.getElementById('pkSearch');
+  if (!box) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pickup a.pk-item'));
+  var none = document.getElementById('pkNone');
+  function norm(s) {
+    s = (s || '').normalize('NFKC').toLowerCase();
+    s = s.replace(/[\\u30a1-\\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
+    return s.replace(/[\\s・･\\-‐－—―〜~（）()「」『』【】、。,.!！?？'"’”]/g, '');
+  }
+  var keys = items.map(function (a) { return norm(a.textContent); });
+  box.addEventListener('input', function () {
+    var q = norm(box.value), n = 0;
+    items.forEach(function (a, i) {
+      var hit = !q || keys[i].indexOf(q) >= 0;
+      a.classList.toggle('pk-hide', !hit);
+      if (hit) n++;
+    });
+    none.style.display = n ? 'none' : 'block';
+  });
+})();
+</script>"""
+
+
 ITEM_CSS = """    .pickup a.pk-item { display: block; padding: 14px 2px; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); transition: .2s; }
     .pickup .pk-sub + a.pk-item { border-top: 1px solid var(--border); }
     .pickup a.pk-item:hover, .pickup a.pk-item:focus-visible { background: rgba(224,64,251,.08); }
@@ -119,11 +155,19 @@ def list_page(live):
   <span class="pk-label">📖 ピックアップ記事</span>
   <h1 class="pk-title">ピックアップ記事の一覧</h1>
   <p class="pk-sub">チケットが買えるうちだけ載せている記事よ（新しい順）</p>
+  <style>
+{SEARCH_CSS}
+  </style>
+  <div class="pk-sbox">
+    <label class="pk-slabel" for="pkSearch">🔎 推しの名前で記事を探す</label>
+    <input type="search" id="pkSearch" class="pk-search" placeholder="アーティスト・公演名・会場" autocomplete="off">
+  </div>
+  <p class="pk-none" id="pkNone">その名前の記事は、いま載っていないわ。</p>
 {items}
   <a class="pk-tail" href="../index.html?status=urgent">他にも気になるアーティストがチケット発売しているわよ。<span class="pk-go">今週発売を見る →</span></a>
 </article>
 </main>
-
+{SEARCH_JS}
 </body>
 </html>
 """
