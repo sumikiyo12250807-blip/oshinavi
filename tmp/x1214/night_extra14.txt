@@ -1,0 +1,33 @@
+12/15 00:30:04 開始（止めの時刻 12/15 06:10）rakuten
+12/15 00:30:04 ##### 楽天チケット
+12/15 00:30:04 === tools/rakuten_presale_harvest.py --selftest rc=0
+12/15 00:30:04 === tools/rakuten_features_sweep.py --selftest rc=0
+12/15 00:30:04 === tools/build_rakuten_entries.py --selftest rc=0
+12/15 00:30:05 post-sitemap の最大番号 [28] → 中身のある新しい番号から 2 つ見る
+12/15 00:30:07 === tools/rakuten_presale_harvest.py --maps 28 --out tmp/x1214/extra_n/rk_map28.json rc=0
+12/15 00:30:07 楽天 post-sitemap28 は公演URL 0件＝次の番号へ
+12/15 00:45:02 === tools/rakuten_presale_harvest.py --maps 27 --out tmp/x1214/extra_n/rk_map27.json rc=0
+12/15 01:35:18 === tools/rakuten_presale_harvest.py --maps 26 --out tmp/x1214/extra_n/rk_map26.json rc=0
+12/15 01:48:21 === tools/rakuten_features_sweep.py --out tmp/x1214/extra_n/rk_features.json rc=0
+12/15 01:48:24 特設ページから辿れる公演ページ 224本・登録にも post-sitemap にも無い 177本を読む
+12/15 01:56:14 楽天 読んだページ 1373（発売前 3・販売中 65・売り切れだけ 5・過去 1195・読めない 129）／特設ページ 中身あり 157・そこからだけの公演 0
+12/15 01:56:17 組み立ての前に登録済みを外した 68 → 5
+12/15 01:56:17 楽天のボタンを足す候補 1件（tmp/x1214/extra_n/rk_button_cands.txt）
+12/15 01:56:22 === tools/build_rakuten_entries.py tmp/x1214/extra_n/rk_rows.json --start-id 900000 rc=0
+12/15 01:56:22 楽天 組めた 3件（skip 2）
+12/15 01:56:25 楽天 入れる 3件・二重で外す 0件（tmp/x1214/extra_n/rk_dup.txt）
+12/15 01:56:31 === tools/inject_built.py tmp/x1214/extra_n/rk_put.json rc=0
+12/15 01:56:34 === tools/compact_events.py --apply rc=0
+12/15 01:56:35 楽天 新しく入った 3件（id [68127]〜[68129]）・CRCRLF 0
+12/15 01:56:37 === tmp/heal_head_compare_1805.py rc=0
+12/15 01:56:37 HEAD比べ 枠が消えたエントリ 0件
+12/15 01:56:39 === tools/gate_fields.py rc=1
+12/15 01:56:41 === tools/reconcile_rakuten.py --ids 68127,68128,68129 rc=0
+12/15 01:56:43 === tools/check_order.js rc=1
+12/15 01:56:57 === tools/gate_badge_render.js rc=0
+12/15 01:56:57 番人 rakuten 1：gate_fields rc 1／reconcile rc 0／check_order rc 1／画面 描画失敗0／新しい分で鳴った 3 [68127, 68128, 68129]
+12/15 01:56:58 番人に出た 3件を外した：[(68127, '「@JAM PARTY vol.128」'), (68128, 'MIND CIRCUS SPECIAL SHOW「出逢いは 億千万の胸騒ぎ」'), (68129, '≪12/21(月)公演≫SHOW-WAクリスマススペシャルランチ＆ディナーショー2026')]
+12/15 01:57:01 === tools/gate_fields.py rc=1
+12/15 01:57:03 === tools/check_order.js rc=1
+12/15 01:57:17 === tools/gate_badge_render.js rc=0
+12/15 01:57:17 番人 rakuten 2：gate_fields rc 1／reconcile rc -／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
