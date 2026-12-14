@@ -1,0 +1,12 @@
+20:41:38 組2 取りこぼし 52件
+20:44:14 === tools/heal_stale_deadlines.py --ids 1214,1934,2143,3126,3629,4170,5330,5364,6314,7103,2128 rc 0
+20:44:17 === tools/heal_stale_deadlines.py --apply --ids 1214,1934,2143,3126,3629,4170,5330,5364,6314,7 rc 0
+20:44:17 sweep 止まった 7：['1214', '1934', '3126', '3629', '7103', '21287', '24139']
+20:44:19 === tools/heal_union_stale.py --ids-src --apply rc 0
+20:44:22 === tmp/heal_head_compare_1805.py rc 0
+20:44:22 HEAD比べ 枠が消えたエントリ 0件（全 20399件中）
+20:44:25 === tools/compact_events.py --apply rc 0
+20:45:51 === tools/reconcile_pia.py --ids 1214,1934,2143,3126,3629,4170,5330,5364,6314,7103,21287,24139 rc 0
+20:45:51 照合し直し OK 49 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 2 / ❌FETCH 0 / ❌QC 0
+20:46:05 === tools/gate_badge_render.js rc 0
+20:46:05 画面の番人 描画失敗0
