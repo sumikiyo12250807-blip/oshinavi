@@ -1,4 +1,20 @@
 # ▶▶ 12/14(月)（道具は tmp/x1214）
+- 🔌 **19:0x すちこ「メモリ確保のためにいったん電源切る」＝引き継ぎ（電源を入れ直したら上から順に）**
+  1. 鍵 tmp/x1112/index.lock に「noon14_sweep8」が残っている＝python が1本も動いていないのを確かめてから消す
+  2. 夜の push（今日2回目）がまだ＝prepush → push（memory feedback_push.md・feedback_build_ai_page_before_push.md を全文読んでから）。乗るもの：見取り図寄席のまとめ・FIRST DREAM 締切・画面の締切の判定の直し・left7・削除2件・検索窓（昼に出た分を除く）。🚨X の 20:01 より後になるのは仕方ない＝早めに
+  3. 記録が鍵待ちで止まった＝SNS 12/18 の道具：`python tmp/x1112/commit.py tmp/x1214/vid/msg_sns1218.txt tmp/x1214/vid/sns_1218.txt tmp/x1214/vid/fc_brief_sns1218.md tmp/x1214/vid/fc_sns1218.md tmp/x1214/vid/thumb1218.py tmp/x1214/vid/sns_facts1218.py tmp/x1214/vid/sns_facts1218.txt tmp/x1214/vid/mk_sns1218.py tmp/x1214/vid/sns_page1218.py tmp/x1214/vid/pub_sns1218.py tmp/x1214/vid/insta1218.py tmp/x1214/vid/sns_note1218.txt`＋plan.md
+  4. ぴあの見直し（noon14 の組2）は 18:54 に 1200/2176 で止まる＝`python tools/pia_soldout_sweep.py --group 2 --apply --resume` で続きから（push のあと・ほかのぴあの道具と重ねない）
+  5. 昼の鎖 day_chain14 はチケットダイブの段（td_day14＝集め・組み立て・番人 287件 ng0 まで済み・投入の前）で止まる＝`python -X utf8 tmp/x1214/day/td_day14.py` を1本だけ回し直す（鍵待ちのあと投入→commit）。そのあとの段は 21:30 止めなので今夜はここまででよい
+  6. 残りのアラーム（セッションを閉じると消える＝入れ直す）：20:03 Gmail の見回り／20:47 TikTok 声かけ（今夜は 12/18 の2本をすちこが予約済み＝聞くだけ）／22:07 夜の便＋夜通しの鎖（commit だけ）／23:43 見回り／12/15 05:23 歌詞／昼の鎖の見張り（80dc32f4）は回し直すなら入れ直す
+  7. 12/15 からおっちゃん（ChatGPT）に昼の push の公開の時刻を毎日送る（memory project_ochan_spot_check_daily）
+- ✅ 予約済み：X 12/15 発売4本（19:31〜20:16・X の側なので電源を切っても出る）／SNS 12/18 の2本（すちこ）
+- 🌆 夕方（commit だけ・夜 19:45 の push に乗る）
+  - ✅ おっちゃん（ChatGPT）の抜き打ち＝すちこ「毎日30件づつ頼んだの」→ 昼の公開の時刻（13:45ごろ・夜 19:45ごろ）を送った・memory project_ochan_spot_check_daily ／ 見取り図寄席 62097 にゲスト5組（FANY Magazine・吉本の発表）・ぴあ 66584 を 62097 へまとめた ／ FIRST DREAM 投票ページ 21枠に「〜23:59」
+  - ✅ 画面の締切の判定＝1日だけ売る枠（発売日＝締切）も締切の時刻が書いてあれば過ぎたら出さない（tmp/x1214/spot/fix_render_end.py・ためし6つ OK・番人 OK）＝おっちゃんの指摘の根っこ
+  - ✅ X 12/15 発売4本＝すちこ「Xokよ」→ 19:31・19:46（お笑い動画）・20:01（J-POP 動画）・20:16（主役 Oshi Fes）予約・一覧で4本照合
+  - ✅ SNS 12/18 発売2本の文と表紙（独立FC 🔴0🟠0）https://claude.ai/artifact/X6CA8dayTKTbgRcqpWrrGs ・インスタ用 17・18 番 ▶ ✅ 18:5x すちこ「予約済んだよ」
+  - ⏳ 18:36 ぴあの見直し（noon14 の組2）が鍵を持って動いている＝チケットダイブの投入（番人 287件 ng0）と SNS の commit が鍵待ち ▶ 19:45 の push までに終わらなければ止めて鍵を外してから prepush
+  - 🌙 夜に聞く：アーティストページを15時ごろにも作り直すか（push が要る＝1日2回とぶつかる）
 - ☀️ 13:42 昼の push（今日1回目・c723306）＝公開の最終更新 12/14 13:34 を 13:45 に確かめた ▶ このあとは夜 19:45 まで commit だけ
   - ✅ 持ち越し7件（tmp/x1214/left7/result.md）のうち5件を直して commit（9d0bd6f）＝60366・60371 二重3枠／61414 古い枠とプレミアムの二重／66527 アジカン新潟 売り切れ・公式のツアーページ／66997 エンジン01 二重14枠・名前4・売り切れ3・講座6
   - ✅ 61324 上原理生（2646342＝61787 と同じ公演の二重）・66543 マーチング祭（売り場なし）＝係2人とも「外す」→ 控え index.html.bak_1214_del61324_66543・外して logs/removed に直URL・commit（b7de5c4）▶ 🔎 主催がマーチング祭の観覧券を出したら載せ直す
