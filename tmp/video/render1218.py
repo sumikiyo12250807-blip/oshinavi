@@ -16,7 +16,7 @@ CFG = {
     # o＝12/18 お笑い（song.mp3＝演歌・紙芝居の寄席の話）
     'o': dict(D=V + 'matome1218o/', BG='bg_yose.mp4', chunks='chunks_1218.json',
               people=[('a', 1)], anchors={'a': 'anchor_a.json'}, nk=1, seg=8, seq=[1], solo_h=400, sway=1.0,
-              kami=True, end_t=999.0, jump=(999.0, 999.5), chorus=[(78.8, 103.3)], HALOC=(255, 200, 90),
+              kami=True, kami_caps=['雪の夜、チケットを握って寄席へ', 'その時、北風がぴゅう！', 'なんと、チケットが鶴に化けた', '待ってー！屋根から屋根へ', '着いたのは、月の上の寄席', 'お客はたぬきときつねで満員', 'まずは小話を一席…しーん', 'ならば演歌！月がゆれて大笑い', '笑いすぎて、真っ逆さま！', 'どすん！落ちた先は元の高座', '拍手喝采、手ぬぐいの雨', 'チケットは、ここで探すのよ'], end_t=999.0, jump=(999.0, 999.5), chorus=[(78.8, 103.3)], HALOC=(255, 200, 90),
               pre_t=999.0, fin_t=999.0, toast_t=999.0, cut=0.00, minsp=85,
               mekuri=[(0.0, '十二月十八日発売', '', ''), (28.1, '春風亭一之輔', '京都', ''), (33.9, '柳家喬太郎', '東京', ''),
                       (39.3, '柳家三三', '東京', ''), (43.5, '林家たい平', '岡山', ''), (45.1, '三遊亭好楽', '愛知', ''),
@@ -1985,6 +1985,25 @@ if CFG.get('kami'):
             sh = Image.new('RGBA', (26, PH_), (0, 0, 0, 90))
             _paste(im, sh, PX_ + ox - 22, PY_)
             _paste(im, pv2, PX_ + ox, PY_ - bend)
+        # 🆕12/14 読み札（紙芝居の語り）＝絵の下の端に和紙の帯で1行・引き抜きが終わってから浮かぶ
+        caps = CFG.get('kami_caps') or []
+        if k < len(caps) and caps[k]:
+            a = min(1.0, max(0.0, (since - 0.45) / 0.35))
+            if a > 0:
+                key_ = ('cap', k)
+                if key_ not in _FR:
+                    fc = ImageFont.truetype('C:/Windows/Fonts/HGSeikaishotaiPRO_CP932(90).ttf', 44)
+                    tw = int(ImageDraw.Draw(Image.new('RGBA', (1, 1))).textlength(caps[k], font=fc))
+                    bw, bh = min(PW_ - 30, tw + 70), 74
+                    bd = Image.new('RGBA', (bw, bh), (0, 0, 0, 0))
+                    db = ImageDraw.Draw(bd)
+                    db.rounded_rectangle((0, 0, bw - 1, bh - 1), 10, fill=(250, 240, 214, 238), outline=(120, 70, 30, 255), width=3)
+                    db.text((bw // 2, bh // 2 + 2), caps[k], font=fc, fill=(70, 30, 12, 255), anchor='mm')
+                    _FR[key_] = bd
+                bd = _FR[key_]
+                if a < 1.0:
+                    bd = bd.copy(); bd.putalpha(bd.getchannel('A').point(lambda v: int(v * a)))
+                _paste(im, bd, PX_ + (PW_ - bd.width) // 2, PY_ + PH_ - bd.height - 14 + int(12 * (1 - a)))
         # 扉：始めの 1.2 秒で開く・歌い終わりから 1.0 秒で閉じる
         op = min(1.0, t / 1.2) if t < 1.2 else 1.0
         if t > _end + 1.5:

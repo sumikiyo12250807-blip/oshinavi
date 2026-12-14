@@ -149,6 +149,25 @@ if CFG.get('kami'):
             sh = Image.new('RGBA', (26, PH_), (0, 0, 0, 90))
             _paste(im, sh, PX_ + ox - 22, PY_)
             _paste(im, pv2, PX_ + ox, PY_ - bend)
+        # 🆕12/14 読み札（紙芝居の語り）＝絵の下の端に和紙の帯で1行・引き抜きが終わってから浮かぶ
+        caps = CFG.get('kami_caps') or []
+        if k < len(caps) and caps[k]:
+            a = min(1.0, max(0.0, (since - 0.45) / 0.35))
+            if a > 0:
+                key_ = ('cap', k)
+                if key_ not in _FR:
+                    fc = ImageFont.truetype('C:/Windows/Fonts/HGSeikaishotaiPRO_CP932(90).ttf', 44)
+                    tw = int(ImageDraw.Draw(Image.new('RGBA', (1, 1))).textlength(caps[k], font=fc))
+                    bw, bh = min(PW_ - 30, tw + 70), 74
+                    bd = Image.new('RGBA', (bw, bh), (0, 0, 0, 0))
+                    db = ImageDraw.Draw(bd)
+                    db.rounded_rectangle((0, 0, bw - 1, bh - 1), 10, fill=(250, 240, 214, 238), outline=(120, 70, 30, 255), width=3)
+                    db.text((bw // 2, bh // 2 + 2), caps[k], font=fc, fill=(70, 30, 12, 255), anchor='mm')
+                    _FR[key_] = bd
+                bd = _FR[key_]
+                if a < 1.0:
+                    bd = bd.copy(); bd.putalpha(bd.getchannel('A').point(lambda v: int(v * a)))
+                _paste(im, bd, PX_ + (PW_ - bd.width) // 2, PY_ + PH_ - bd.height - 14 + int(12 * (1 - a)))
         # 扉：始めの 1.2 秒で開く・歌い終わりから 1.0 秒で閉じる
         op = min(1.0, t / 1.2) if t < 1.2 else 1.0
         if t > _end + 1.5:

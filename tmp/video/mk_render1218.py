@@ -10,7 +10,9 @@ for d in ('matome1218o', 'matome1218p'):
     os.makedirs(V + d + '/poses', exist_ok=True)
 # 紙芝居の12枚を poses/s01〜s12 へ
 import glob
-ks = sorted(glob.glob('C:/Users/user/Downloads/kami_1218_[0-9][0-9].png'))
+ks = sorted(glob.glob('C:/Users/user/Downloads/story_1218_[0-9][0-9].png'))  # 12/14 すちこ「ストーリーが欲しい」＝筋書きのある12枚に替えた
+if len(ks) != 12:
+    ks = sorted(glob.glob('C:/Users/user/Downloads/kami_1218_[0-9][0-9].png'))
 for i, k in enumerate(ks, 1):
     shutil.copy(k, V + 'matome1218o/poses/s%02d.png' % i)
 im = Image.open(ks[0])
@@ -27,7 +29,7 @@ CFG = '''CFG = {
     # o＝12/18 お笑い（song.mp3＝演歌・紙芝居の寄席の話）
     'o': dict(D=V + 'matome1218o/', BG='bg_yose.mp4', chunks='chunks_1218.json',
               people=[('a', 1)], anchors={'a': 'anchor_a.json'}, nk=1, seg=8, seq=[1], solo_h=400, sway=1.0,
-              kami=True, end_t=999.0, jump=(999.0, 999.5), chorus=[(78.8, 103.3)], HALOC=(255, 200, 90),
+              kami=True, kami_caps=['雪の夜、チケットを握って寄席へ', 'その時、北風がぴゅう！', 'なんと、チケットが鶴に化けた', '待ってー！屋根から屋根へ', '着いたのは、月の上の寄席', 'お客はたぬきときつねで満員', 'まずは小話を一席…しーん', 'ならば演歌！月がゆれて大笑い', '笑いすぎて、真っ逆さま！', 'どすん！落ちた先は元の高座', '拍手喝采、手ぬぐいの雨', 'チケットは、ここで探すのよ'], end_t=999.0, jump=(999.0, 999.5), chorus=[(78.8, 103.3)], HALOC=(255, 200, 90),
               pre_t=999.0, fin_t=999.0, toast_t=999.0, cut=0.00, minsp=85,
               mekuri=[(0.0, '十二月十八日発売', '', ''), (28.1, '春風亭一之輔', '京都', ''), (33.9, '柳家喬太郎', '東京', ''),
                       (39.3, '柳家三三', '東京', ''), (43.5, '林家たい平', '岡山', ''), (45.1, '三遊亭好楽', '愛知', ''),
