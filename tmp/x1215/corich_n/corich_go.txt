@@ -1,0 +1,18 @@
+04:04:36 開始
+04:23:05 === tools/corich_harvest.py --pages -1 --start-pages -1 --out tmp/x1215/corich_n/corich_harvest_full.jso rc 0
+04:23:06 === tools/build_corich_entries.py tmp/x1215/corich_n/corich_harvest_full.json --out tmp/x1215/corich_n/c rc 0
+04:23:06 組み上がり 84件
+04:23:06 クリック計測 そのまま
+04:23:12 === tools/inject_corich.py tmp/x1215/corich_n/corich_built_full.json --apply --same-name-ok --report tmp rc 0
+04:23:14 既存カードに CoRich のボタン 7件
+04:23:17 === tools/compact_events.py --apply rc 0
+04:23:18 新しく入った 43件（id [68409]〜[68451]）・CRCRLF 0
+04:23:20 === tools/gate_fields.py rc 1
+04:23:23 === tools/check_order.js rc 1
+04:23:37 === tools/gate_badge_render.js rc 0
+04:23:37 番人 1：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 13 [68410, 68411, 68412, 68413, 68414, 68415, 68418, 68420, 68432, 68435, 68445, 68450, 68451]
+04:23:38 番人に出た 13件を外した：[(68410, 'HUNGER'), (68411, '喝采匡仇討噺'), (68412, 'バッカーノ！'), (68413, 'He wanna be a good tennis player.'), (68414, '「銃劇」'), (68415, '勝者と敗者'), (68418, 'INDEPENDENT in キビるフェス'), (68420, 'MANKAI STAGE『A3!』ACT3!'), (68432, 'パンセク♡'), (68435, '聖域'), (68445, '欲望という名の電車'), (68450, 'ハートの奥に火をつけて 眠る私をトキハナツ 昭和レディ・遙'), (68451, 'NARUTO-ナルト-')]
+04:23:41 === tools/gate_fields.py rc 1
+04:23:43 === tools/check_order.js rc 1
+04:23:57 === tools/gate_badge_render.js rc 0
+04:23:57 番人 2：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
