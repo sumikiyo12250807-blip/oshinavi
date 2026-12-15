@@ -1,0 +1,31 @@
+# orange 材料（文 → URL）
+
+- 正式なツアー名は「ORANGE RANGE LIVE TOUR 026-027 〜おかげさまで25周年！ニコニコカーニバル〜」 → https://orangerange.com/feature/25th
+- 「25年間支えてくれたすべての方への感謝を届ける本ツアーは、まさに"ニコニコ"が溢れる祝祭ライブとして、全国各地を巡ります。」 → https://orangerange.com/feature/25th
+- 全国各地の学生とのスペシャルコラボレーションは2014年のホールツアーから続く恒例企画 → https://orangerange.com/feature/25th
+- 「吹奏楽部やダンス部をはじめとする学生団体がORANGE RANGEと同じステージに立ち、世代を超えた一夜限りのパフォーマンスを披露します。」 → https://orangerange.com/feature/25th
+- 「地元・沖縄公演を皮切りに、全国36公演を巡る」（2026.02.22 のお知らせ） → https://orangerange.com/feature/25th
+- 日程表：2026年 8/29 沖縄〜12/19 静岡の22公演＋2027年 1/9 東京〜3/14 兵庫の14公演＝36公演（数えた） → https://orangerange.com/feature/25th
+- 2/5 長崎 諫早文化会館 大ホール 17:45/18:30 → https://orangerange.com/feature/25th
+- 2/6 福岡 飯塚市文化会館 イイヅカコスモスコモン 16:45/17:30 → https://orangerange.com/feature/25th
+- 2/11 岡山 マービーふれあいセンター 竹ホール 16:45/17:30・倉敷翠松高等学校 吹奏楽部・マーチングバンド “Crystal Sounds”／ダンス部 → https://orangerange.com/feature/25th
+- 2/12 鳥取 米子市公会堂 17:45/18:30 → https://orangerange.com/feature/25th
+- 2/20 三重 伊賀市文化会館 さまざまホール 16:45/17:30・三重県立上野高等学校／三重県立伊賀白鳳高等学校／SOUL FLOWER DANCE CREW → https://orangerange.com/feature/25th
+- 2/21 愛知 Niterra日本特殊陶業市民会館 フォレストホール 16:30/17:30 → https://orangerange.com/feature/25th
+- 3/6 栃木 栃木県総合文化センター メインホール 16:30/17:30 → https://orangerange.com/feature/25th
+- 3/7 茨城 水戸市民会館グロービスホール 16:30/17:30 → https://orangerange.com/feature/25th
+- 3/13 和歌山 御坊市民文化会館 大ホール 16:45/17:30・和歌山県立 日高高等学校／ENTER DANCE STUDIO 御坊校 → https://orangerange.com/feature/25th
+- 3/14 兵庫 神戸国際会館こくさいホール 16:45/17:30・兵庫県立兵庫高校／啓明学院高等学校 → https://orangerange.com/feature/25th
+- 「※コラボ団体は随時更新を予定しています。」「※発表しているコラボ団体は変更になる場合があります。」 → https://orangerange.com/feature/25th
+- 料金：全席指定席 7,300円(税込)・親子席 大人 7,300円(税込)／子供 2,500円(税込) → https://orangerange.com/feature/25th
+- 一般発売：2027年 2月5日(金)〜3月14日(日) 開催公演＝2026年 12月19日(土) 10:00〜／1月9日〜1月24日 開催公演＝10月24日(土) 10:00〜 → https://orangerange.com/feature/25th
+- 新曲「メンソーレ feat.ソイソース」2/22 配信（タイトルは沖縄の言葉で“ようこそ”） → https://orangerange.com/feature/25th
+- 「ドラマティック平凡」映画『アギトー超能力戦争ー』主題歌 → https://orangerange.com/feature/25th
+- 「1000%」DAZNサッカーアンセム → https://orangerange.com/feature/25th
+- 「CURRY食べたい feat.ソイソース」“食べたいシリーズ”最新作 → https://orangerange.com/feature/25th
+- 25周年の POP-UP SHOP & CAFE（横浜・大阪・博多） → https://orangerange.com/feature/25th
+- イープラス 岡山 先着一般発売（全席指定・親子席）12/19(土)10:00〜R9年 2/8(月)18:00 → https://eplus.jp/sf/detail/0083580001
+- イープラス 愛知 先着一般発売 12/19(土)10:00〜R9年 2/20(土)18:00 → https://eplus.jp/sf/detail/0083580001
+- ぴあ 愛知・栃木・茨城 一般発売 12/19(土)10:00より発売 → https://t.pia.jp/pia/event/event.do?eventBundleCd=b2666269
+- ぴあ 岡山 一般発売 12/19(土)10:00より発売 → https://t.pia.jp/pia/event/event.do?eventCd=2621293
+- 長崎・福岡（飯塚）・鳥取・三重・和歌山・兵庫の 12/19 一般の受付は、e+・ぴあのページでは見つからなかった（e+ は長崎〜兵庫の先行だけ） → https://eplus.jp/sf/detail/0083580001

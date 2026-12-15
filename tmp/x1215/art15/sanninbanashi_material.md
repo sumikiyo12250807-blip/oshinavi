@@ -1,0 +1,25 @@
+# sanninbanashi 材料（文 → URL）
+
+- 『春蝶・吉弥と一之輔 三人噺 2027』2027年3月31日(水) 17時開演（16時開場）・ＳｋｙシアターＭＢＳ → https://www.zaikei.co.jp/releases/3645296/
+- 「本公演は今回で4回目の開催となり、昨年11月の『三人噺』は即日完売し、過去3回4公演は全て完売しています。」 → https://www.zaikei.co.jp/releases/3645296/
+- 「関西で絶大な人気を誇る桂春蝶と桂吉弥、そして江戸落語界において当代きっての売れっ子である春風亭一之輔。」 → https://www.zaikei.co.jp/releases/3645296/
+- 「最大の見どころは、全員が40分以上にも及ぶ「トリネタ」を披露すること。」 → https://www.zaikei.co.jp/releases/3645296/
+- 「上方落語と江戸落語、それぞれの魅力が存分に詰まった、落語の世界に浸れる内容です。」 → https://www.zaikei.co.jp/releases/3645296/
+- 料金：前方の特典つきの席 13,000円・手ぬぐい付き指定席 7,800円・指定席 6,000円（すべて税込） → https://www.zaikei.co.jp/releases/3645296/
+- 前方の特典つきの席＝舞台前方の席を約束・終演後に出演者三名と写真（プロのカメラマン）・オリジナル手ぬぐい・ステッカーなど → https://www.zaikei.co.jp/releases/3645296/
+- 一般発売：2026年12月19日(土) 10時～／主催：MBS・ぴあ → https://www.zaikei.co.jp/releases/3645296/
+- 「古典に独自の解釈を加え、取材を重ねた創作落語にも取り組む桂春蝶」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 「師匠の桂吉朝、そして桂米朝の芸を受け継ぎ、テレビやラジオでも親しまれる桂吉弥」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 「『笑点』でもおなじみ、寄席から独演会まで精力的に高座を務める江戸落語の春風亭一之輔」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 春蝶と吉弥は同期 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 吉弥「今回は3月、年度末なので、紅白歌合戦みたいな感じですね。」「さて、あなたはトリで何を歌う？」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 吉弥「ネタは、今のところ白紙です。」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 春蝶「この『三人噺』は、自分にとってすごく必要なプレッシャーなんですよ。」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 春蝶「僕にとっては「落語ドック」みたいな会なんです。」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 春蝶「この会の素晴らしいところは、「これが初めての落語」という人が多いことです。」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 春蝶「昔から知っている方には、今の落語界の最前線を見てもらいたい。」 → https://lp.p.pia.jp/article/news/527774/index.html?detail=true
+- 読み「かつらしゅんちょう」 → https://shunchou.jp/
+- 読み「かつら きちや」 → https://www.beicho.co.jp/profile/%e6%a1%82%e3%80%80%e5%90%89%e5%bc%a5/
+- 読み「しゅんぷうてい・いちのすけ」 → https://ichinosuke-en.com/
+- イープラス 先着★一般発売 受付期間:2026/12/19(土)10:00～2027/3/28(日)18:00・開演17:00（開場16:00） → https://eplus.jp/sf/detail/3567180001-P0030006P021001
+- ぴあの一覧は先行だけで、一般発売はまだ出ていない → https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671499

@@ -1,0 +1,30 @@
+# ulfuls 材料（文 → URL）
+
+- 正式なツアー名「ウルフルズ ライブツアー2026-2027 ツーツーウラウラツー シーズン3」 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 「2026年9～10月に開催予定の9公演に加えて、2027年2～4月に11公演の追加が決定しました。」 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 「9月20日(日)広島公演よりツアー開幕いたしました！」 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 「「ツーツーウラウラツー シーズン3」後半では初めて訪れる街も含む全11都市の会場を回ります。」 → https://www.ulfuls.com/news/detail/2603.html
+- ツアータイトルは全国ツアー「ツーツーウラウラ」にちなんだもの（シーズン2 の記事） → https://natalie.mu/music/news/627088
+- ゲストミュージシャン：Gt.桜井秀俊（真心ブラザーズ） Key.小杉泰斗 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 料金：プレミアム席 9,800円(税込) 各会場、前から4列目まで／通常席 8,800円(税込)／全席指定 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 2027年公演の一般発売：12月19日(土)10:00～ チケットぴあ・イープラス（ほか1社） → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 2/10(水) 京都・文化パルク城陽 プラムホール 17:45/18:30 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 2/12(金) 岡山・倉敷市芸文館 17:45/18:30 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 2/14(日) 高知・四万十市総合文化センター しまんとぴあ しまんとホール 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 2/20(土) 宮城・東京エレクトロンホール宮城 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 2/21(日) 秋田・あきた芸術劇場ミルハス 大ホール 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 3/7(日) 福岡・福岡市民ホール 大ホール 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 3/13(土) 大分・宇佐市宇佐文化会館・ウサノピア 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 3/14(日) 長崎・諫早文化会館 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 3/20(土) 鹿児島・宝山ホール（鹿児島県文化センター） 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 4/3(土) 石川・白山市松任文化会館 ピーノ 16:15/17:00 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 4/4(日) 福井・敦賀市民文化センター 15:45/16:30・「敦賀市民文化センター開館50周年記念事業」 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- デジタルスタンプラリー「専用アプリをダウンロードすると、どなたでも無料で参加可能です。」 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 「メンバー3人デザインのツアーTシャツ」 → https://www.ulfulsspecial.com/tsu-tsu-uraura2-3/
+- 「2026年12月に還暦を迎えるトータス松本」 → https://www.ulfuls.com/news/detail/2616.html
+- 12/26(土)「FM802 ROCK FESTIVAL RADIO CRAZY 2026」出演（26日 19:20〜） → https://www.ulfuls.com/news/detail/2616.html
+- イープラス 京都 先着一般発売 12/19(土)10:00～R9年 2/9(火)23:59 → https://eplus.jp/sf/detail/0147590001
+- イープラス 岡山 先着一般発売 12/19(土)10:00～R9年 2/11(木・祝)20:00 → https://eplus.jp/sf/detail/0147590001
+- イープラス 高知 先着一般発売 12/19(土)10:00～R9年 2/12(金)18:00 → https://eplus.jp/sf/detail/4611900001-P0030001P021001
+- ぴあ 高知 一般発売 12/19(土)10:00より発売 → https://t.pia.jp/pia/event/event.do?eventCd=2638837
+- イープラスでは宮城・秋田・福岡・大分・長崎・鹿児島・石川・福井の一般の受付はまだ出ていない（先行だけ） → https://eplus.jp/sf/detail/0147590001
