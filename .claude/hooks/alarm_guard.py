@@ -26,7 +26,7 @@ ymd = now.strftime('%Y%m%d')
 mark = st + 'alarms_%s.txt' % ymd
 LIST = ('10:07 記事3本／（月・木）10:37 ファンクラブ／13:07 抜き打ち30件／昼の便＋昼の push（最遅の当日発売＋30分・15:30まで）／14:37 数字の日報／16:07 X 準備／18:47 予約／'
         '19:45 夜の push（X 投稿の前）／20:03 Gmail／20:47 TikTok／22:07 夜の便（commit だけ）＋夜通し／23:43 番人／🎵翌朝 05:23 歌詞（4日後発売のまとめ2本）／'
-        '🎫翌朝 06:01 カンフェティ／17:17 SNS の文と表紙／平日 07:37 昼の鎖')
+        '🎫翌朝 07:05 カンフェティ／17:17 SNS の文と表紙／平日 07:37 昼の鎖')
 if not os.path.exists(mark):
     sys.stderr.write(('🚨 今日のアラームがまだ入っていません（%s）。\n'
                       '   CronCreate（one-shot）で今日の予定を全部入れる＝%s\n'
@@ -42,12 +42,12 @@ if '05:23' not in txt:
     sys.exit(2)
 # 🆕2026-12-15夜 すちこ「6時からのところはまだ見に行けてないの？」「どうして忘れちゃうのよ」
 #   ＝カンフェティの 06:03 のアラームがこの一覧に無く、電源を切るたびに落ちて 12/6〜12/15 の10日間1度も行かなかった
-#   ④ 今日の印に「06:01 カンフェティ」の行が無ければ止める（くり返しのアラームは30分ずれる＝1回きりを毎日つなぐ）
+#   ④ 今日の印に「07:05 カンフェティ」の行が無ければ止める（くり返しのアラームは30分ずれる＝1回きりを毎日つなぐ・🆕12/16 先方のメンテナンス 01:00〜07:00 を避けて 06:01→07:05）
 if 'カンフェティ' not in txt:
-    tm = now + datetime.timedelta(days=1) if now.hour >= 6 else now
-    sys.stderr.write(('🚨 06:01 カンフェティのアラームが今日の印に無い（%s）。\n'
-                      '   CronCreate（one-shot・cron "1 6 %d %d *"）で「python tools/confetti_harvest.py を1本・次の朝の 06:01 も入れる」を入れ、\n'
-                      '   CronList で確かめてから %s に「06:01 カンフェティ」の行を足す（12/15 すちこ「明日から毎日お願いね」・memory project_vendor_permission_wait）。') % (now.strftime('%H:%M'), tm.day, tm.month, mark))
+    tm = now + datetime.timedelta(days=1) if (now.hour, now.minute) >= (7, 5) else now
+    sys.stderr.write(('🚨 07:05 カンフェティのアラームが今日の印に無い（%s）。\n'
+                      '   CronCreate（one-shot・cron "5 7 %d %d *"）で「python tools/confetti_harvest.py を1本・次の朝の 07:05 も入れる」を入れ、\n'
+                      '   CronList で確かめてから %s に「07:05 カンフェティ」の行を足す（12/15 すちこ「明日から毎日お願いね」・memory project_vendor_permission_wait）。') % (now.strftime('%H:%M'), tm.day, tm.month, mark))
     sys.exit(2)
 # 🆕2026-12-05夜 すちこ「夜の収集も、声をかけなくてもやって欲しいわ」＝22:07 のアラームまで夜の鎖の道具を作らず、すちこの「夜の収集もね」で始めた
 #   ③ 22:30 を過ぎて、今夜の鎖（tmp/xMMDD/night_chainDD.py → night_chainDD.txt）が動き出した印が無ければ止める

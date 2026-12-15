@@ -5,7 +5,7 @@
   - 1ページごとに10秒以上あける（この道具は12秒）
   - 同時に読むのは1本だけ（並べて走らせない＝鍵ファイル）
   - 詳細ページへは必ず一覧ページからたどる（その日に読んだ一覧に出てきた URL だけを開く・URL を作らない）
-  - 読み込みの開始は毎日午前6時（6時より前は始めない・7時で必ず止める＝1回1時間以内）
+  - 読み込みの開始は毎日午前7時5分（12/16〜・先方のメンテナンス 01:00〜07:00 を避ける。7:05 より前は始めない・8:05 で必ず止める＝1回1時間以内）
   - 1日300ページまで（一覧＋詳細の合計・日ごとの帳面で数える）
   - 画像は読まない（Chrome の画像読み込みを切る）
   - 中止の依頼が来たら .claude/state/vendor_stop.json に "confetti" を書く＝何もせず終わる
@@ -14,7 +14,7 @@
 読むのは Chrome の画面なし（headless）。普通の読み込み（urllib）は 403 で断られるため。
 生のページは公開のリポジトリに置かない（問い合わせ先のメールが入る）＝リポジトリの外 PRIV に置く。
 
-  python tools/confetti_harvest.py            # 本番（6:00〜7:00 の間だけ動く）
+  python tools/confetti_harvest.py            # 本番（7:05〜8:05 の間だけ動く）
   python tools/confetti_harvest.py --dry      # 売り場に行かずに、今日の帳面と次に読む予定だけ出す
 
 出力：PRIV/YYYYMMDD/list_NN.html・detail_<番号>.html、PRIV/ledger.json（読んだ詳細と一覧の見出し）、
@@ -44,8 +44,10 @@ HOST = 'www.confetti-web.com'
 LIST_URL = 'https://www.confetti-web.com/events'
 GAP = 12            # 秒（約束は10秒以上）
 DAY_MAX = 300       # 1日のページ数の上限
-START = dt.time(6, 0)
-STOP = dt.time(7, 0)
+# 🆕2026-12-16 カンフェティは毎日 01:00〜07:00 がメンテナンス（サイトのお知らせ）＝約束の6時はメンテナンスの中だった
+#   → 渡部様にメールで知らせて（12/16 朝 すちこ「うんメールしましょう」）開始を 7:05 に改めた・1回1時間以内は同じ
+START = dt.time(7, 5)
+STOP = dt.time(8, 5)
 CHROME = [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
           r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe']
 LOCK = os.path.join(PRIV, 'run.lock')
@@ -198,7 +200,7 @@ def main():
         return
     t = now().time()
     if not (START <= t < STOP):
-        print('🚫 いまは %s＝6:00〜7:00 の外なので読まない（約束：開始は午前6時・1回1時間以内）' % t.strftime('%H:%M'))
+        print('🚫 いまは %s＝7:05〜8:05 の外なので読まない（約束：開始は午前7時5分・1回1時間以内）' % t.strftime('%H:%M'))
         return
     try:
         fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
