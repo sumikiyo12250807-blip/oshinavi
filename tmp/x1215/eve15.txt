@@ -1,0 +1,19 @@
+19:44:43 開始
+19:46:33 === tools/heal_eplus_started.py --apply rc 0
+19:46:35 今日発売のまま（発売時刻を過ぎた分）: {'pia': 7, 'other': 10}
+19:46:58 === tools/heal_stale_deadlines.py --ids 51549,61872,64183,64185,67215,68178,68198 --build rc 0
+19:47:11 === tools/heal_stale_deadlines.py --apply --ids 51549,61872,64183,64185,67215,68178,68198 rc 0
+19:47:11 today 止まった 3：['51549', '61872', '64183']
+19:47:25 === tools/heal_union_stale.py --ids-src --apply rc 0
+19:47:32 === tmp/heal_head_compare_1805.py rc 0
+19:47:32 HEAD比べ 枠が消えたエントリ 2件（全 20632件中）
+19:47:37 === tools/compact_events.py --apply rc 0
+19:47:52 === tools/reconcile_pia.py --ids 51549,61872,64183,64185,67215,68178,68198 rc 0
+19:47:52 今日発売 照合 OK 7 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0
+19:47:53 今日発売のまま残り: {'pia': 4, 'other': 10}
+19:47:54 === tools/gate_today_started.py rc 0
+19:47:54 今日発売の番人 今日 2026-12-15 19:47 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+19:47:54 🚨 heal で枠が消えた or 画面の番人＝commit も push もしない（あたしが見る）
+19:48:35 再開：HEAD比べの2件（51549・61872）は飛び先が足されただけ＝eve15_diff.py
+19:49:22 === tools/gate_badge_render.js rc 0
+19:49:22 画面の番人 again 描画失敗0
