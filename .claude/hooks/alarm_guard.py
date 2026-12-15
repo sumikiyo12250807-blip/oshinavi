@@ -24,8 +24,9 @@ root = 'C:/Users/user/oshinavi/'
 st = root + '.claude/state/'
 ymd = now.strftime('%Y%m%d')
 mark = st + 'alarms_%s.txt' % ymd
-LIST = ('10:07 記事3本／（月・木）10:37 ファンクラブ／13:07 抜き打ち30件／昼（最遅の当日発売＋30分・15:30まで）／14:37 数字の日報／16:07 X 準備／18:47 予約／'
-        '20:03 Gmail／20:47 TikTok／22:07 夜の便＋夜通し／23:43 番人／🎵翌朝 05:23 歌詞（4日後発売のまとめ2本）')
+LIST = ('10:07 記事3本／（月・木）10:37 ファンクラブ／13:07 抜き打ち30件／昼の便＋昼の push（最遅の当日発売＋30分・15:30まで）／14:37 数字の日報／16:07 X 準備／18:47 予約／'
+        '19:45 夜の push（X 投稿の前）／20:03 Gmail／20:47 TikTok／22:07 夜の便（commit だけ）＋夜通し／23:43 番人／🎵翌朝 05:23 歌詞（4日後発売のまとめ2本）／'
+        '🎫翌朝 06:01 カンフェティ／17:17 SNS の文と表紙／平日 07:37 昼の鎖')
 if not os.path.exists(mark):
     sys.stderr.write(('🚨 今日のアラームがまだ入っていません（%s）。\n'
                       '   CronCreate（one-shot）で今日の予定を全部入れる＝%s\n'
@@ -39,6 +40,15 @@ if '05:23' not in txt:
                       '   CronCreate（one-shot・cron "23 5 %d %d *"）で「4日後発売のまとめ2本（お笑い・J-POP）の歌詞を 6:30 までに出す」を入れ、\n'
                       '   CronList で確かめてから %s に「翌朝 05:23 歌詞」の行を足す（12/3 すちこ「歌詞を作るアラームもつけないと」）。') % (now.strftime('%H:%M'), tm.day, tm.month, mark))
     sys.exit(2)
+# 🆕2026-12-15夜 すちこ「6時からのところはまだ見に行けてないの？」「どうして忘れちゃうのよ」
+#   ＝カンフェティの 06:03 のアラームがこの一覧に無く、電源を切るたびに落ちて 12/6〜12/15 の10日間1度も行かなかった
+#   ④ 今日の印に「06:01 カンフェティ」の行が無ければ止める（くり返しのアラームは30分ずれる＝1回きりを毎日つなぐ）
+if 'カンフェティ' not in txt:
+    tm = now + datetime.timedelta(days=1) if now.hour >= 6 else now
+    sys.stderr.write(('🚨 06:01 カンフェティのアラームが今日の印に無い（%s）。\n'
+                      '   CronCreate（one-shot・cron "1 6 %d %d *"）で「python tools/confetti_harvest.py を1本・次の朝の 06:01 も入れる」を入れ、\n'
+                      '   CronList で確かめてから %s に「06:01 カンフェティ」の行を足す（12/15 すちこ「明日から毎日お願いね」・memory project_vendor_permission_wait）。') % (now.strftime('%H:%M'), tm.day, tm.month, mark))
+    sys.exit(2)
 # 🆕2026-12-05夜 すちこ「夜の収集も、声をかけなくてもやって欲しいわ」＝22:07 のアラームまで夜の鎖の道具を作らず、すちこの「夜の収集もね」で始めた
 #   ③ 22:30 を過ぎて、今夜の鎖（tmp/xMMDD/night_chainDD.py → night_chainDD.txt）が動き出した印が無ければ止める
 # 🆕2026-12-06夜 すちこ「昨日の晩も同じ指摘をしたような気がするの　明日も忘れないようにする対策もしておいて」＝2晩続けて 21時ごろ すちこに言われた
@@ -46,7 +56,7 @@ if '05:23' not in txt:
 if (now.hour, now.minute) >= (20, 30):
     chain_log = root + 'tmp/x%s/night_chain%s.txt' % (now.strftime('%m%d'), now.strftime('%d'))
     if not os.path.exists(chain_log):
-        sys.stderr.write(('🚨 20:30 を過ぎたのに、今夜の夜の便＋夜通しの収集が動いていない（%s が無い）。すちこに言われる前に始める（12/5・12/6 の2晩続けて言われた）。\n'
+        sys.stderr.write(('🚨 いま %s＝20:30 を過ぎたのに、今夜の夜の便＋夜通しの収集が動いていない（%s が無い）。すちこに言われる前に始める（12/5・12/6 の2晩続けて言われた）。\n'
                           '   いますぐ python -X utf8 tools/mk_night_auto.py（前の晩の道具を今夜の日付に写す）→ tmp/x<MMDD>/night_chain%s.py を run_in_background で1本 → 02:37・05:17 の見回りを CronCreate。\n'
                           '   集め先は全部のチケット売り場（すちこ 12/6）＝ぴあ・e+・TicketDive・FANY・TIGET・松竹・宝塚・チケボ・ラグビー・チケットペイ・Bリーグ・CoRich・楽天・こくちーず（night_extra）。\n'
                           '   声をかけられるのを待たない（memory project_overnight_harvest・12/5 すちこ「声をかけなくてもやって欲しいわ」）。') % (now.strftime('%H:%M'), chain_log, now.strftime('%d')))
