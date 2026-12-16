@@ -41,7 +41,11 @@ function parseDateStr(str) { const [y, m, d] = str.split('-').map(Number); retur
 // ① 販売終了した枠を描かない条件
 const mHide = html.match(/\/\/ 販売終了したチケットは表示しない[\s\S]*?\n\s*if \(([\s\S]*?)\) \{/);
 if (!mHide) { console.error('🚨 非表示ルールが index.html から取り出せない。表示ロジックが変わった可能性がある。'); process.exit(3); }
-const isHidden = new Function('t', 'ev', 'today', 'parseDateStr', `return ${mHide[1].trim()};`);
+// 🆕2026-12-16 非表示の式が _endTm（締切の時刻）を使うようになった（12/9）＝その2行も実物から取り出す（書き写さない）
+const mTail = html.match(/const _tail = ([^\n]*?);\s*\n\s*const _endTm = ([^\n]*?);\s*\n/);
+if (!mTail) { console.error('🚨 _tail / _endTm が index.html から取り出せない。'); process.exit(3); }
+const isHidden = new Function('t', 'ev', 'today', 'parseDateStr',
+  `const rawType = t.type || ''; const _tail = ${mTail[1]}; const _endTm = ${mTail[2]}; return ${mHide[1].trim()};`);
 
 // ② soldout / saleEnded の枠を描かない条件（公演日を過ぎたら出さない安全弁）
 const mSold = html.match(/if \(t\.soldout\) \{\s*\n\s*if \(([\s\S]*?)\) return "";/);
