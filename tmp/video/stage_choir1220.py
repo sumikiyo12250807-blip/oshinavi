@@ -42,7 +42,18 @@ if CFG.get('choir'):
     def stage_choir(im, t):
         bi, ph = beat_info(t)
         ch = _in_chorus(t)
-        n = JSEQ[bi % len(JSEQ)] if t > 0.8 else 0
+        # 🆕12/16 すちこ「振り付けが最初から最後まで同じに見えた　3種類くらい」＝拍ごとに6コマを回すと全部が混ざって1つに見えた
+        #  ＝場面ごとに2つの振りを2拍ずつ：始め 合掌↔手拍子／名前 手拍子↔胸と天／Pre みんな来て↔手拍子（ウェーブ）／サビ 両手を上↔ハート
+        #  （合掌と手拍子は形が近い＝同じ場面にだけ置き、ほかの場面は形のはっきり違う振りに）
+        if t < CFG.get('names_t', 22.3):
+            pair = (0, 1)        # 合掌 ↔ 手拍子
+        elif t < PRE[0]:
+            pair = (4, 3)        # 胸と天 ↔ みんな来て
+        elif t < CH0:
+            pair = (2, 1)        # 両手を上 ↔ 手拍子（ウェーブ）
+        else:
+            pair = (5, 2)        # ハート ↔ 両手を上
+        n = pair[(bi // 2) % 2] if t > 0.8 else 0
         g = JS[n]
         X0 = (W - g.width) // 2
         BANDS = BANDS_F[n]
