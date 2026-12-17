@@ -1,0 +1,33 @@
+12/18 04:27:05 開始（止めの時刻 12/18 06:10）rakuten
+12/18 04:27:05 ##### 楽天チケット
+12/18 04:27:05 === tools/rakuten_presale_harvest.py --selftest rc=0
+12/18 04:27:05 === tools/rakuten_features_sweep.py --selftest rc=0
+12/18 04:27:05 === tools/build_rakuten_entries.py --selftest rc=0
+12/18 04:27:06 post-sitemap の最大番号 [28] → 中身のある新しい番号から 2 つ見る
+12/18 04:27:08 === tools/rakuten_presale_harvest.py --maps 28 --out tmp/x1217/extra_n/rk_map28.json rc=0
+12/18 04:27:08 楽天 post-sitemap28 は公演URL 0件＝次の番号へ
+12/18 04:43:55 === tools/rakuten_presale_harvest.py --maps 27 --out tmp/x1217/extra_n/rk_map27.json rc=0
+12/18 05:40:01 === tools/rakuten_presale_harvest.py --maps 26 --out tmp/x1217/extra_n/rk_map26.json rc=0
+12/18 05:53:19 === tools/rakuten_features_sweep.py --out tmp/x1217/extra_n/rk_features.json rc=0
+12/18 05:53:23 特設ページから辿れる公演ページ 225本・登録にも post-sitemap にも無い 178本を読む
+12/18 06:01:07 楽天 読んだページ 1375（発売前 3・販売中 64・売り切れだけ 5・過去 1198・読めない 129）／特設ページ 中身あり 157・そこからだけの公演 0
+12/18 06:01:12 組み立ての前に登録済みを外した 67 → 7
+12/18 06:01:12 楽天のボタンを足す候補 1件（tmp/x1217/extra_n/rk_button_cands.txt）
+12/18 06:01:19 === tools/build_rakuten_entries.py tmp/x1217/extra_n/rk_rows.json --start-id 900000 rc=0
+12/18 06:01:19 楽天 組めた 5件（skip 2）
+12/18 06:01:24 楽天 入れる 5件・二重で外す 0件（tmp/x1217/extra_n/rk_dup.txt）
+12/18 06:01:33 === tools/inject_built.py tmp/x1217/extra_n/rk_put.json rc=0
+12/18 06:01:37 === tools/compact_events.py --apply rc=0
+12/18 06:01:38 楽天 新しく入った 5件（id [69177]〜[69181]）・CRCRLF 0
+12/18 06:01:41 === tmp/heal_head_compare_1805.py rc=0
+12/18 06:01:41 HEAD比べ 枠が消えたエントリ 0件
+12/18 06:01:43 === tools/gate_fields.py rc=1
+12/18 06:01:48 === tools/reconcile_rakuten.py --ids 69177,69178,69179,69180,69181 rc=0
+12/18 06:01:50 === tools/check_order.js rc=1
+12/18 06:02:08 === tools/gate_badge_render.js rc=0
+12/18 06:02:08 番人 rakuten 1：gate_fields rc 1／reconcile rc 0／check_order rc 1／画面 描画失敗0／新しい分で鳴った 5 [69177, 69178, 69179, 69180, 69181]
+12/18 06:02:10 番人に出た 5件を外した：[(69177, '「@JAM CONNECT vol.10」'), (69178, '「@JAM PARTY vol.128」'), (69179, 'MATSURI 2nd コンサートツアー 〜歌う門には福来る〜 大千穐楽'), (69180, 'MIND CIRCUS SPECIAL SHOW「出逢いは 億千万の胸騒ぎ」'), (69181, '≪12/21(月)公演≫SHOW-WAクリスマススペシャルランチ＆ディナーショー2026')]
+12/18 06:02:13 === tools/gate_fields.py rc=1
+12/18 06:02:16 === tools/check_order.js rc=1
+12/18 06:02:34 === tools/gate_badge_render.js rc=0
+12/18 06:02:34 番人 rakuten 2：gate_fields rc 1／reconcile rc -／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
