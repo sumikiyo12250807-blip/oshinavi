@@ -1,0 +1,10 @@
+12/17 18:50:32 待つ：12/18 0:30 と 昼の鎖 noon17 のおわり
+12/17 21:25:29 待つ：12/18 0:30 と 昼の鎖 noon17 のおわり
+12/18 00:38:29 === tools/add_eplus_tour_shows.py --apply --report tmp/x1217/tour_report17.txt rc 0
+12/18 00:38:29 === add_eplus_tour_shows (today=2026-12-18) 報告 49件・公演ページ 247 === / 足す 47件 317枠 / 足さない公演 12
+12/18 01:05:25 === tools/reconcile_eplus.py --ids 77,6260,6950,21155,21242,21257,21410,30572,30590,31856,3188 rc 1
+12/18 01:05:26 === tools/fix_eplus_fails.py tmp/x1217/tour_add17_rec.txt --apply rc 0
+12/18 01:05:27 === tools/fill_span_from_slots.py --apply rc 0
+12/18 01:05:41 === tools/gate_badge_render.js rc 0
+12/18 01:05:41 画面の番人 描画失敗0
+12/18 01:05:44 === tools/compact_events.py --apply rc 0
