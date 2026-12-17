@@ -1,0 +1,14 @@
+15:35:04 今日発売のまま: {'pia': 10, 'eplus': 1, 'other': 40}
+15:36:42 === tools/heal_stale_deadlines.py --ids 51549,57209,61872,64183,64204,65439,68482,68886,68895,68896 --bu rc 0
+15:36:44 === tools/heal_stale_deadlines.py --apply --ids 51549,57209,61872,64183,64204,65439,68482,68886,68895,68 rc 0
+15:36:44 止まった 2：['51549', '64204']
+15:36:47 === tools/heal_union_stale.py --ids-src --apply rc 0
+15:36:50 === tmp/heal_head_compare_1805.py rc 0
+15:36:50 HEAD比べ --stderr--
+15:36:53 === tools/compact_events.py --apply rc 0
+15:36:55 === tools/check_order.js rc 1
+15:37:14 === tools/gate_badge_render.js rc 0
+15:37:15 今日発売のまま残り: {'pia': 10, 'eplus': 1, 'other': 40}
+15:37:16 === tools/gate_today_started.py rc 0
+15:37:16 今日発売の番人 今日 2026-12-17 15:37 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+15:37:16 画面の番人とHEAD比べ True
