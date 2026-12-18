@@ -356,6 +356,11 @@ CSS = ("body{font-family:sans-serif;max-width:860px;margin:0 auto;padding:16px;l
        "filter:drop-shadow(0 5px 0 rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(80,140,255,.35));-webkit-tap-highlight-color:transparent}"
        ".ab.aw img{width:100%;height:auto;display:block}"
        ".ab.aw:active{transform:translateY(3px);filter:drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(80,140,255,.3))}"
+       # 🆕12/19 宿ボタンに会場名と日付（index.html の .hw-txt と同じ）
+       ".hw-txt{position:relative;container-type:inline-size}"
+       ".hw-txt .hw-t{position:absolute;left:5%;right:24%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;line-height:1.15;"
+       "color:#fff;font-weight:900;font-style:normal;text-shadow:0 0 2px #0a1232,0 0 2px #0a1232,0 2px 3px rgba(0,0,0,.8);white-space:nowrap}"
+       ".hw-txt .hw-t span{overflow:hidden;text-overflow:ellipsis}.hw-txt .hw-1{font-size:4.1cqw;color:#ffe46a}.hw-txt .hw-2{font-size:4.0cqw}"
        "@media (prefers-color-scheme: dark){body{background:#111;color:#eee}.ev{border-color:#444}.ev .v,.note{color:#bbb}a{color:#6af}}")
 
 
@@ -452,6 +457,22 @@ def hotel_url(ev, today):
     return HOTEL_VC + "&vc_url=" + quote("https://www.expedia.co.jp/Hotel-Search?" + q + "&adults=2", safe="")
 
 
+def hotel_btn(ev, today):
+    """🆕12/19 すちこ「会場の名前と日付をボタンに」＝index.html の hotelStrip と同じ（文字を消した絵に「◯◯の近く／M月D日のホテルの空き状況を見る」）。
+    会場が1つと読めない時は今までの絵（会場近くのホテルを探す）。"""
+    url = hotel_url(ev, today)
+    if url == HOTEL_VC:
+        return btn(url, "会場近くのホテルを探す", "🏨", nofollow=True)
+    dest = re.sub(r"[（(][^）)]*[）)]\s*$", "", (ev.get("venue") or "").strip()).strip()
+    days = set(re.findall(r"\d{1,2}月\d{1,2}日", ev.get("dateLabel") or ""))
+    d = ev.get("date") or ""
+    day = (f"{int(d[5:7])}月{int(d[8:10])}日の" if len(days) == 1 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)
+           and d >= today.isoformat() else "")
+    return (f'<a class="ab ai aw hw-txt" href="{esc(url)}" target="_blank" rel="nofollow noopener">'
+            f'<img src="../img/btn_hotel_wide_blank.png" alt="" width="1000" height="124" loading="lazy" decoding="async">'
+            f'<span class="hw-t"><span class="hw-1">{esc(dest)}の近く</span><span class="hw-2">{day}ホテルの空き状況を見る</span></span></a>')
+
+
 def event_jsonld(ev, rows):
     """Google の「イベント」枠に出すための構造化データ（schema.org Event）。2026-10-13 追加。
     🚨嘘を書かない＝公演日が1日・会場が1つと読めるエントリだけ出す（ツアー・会期・複数会場は出さない）。"""
@@ -540,7 +561,7 @@ def page_html(name, items, today, stamp, total_rows, num=None):
             link = f' <a href="{esc(url)}" target="_blank" rel="noopener">{esc(vendor_of(url))}</a>' if url else ""
             o.append(f'<li><span class="{cls}">{esc(state_text(state, t, today))}</span> {esc(t.get("type") or "")}{link}</li>')
         o.append("</ul>")
-        eb = [btn(hotel_url(ev, today), "会場近くのホテルを探す", "🏨", nofollow=True)]   # 横長の宿を先に（11/24 すちこ「大きなボタンは上の方に」）
+        eb = [hotel_btn(ev, today)]   # 横長の宿を先に（11/24 すちこ「大きなボタンは上の方に」）
         rk = rakuten_deep((ev.get("links") or {}).get("rakuten"))
         if rk:
             eb.append(btn(rk, "楽天チケット", "🎫"))
