@@ -11,6 +11,7 @@
 リダイレクト（> 出力.txt 2>&1）は止めない。
 """
 import json
+import os
 import re
 import sys
 
@@ -25,6 +26,45 @@ RULES = [
     (r'(^|\s)(for|while)\s', 'for / while ループを使っている'),
     (r'(?<![>&0-9])&\s*$|(?<![>&0-9])&\s+(?!1)', '& で裏に回している'),
 ]
+
+
+def nested_lock(cmd):
+    """🆕2026-12-19 鍵の入れ子の番人（すちこ「そのシステムなんとかならない？」）
+    python <x.py> を走らせる前に、x.py と、x.py が呼ぶ tmp/ の .py（鎖の段）を tools/check_nested_lock.py で見る。
+    鍵を持ったまま自分でも鍵を取る道具を呼んでいたら止める（12/8・12/18 夜に固まった型）。"""
+    m = re.match(r'\s*python3?\s+(?:-\S+\s+)*([\w./\\:-]+\.py)', cmd)
+    if not m:
+        return 0
+    root = 'C:/Users/user/oshinavi'
+    try:
+        sys.path.insert(0, root + '/tools')
+        import check_nested_lock as K
+        top = m.group(1).replace('\\', '/')
+        p = top if os.path.isabs(top) else os.path.join(root, top)
+        if not os.path.exists(p):
+            return 0
+        todo, seen, bad = [p], set(), []
+        while todo and len(seen) < 40:
+            f = todo.pop()
+            if f in seen or not os.path.exists(f):
+                continue
+            seen.add(f)
+            for n, c, l in K.check(f):
+                bad.append('%s:%d → %s' % (os.path.relpath(f, root), n, c))
+            s = open(f, encoding='utf-8', errors='replace').read()
+            for sub in re.findall(r"""['"](tmp/[\w./-]+\.py)['"]""", s):
+                todo.append(os.path.join(root, sub))
+            for sub in re.findall(r"""\(\s*D\s*,\s*['"]([\w.-]+\.py)['"]""", s):   # 鎖の段 (D, 'night_x.py', [])
+                todo.append(os.path.join(os.path.dirname(f), sub))
+    except Exception:
+        return 0
+    if not bad:
+        return 0
+    sys.stderr.buffer.write((
+        'BLOCKED: 鍵（tmp/x1112/index.lock）の入れ子＝固まります（memory feedback_index_lock_no_nesting／12/19 すちこ「そのシステムなんとかならない？」）。\n'
+        '鍵を持ったまま、自分でも鍵を取る道具を呼んでいる：\n  %s\n'
+        'その道具は鍵の外で呼ぶ（道具が自分で鍵を取る）。\n' % '\n  '.join(bad[:10])).encode('utf-8'))
+    return 2
 
 
 def main():
@@ -43,7 +83,7 @@ def main():
     if not any('$(' in h for h in hit) and re.search(r'\$\(|`', sq):
         hit.append('ダブルクォートの中に $( ) かバッククォート')
     if not hit:
-        return 0
+        return nested_lock(cmd)
     sys.stderr.buffer.write((
         'BLOCKED: 許可の小窓が出る書き方です（%s）。memory: feedback_no_expansion_commands／2026-09-30 ユーザー「小窓出さない約束」。\n'
         'Write で .py に書いて `python tmp/…/x.py` を1発で実行すること。裏で回すなら run_in_background を1本ずつ。\n'
