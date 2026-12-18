@@ -200,7 +200,20 @@ def classify_rank(ev, today):
     return (0, cands[0][0], cands[0][1])
 
 
-def buy_url(ev):
+VENDOR_HOST = [("rakuten-ticket", "rakuten"), ("pia.jp", "pia"), ("eplus.jp", "eplus"), ("l-tike", "lawson"),
+               ("tiget.net", "tiget"), ("fany.lol", "fany"), ("zaiko.io", "zaiko"), ("livepocket", "livepocket")]
+
+
+def buy_url(ev, today=None):
+    # 🆕12/18 おっちゃんの抜き打ち＝半﨑美子のツアーの「明日発売」が、カード全体のリンク（発売済みの金沢）へ飛んでいた
+    #   → 次に動く枠（明日発売・販売中）が自分の url を持っていれば、その url を先に使う
+    if today is not None:
+        na = next_action(ev, today)
+        if na and na[2] and na[2].get("url"):
+            u = na[2]["url"]
+            for host, key in VENDOR_HOST:
+                if host in u:
+                    return u, dict(VENDOR_ORDER)[key]
     links = ev.get("links") or {}
     for key, _ in VENDOR_ORDER:
         if links.get(key):
@@ -362,7 +375,7 @@ def build(today):
         )
         for _, _, ev in page_rows:
             st, _ = status_text(ev, today)
-            url, vendor = buy_url(ev)
+            url, vendor = buy_url(ev, today)
             buy = f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(vendor)}</a>' if url else "（リンク未設定）"
             held = ev.get("dateLabel") or ev.get("date") or ""
             price = ev.get("price") or "—"
@@ -413,7 +426,7 @@ def build(today):
     ss.append(f'<p>OSHINAVI チケット発売日情報｜全{total}件（{today.isoformat()}更新・発売日が近い順）。50件ずつの一覧は <a href="/ai.html">/ai.html</a>。</p><ul>')
     for _, _, ev in rows:
         st, _ = status_text(ev, today)
-        url, vendor = buy_url(ev)
+        url, vendor = buy_url(ev, today)
         name = esc(ev.get("name", ""))
         artist = esc(ev.get("artist", ""))
         venue = esc(ev.get("venue", ""))
