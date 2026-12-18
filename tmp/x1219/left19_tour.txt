@@ -1,0 +1,7 @@
+12/19 06:10:24 開始
+12/19 06:20:06 === tools/add_eplus_tour_shows.py --apply --report tmp/gate_eplus_tour_report.txt rc 0
+12/19 06:20:06 === add_eplus_tour_shows (today=2026-12-19) 報告 60件・公演ページ 285 === / 足す 60件 318枠 / 足さない公演 0
+12/19 06:46:00 === tools/reconcile_eplus.py --ids 2194,2500,3475,3892,4489,5251,6979,21235,21247,21358,29503, rc 1
+12/19 06:46:39 === tools/fix_eplus_fails.py tmp/x1219/l19_rec.txt --apply rc 0
+12/19 06:46:43 === tools/compact_events.py --apply rc 0
+12/19 06:46:57 === tools/gate_badge_render.js rc 0
