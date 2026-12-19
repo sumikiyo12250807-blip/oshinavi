@@ -29,6 +29,16 @@ def self_locks(path):
     return v
 
 
+def lock_opt_in(path):
+    """鍵を --lock <path> で渡された時だけ取る道具か（12/19 prepush の fill_venue_from_slots を誤って止めた）"""
+    p = os.path.join(ROOT, path) if not os.path.isabs(path) else path
+    try:
+        s = io.open(p, encoding='utf-8', errors='replace').read()
+    except Exception:
+        return False
+    return "sys.argv.index('--lock')" in s and "if '--lock' in sys.argv else None" in s
+
+
 def check(path):
     s = io.open(path, encoding='utf-8', errors='replace').read()
     bad = []
@@ -47,7 +57,7 @@ def check(path):
             if 'lock' in dm.group(2).lower():
                 skip_ind = len(dm.group(1))
             continue
-        if '--in-lock' in code:   # 鍵の中で呼ばれる前提の印を付けた呼び方（fold_fany_lv など）
+        if '--in-lock' in code or '--nolock' in code:   # 鍵の中で呼ばれる前提の印を付けた呼び方（fold_fany_lv・prepush の中の --nolock など）
             continue
         if re.search(r'(?<![\w.])lock\(', code) or re.search(r'os\.open\(\s*LK\b', code):
             depth += 1
@@ -61,7 +71,7 @@ def check(path):
             callee = m.group(1)
             if os.path.normpath(callee) == os.path.normpath(os.path.relpath(path, ROOT)):
                 continue
-            if self_locks(callee):
+            if self_locks(callee) and not (lock_opt_in(callee) and '--lock' not in code):   # --lock を渡した時だけ鍵を取る道具（fill_venue_from_slots）は、渡していなければ入れ子にならない
                 bad.append((n, callee, line.strip()[:120]))
     return bad
 
