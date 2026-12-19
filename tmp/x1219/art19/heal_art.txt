@@ -1,0 +1,11 @@
+10:32:07 開始 46162,39996,2194,60583,61360,61814
+10:33:00 === tools/heal_stale_deadlines.py --ids 46162,39996,2194,60583,61360,61814 --build rc 0
+10:33:04 === tools/heal_stale_deadlines.py --apply --ids 46162,39996,2194,60583,61360,61814 rc 0
+10:33:08 === tmp/heal_head_compare_1805.py rc 0
+10:33:08 HEAD比べ 枠が消えたエントリ 0件（全 21030件中）
+10:33:13 === tools/compact_events.py --apply rc 0
+10:34:00 === tools/reconcile_pia.py --ids 46162,39996,2194,60583,61360,61814 rc 0
+10:34:00 照合 OK 5 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0
+10:34:22 === tools/gate_badge_render.js rc 0
+10:34:22 画面の番人 描画失敗0
+10:34:22 おわり
