@@ -41469,6 +41469,9 @@ feat.Fate Piece Entertainments／Squall Line／i Moon／Arch Angel／&amp;youth!
       let dest = v.replace(/[（(][^）)]*[）)]\s*$/, "").trim();
       if (!dest) return "";
       hotelDest = dest;
+      // 🆕12/19 すちこ「キボリノコンノ展　ここの近くのホテルがないみたいだよ」＝「出島メッセ長崎 イベント・展示ホールB」で宿の検索が0件・「出島メッセ長崎」なら82軒＝最後のかたまりが部屋の名前なら検索の言葉からだけ外す（ボタンの文字はそのまま）
+      const _room = dest.match(/^(.{2,}?)[ \u3000]+([^ \u3000]*(?:ホール|劇場|展示|会議室|楽屋|の間|ルーム|ギャラリー|スタジオ|アリーナ)[A-Za-zＡ-Ｚａ-ｚ0-9０-９]?)$/);
+      if (_room) dest = _room[1].trim();
       const pref = String(ev.prefecture || "").trim();
       if (pref && !/・|全国|海外|、/.test(pref) && !dest.includes(pref)) dest += " " + pref;
       let q = "destination=" + encodeURIComponent(dest);
