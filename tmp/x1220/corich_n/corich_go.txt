@@ -1,0 +1,18 @@
+03:54:13 開始
+04:10:17 === tools/corich_harvest.py --pages -1 --start-pages -1 --out tmp/x1220/corich_n/corich_harvest_full.jso rc 0
+04:10:17 === tools/build_corich_entries.py tmp/x1220/corich_n/corich_harvest_full.json --out tmp/x1220/corich_n/c rc 0
+04:10:17 組み上がり 64件
+04:10:17 クリック計測 そのまま
+04:10:23 === tools/inject_corich.py tmp/x1220/corich_n/corich_built_full.json --apply --same-name-ok --report tmp rc 0
+04:10:25 既存カードに CoRich のボタン 2件
+04:10:29 === tools/compact_events.py --apply rc 0
+04:10:29 新しく入った 29件（id [69867]〜[69895]）・CRCRLF 0
+04:10:31 === tools/gate_fields.py rc 1
+04:10:33 === tools/check_order.js rc 1
+04:10:47 === tools/gate_badge_render.js rc 0
+04:10:47 番人 1：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 17 [69867, 69868, 69869, 69870, 69871, 69873, 69874, 69876, 69877, 69878, 69883, 69884, 69886, 69890, 69892, 69894, 69895]
+04:10:49 番人に出た 17件を外した：[(69867, 'HUNGER'), (69868, '喝采匡仇討噺'), (69869, 'バッカーノ！'), (69870, 'He wanna be a good tennis player.'), (69871, '「銃劇」'), (69873, 'ぷちフェス９'), (69874, '勝者と敗者'), (69876, 'INDEPENDENT in キビるフェス'), (69877, 'MANKAI STAGE『A3!』ACT3!'), (69878, 'THOUSAND'), (69883, 'パンセク♡'), (69884, '聖域'), (69886, 'JUMP'), (69890, '学芸員 鎌目志万とダ・ヴィンチ・ノート'), (69892, '欲望という名の電車'), (69894, 'ハートの奥に火をつけて 眠る私をトキハナツ 昭和レディ・遙'), (69895, 'NARUTO-ナルト-')]
+04:10:51 === tools/gate_fields.py rc 1
+04:10:53 === tools/check_order.js rc 1
+04:11:07 === tools/gate_badge_render.js rc 0
+04:11:07 番人 2：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
