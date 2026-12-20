@@ -1,0 +1,62 @@
+=== tools/fold_parts.py --apply rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/fill_span_from_slots.py --apply rc 0
+fill_span_from_slots: 伸ばす 0件 / 手で見る 4件 → C:/Users/user/oshinavi/tmp/fill_span_from_slots.txt
+書いた 欄0
+=== tools/fill_slot_pref.py --apply rc 0
+fill_slot_pref: 県を入れる枠 0（0件）
+=== tools/fill_entry_pref.py --apply rc 0
+当てた 0 / 0件
+=== tools/pref_from_city_word.py --apply --nolock rc 0
+
+=== tools/fill_label_pref.py --apply rc 0
+fill_label_pref: 直す 0件 / apply=True → C:/Users/user/oshinavi/tmp/fill_label_pref.txt
+=== tools/fill_venue_from_slots.py --apply rc 0
+fill_venue_from_slots: 直す 0 / 会場は本当に1つ 0 / ぴあ・e+ の受付が無く読めない 41 428,1554,2133,4088,4838,5339,5459,5597,6539,7541,8287,17323,22712,23634,29309,29888,34296,36750,40653,46036,50742,51699,51843,52355,52357,52359,53752,55345,55371,55992,55994,56974,56990,57001,59924,60492,60516,62049,65915,66013
+書いた 0件・venue_ok 29件
+=== tools/fix_stale_rep_link.py --apply rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_stale_rep_link.py rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_halfwidth_kana.py --apply rc 0
+fix_halfwidth_kana: 半角カナの欄 0（0件）
+=== tools/fill_genre_keywords.py --apply --nolock rc 0
+fill_genre_keywords: 足した 0件 {}
+=== tools/merge_cross_vendor.py --apply --nolock rc 0
+merge_cross_vendor: まとめた 0組 ／ 迷うので残した 213組
+=== tools/gate_cross_vendor_dup.py rc 4
+gate_cross_vendor_dup: 同じ公演が別の売り場で2枚 214組 → tmp/gate_cross_vendor_dup.txt
+=== tools/fold_parts.py --check rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/gate_fields.py rc 1
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 22件（売り場を見て手で直すか venue_ok へ）: 356,693,1334,5360,5371,31148,43278,49290,51759,51842,52356,52363,53766,53795,55864,57000,57164,58961,61028,66580,66651,66918
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 22） ===
+=== tools/gate_dup_cards.py rc 0
+二重登録 0組
+=== tools/gate_today_started.py rc 0
+今日 2026-12-20 19:48 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+=== tools/gate_badge_render.py --today 2026-12-20,2026-12-21 rc 0
+[現在の index.html] 今日=2026-12-20 00:00：カード21224件・枠32909（売切表示8427・時刻付き22306）・A違反0・B0・C0・描画失敗0（8.4秒）
+[現在の index.html] 今日=2026-12-20 23:59：カード21224件・枠32550（売切表示8427・時刻付き21881）・A違反0・B0・C0・描画失敗0（7.8秒）
+[現在の index.html] 今日=2026-12-21 00:00：カード21224件・枠31322（売切表示7916・時刻付き21335）・A違反0・B0・C0・描画失敗0（7.6秒）
+[現在の index.html] 今日=2026-12-21 23:59：カード21224件・枠31107（売切表示7916・時刻付き21042）・A違反0・B0・C0・描画失敗0（7.6秒）
+=== tools/check_order.js rc 1
+     - 家、ついて行ってイイですか?～口外禁止～ in 福岡 | 一般発売（福岡 R9年 2/13〜2/14公演）12/20 22:00発売
+     - ギターと静寂|五十嵐紅《春》（名古屋公演） | 一般発売（愛知 R9年 3/6公演）12/20 22:00発売
+     - ギターと静寂|五十嵐紅《バロック》（大阪公演） | 一般発売（大阪 R9年 2/5公演）12/20 22:00発売
+     - ギターと静寂|五十嵐紅《冬》（大阪公演） | 一般発売（大阪 R9年 2/5公演）12/20 22:00発売
+=== tools/check_zero_badge.js rc 2
+  あと  1日 id53731 公演2026-12-21  近藤真彦
+  あと  1日 id53872 公演2026-12-21  Suspended 4th
+  … ほか314件
+=== tools/build_ai_page.py rc 0
+wrote 353 pages + sitemap.xml + index.html本体SSR埋込 (17620 tickets, today=2026-12-20)
+files 118 / 公式の名前 1479 -> C:\Users\user\oshinavi\tools\artist_official_x.json
+artist pages 11578 + 受付中なし 21044 + artists.html + sitemap (today=2026-12-20)
+=== tools/gate_artist_pages.py rc 0
+=== gate_artist_pages (today=2026-12-20) 一覧 11578組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+=== tools/compact_events.py --apply rc 0
+index.html：21224件  27.56MB → 27.56MB（-0.00MB）

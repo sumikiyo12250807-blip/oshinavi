@@ -17,3 +17,6 @@
 13:50:12 🚨 発売時刻を過ぎたのに締切の無い枠がある＝noon20_gate_today.txt を見て、売り場のページで直す（あたしが見る）
 13:50:30 === tools/gate_badge_render.js rc 1
 13:50:30 画面の番人 today 描画失敗0
+13:50:40 === tmp/x1112/commit.py tmp/x1220/msg_noon20.txt tmp/x1220/noon20.py tmp/x1220/noon20.txt rc 0
+13:50:40 push の窓に入った
+13:53:50 prepush 止める行: ['=== tools/gate_badge_render.py --today 2026-12-20,2026-12-21 rc 1']

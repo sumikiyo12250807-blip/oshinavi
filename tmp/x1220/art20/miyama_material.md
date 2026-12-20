@@ -1,0 +1,21 @@
+# miyama 材料（文 → URL）
+
+- 正式名「三山ひろしコンサート2027～スーパービタミンボイス～」 → http://h-miyama.migan.co.jp/event-new.html
+- 2027/05/24（月）広島 上野学園ホール 開演14：00／料金 ＦＣ 7000円 KIPP 6500円／一般発売 2026/12/24～ → http://h-miyama.migan.co.jp/event-new.html
+- 2027/05/23（日）岡山 岡山芸術創造劇場ハレノワ 大劇場 開演13：00／料金 ＦＣ 7000円 KIPP 6500円／一般発売 2026/12/24～ → http://h-miyama.migan.co.jp/event-new.html
+- 2027/05/15（土）神奈川 相模原市民会館 11：00 7500円／15：00 5500円／一般発売 2027/01/21～ → http://h-miyama.migan.co.jp/event-new.html
+- 2027/05/08（土）埼玉 加須文化学習センター パストラルかぞ 大ホール 13：00 7500円／17：00 5500円／一般発売 2027/02/03～ → http://h-miyama.migan.co.jp/event-new.html
+- 2027/03/13（土）高知 土佐清水市立市民文化会館 くろしおホール 12：30 16：30 7000円／一般発売 2026/12/20～ → http://h-miyama.migan.co.jp/event-new.html
+- 2027/03/07（日）茨城 日立市民会館 15：00 6800円／一般発売 2027/01/16～ → http://h-miyama.migan.co.jp/event-new.html
+- 2027/01/09（土）三重 熊野市民会館／2027/01/29（金）滋賀 栗東芸術文化会館SAKIRA（落語＆歌謡ショー）も公式に掲載 → http://h-miyama.migan.co.jp/event-new.html
+- 「ビタミン・ボイス」担当ディレクターの言葉（声の音色・低音域から高音域まで・安心感と活力・音のビタミン剤） → http://h-miyama.migan.co.jp/profile-new.html
+- 特技：けん玉(４段・2級指導員・けん玉大使)／裁縫／竹とんぼ作り／包丁研ぎ／ドローン／アマチュア無線３級 → http://h-miyama.migan.co.jp/profile-new.html
+- 2027年1月6日発売 「雲外蒼天」 → http://h-miyama.migan.co.jp/index.html
+- 「心に響く、三山ひろしのビタミンボイス。伸びやかな歌声と確かな歌唱力で贈る、珠玉のステージをお楽しみください。」（大分 2/20 の会場） → https://www.usanopia.jp/event/36084/
+- 「「安心感」と「活力」を与える歌声…軽妙洒脱なトークでお届けする晴れやかなステージをお楽しみください。」（神戸 3/6 の案内） → https://www.aiwork.or.jp/252_miki/
+- 岡山 ぴあ：一般発売 2026/12/24(木) 10:00～・予定枚数終了しだい発売終了・13:00 開演 ( 12:15 開場 )・Ｓ席 7000円／Ａ席 5000円 ※当日指定／ＧＬチケット 2200円 ※当日指定 → https://t.pia.jp/pia/ticketInformation.do?eventCd=2646210&rlsCd=001
+- 広島 イープラス：広島上野学園ホール・開演14:00（開場13:15）・先着一般発売 2026/12/24(木)10:00～2027/5/17(月)18:00（料金はページの文字に出ていない） → https://eplus.jp/sf/detail/0982430001-P0030327P021001
+- 相模原 ぴあ 先行抽選プレリザーブ：2026/12/21(月) 10:00～2027/1/5(火) 23:59・11:00 開演 ( 10:30 開場 ) 全席指定 7,500円／15:00 開演 ( 14:30 開場 ) 全席指定 5,500円 → https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=64940
+- 相模原 ぴあ 一般発売：2027/1/21(木) 10:00～ → https://t.pia.jp/pia/ticketInformation.do?eventCd=2646134&rlsCd=001
+- 相模原 イープラス 先着一般発売：2027/1/21(木)10:00～2027/5/12(水)18:00 → https://eplus.jp/miyamahiroshi/
+- 読み：三山ひろし(ミヤマヒロシ) → https://t.pia.jp/pia/event/event.do?eventCd=2646210
