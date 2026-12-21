@@ -1,0 +1,26 @@
+rows o 6
+rows p 6
+=== C:/Users/user/oshinavi/tmp/x1221/vid/mk_bg1225.py o rc 0
+ok 2454 80.8
+
+
+=== C:/Users/user/oshinavi/tmp/x1221/vid/mk_bg1225.py p rc 0
+ok 3691 122.0
+
+
+=== C:/Users/user/oshinavi/tmp/video/mk_render1225.py rc 0
+ok {'matome1225o': 14, 'matome1225p': 13}
+
+
+=== C:/Users/user/oshinavi/tmp/video/render1225.py o still rc 0
+
+
+=== C:/Users/user/oshinavi/tmp/video/render1225.py p still rc 1
+
+Traceback (most recent call last):
+  File "C:\Users\user\oshinavi\tmp\video\render1225.py", line 806, in <module>
+    assert todo.width - 40 <= W - 60, ('歌詞の行が横にはみ出す', i)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('歌詞の行が横にはみ出す', 2)
+
+おわり

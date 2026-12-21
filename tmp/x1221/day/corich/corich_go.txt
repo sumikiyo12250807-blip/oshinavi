@@ -16,3 +16,5 @@
 11:17:50 === tools/check_order.js rc 1
 11:18:06 === tools/gate_badge_render.js rc 0
 11:18:06 番人 2：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
+11:18:14 === tmp/x1112/commit.py tmp/x1221/day/corich/msg_corich.txt index.html tmp/x1221/day/corich/corich_go.tx rc 0
+11:18:14 commit rc 0 add 0  commit 0  --apply（新着で止める・振り分けない）／同じ公演が載っている既存カード 1 件に CoRich のボタン／画面に CoRich のボタン（CSS・linkDefs・ネオン画像 img/btn2_corich.png・VENDOR_TICKET_KEYS・クリック計測）／番人 gate_fields・check_order・画面の番人（描画失敗0）・番人に出た

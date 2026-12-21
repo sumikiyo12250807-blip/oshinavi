@@ -1,0 +1,4 @@
+rc=2
+
+--stderr--
+gate_tiget_slots: match=356 ng=50 rawng=0 fetcherr=2 private=3 renamed=4 -> tmp/gate_tiget_report.txt

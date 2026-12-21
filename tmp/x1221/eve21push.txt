@@ -1,0 +1,39 @@
+19:29:12 開始
+19:31:57 prepush rc=0 止める行: []
+19:31:57 tmp/x1221 の文字のファイル 343
+19:36:25 commit rc=0 21/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  ＝その行を消すか *** に伏せてから commit し直す
+
+19:36:25 手元の最終更新 最終更新：2026年12月21日 19:31
+19:36:35 push rc=0 To https://github.com/***/oshinavi.git
+   6b34926f4e01..894c1d022fde  main -> main
+
+19:39:07 公開の最終更新 最終更新：2026年12月21日 13:41
+19:40:08 公開の最終更新 最終更新：2026年12月21日 13:41
+19:41:10 公開の最終更新 最終更新：2026年12月21日 13:41
+19:42:11 公開の最終更新 最終更新：2026年12月21日 13:41
+19:43:13 公開の最終更新 最終更新：2026年12月21日 13:41
+19:44:14 公開の最終更新 最終更新：2026年12月21日 13:41
+19:45:15 公開の最終更新 最終更新：2026年12月21日 13:41
+19:45:21 やり直し 文字のファイル 298（day/ov を外した）
+19:46:08 commit rc=0 y of 'tmp/x1221/eve21push2.py', LF will be replaced by CRLF the next time Git touches it
+
+commit 1
+
+21/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  tmp/x1221/day/ov/ticketpay.json ／ メールアドレスの形
+  ＝その行を消すか *** に伏せてから commit し直す
+
+19:46:08 いちばん新しい commit 894c1d022fde 12/21 夕（commit だけ・夜の push に乗せる）：ぴあの見直し 組0（1890件）＝売り切れの印 42枠・出演者 9件・
+19:46:08 🚨 commit ができていない＝push しない
+19:46:17 公開の最終更新 最終更新：2026年12月21日 13:41
+19:46:21 やり直し 文字のファイル 298（day/ov を外した）

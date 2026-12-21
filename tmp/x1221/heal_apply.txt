@@ -1,0 +1,3 @@
+rc=0
+!! tmp/heal_ids.json は 4.1 時間前の取り直し。--ids で build したなら --apply にも同じ --ids を付けて。（本当に古いのを当てるなら --force-old）
+

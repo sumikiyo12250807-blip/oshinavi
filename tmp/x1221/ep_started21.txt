@@ -1,0 +1,39 @@
+=== C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/heal_eplus_started.py --apply rc=0
+FIX 0 / SAME 0 / SOLD 0 / ENDED 0 / NOMATCH 61 / AMBIG 0 / ERR 4 → tmp/heal_eplus_started_1221_1002.md
+書き込み完了（読み直して当てた 0 / 0）
+
+
+CRCRLF 0
+=== node tools/gate_badge_render.js rc=0
+今日=2026-12-21 00:00：カード19423件・枠31792（売切表示7930・時刻付き21754）・A違反0・B0・C0・描画失敗0（8.0秒）
+今日=2026-12-21 23:59：カード19423件・枠31554（売切表示7930・時刻付き21422）・A違反0・B0・C0・描画失敗0（9.9秒）
+
+
+=== C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/gate_fields.py rc=1
+ H2 id2342 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（神奈川 R9年 3/6公演）11/1 10:00発売
+  H2 id3533 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 当日料金/一般発売（福岡 11/23公演）〜11/23 17:00
+  H2 id4690 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（京都 R9年 2/27公演）11/23 10:00発売
+  H2 id4690 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（岩手）（岩手 R9年 3/13公演）11/23 10:00発売
+  H2 id5444 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売【追加公演】（東京 R9年 1/21〜1/26公演）12/6 10:00発売
+  H2 id7326 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（香川 12/5公演）10/3 10:00発売
+  H2 id8405 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売.（広島 12/6公演）10/10 10:00発売
+  H2 id10455 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（東京 R9年 1/17〜1/24公演）12/6 10:00発売
+  H2 id10456 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（大阪 R9年 1/30〜2/7公演）12/6 10:00発売
+=== 🆕11/4 件数だけ（止めない）: N+ 括弧の2つ目以降の県 0 / P 会期の外に枠 1 / H2 隠れたぴあ枠 76 / R 名前にフェスで fes なし 新着 17・既存 6 / S1 links.eplus がどの枠にも無い 0 / S2 e+ 同じ公演に別番号の枠 1 / S3 links.pia の公演に枠なし 0 / T 出演者に「ゲスト:」札 4 ===
+=== 集計: A 0 / B 0 / C 7 / D 4 / F 0 / G 0 / H 89 / I 17 / K 0 / L 0 / N 0 / M 248（既存 1185・止めない） / O 1（既存 41・止めない） ===
+  🚨P 1件＝python tools/fill_span_from_slots.py --apply で会期を伸ばしてから
+=== 🆕11/26: U 別の公演の受付が混ざった 2 / Q 会期の行の県の抜け 0 ===
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 20件（売り場を見て手で直すか venue_ok へ）: 356,693,1334,5360,5371,31148,43278,49290,51759,51842,52356,52363,53766,53795,55864,57000,58961,61028,66580,66918
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 20） ===
+
+
+=== C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tmp/x1112/commit.py tmp/x1221/ep_started21_msg.txt inde rc=0
+
+
+add 0 warning: in the working copy of 'plan.md', LF will be replaced by CRLF the next time Git touches it
+
+commit 0
+[main 14ab2d32e1c2] 12/21 朝（commit だけ・朝の push で公開）：e+ の発売日を過ぎたのに締切の入っていない枠を、枠の e+ のページから締切を取り直した（heal_eplus_started --apply・決まらない枠は触らない・予定枚数終了は売り切れの印）
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+おわり
