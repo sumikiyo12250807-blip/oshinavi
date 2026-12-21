@@ -17,3 +17,21 @@
 13:39:45 🚨 発売時刻を過ぎたのに締切の無い枠がある＝noon21_gate_today.txt を見て、売り場のページで直す（あたしが見る）
 13:40:01 === tools/gate_badge_render.js rc 0
 13:40:01 画面の番人 today 描画失敗0
+13:40:07 === tmp/x1112/commit.py tmp/x1221/msg_noon21.txt tmp/x1221/noon21.py tmp/x1221/noon21.txt rc 0
+13:40:07 push の窓に入った
+13:42:40 prepush 止める行: []
+13:47:41 止められた commit の鍵を外した
+13:48:50 commit rc=0 
+13:48:50 積み残し 0
+13:48:50 手元の最終更新 最終更新：2026年12月21日 13:41
+13:49:51 push rc=0 To https://github.com/***/oshinavi.git
+   43fa1911fd85..6b34926f4e01  main -> main
+
+13:52:23 公開の最終更新 最終更新：2026年12月20日 19:48
+13:53:24 公開の最終更新 最終更新：2026年12月21日 13:41
+13:53:36 続き（push のあと）開始
+15:05:44 === tools/reconcile_eplus.py --third rc 1
+15:09:02 === tools/fix_eplus_fails.py tmp/x1221/noon21_rec_eplus.txt --apply rc 0
+15:09:05 === tools/compact_events.py --apply rc 0
+15:09:22 === tools/gate_badge_render.js rc 0
+15:09:22 画面の番人 eplus 描画失敗0
