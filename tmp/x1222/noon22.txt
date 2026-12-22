@@ -23,3 +23,17 @@
 13:36:49 commit rc=0
 13:36:49 手元の最終更新 最終更新：2026年12月22日 13:32
 13:37:38 （止められたあとの続き）prepush 最後まで=True 止める行: []
+13:37:43 commit rc=0
+13:37:43 手元の最終更新 最終更新：2026年12月22日 13:32
+13:38:39 push rc=0 To https://github.com/***/oshinavi.git
+   b171c4ff7de5..7879193b1940  main -> main
+
+13:41:11 公開の最終更新 最終更新：2026年12月21日 19:31
+13:42:13 公開の最終更新 最終更新：2026年12月22日 13:32
+13:43:19 （止められたあとの続き）e+ の照合から
+15:23:03 （止められたあとの続き）e+ の照合から
+17:00:16 === tools/reconcile_eplus.py --third rc 1
+17:05:48 === tools/fix_eplus_fails.py tmp/x1222/noon22_rec_eplus.txt --apply rc 0
+17:05:51 === tools/compact_events.py --apply rc 0
+17:06:05 === tools/gate_badge_render.js rc 0
+17:06:05 画面の番人 eplus 描画失敗0
