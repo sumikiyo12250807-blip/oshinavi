@@ -1,0 +1,4 @@
+12/22 昼の収集（commit だけ）：CoRich の集め直しで新着に 1 件（すちこ「いっぱい集めてきて　いろんなところから」）＝CoRich舞台芸術! の本日発売・新着・もうすぐ開幕を1ページずつ3秒あけて集め（corich_harvest・予約側 ticket.corich.jp は読まない）→ build_corich_entries（締切は書いていない＝「M/D発売〜」の締切なしの形・ジャンルは CoRich の札）→ inject_corich --apply（新着で止める・振り分けない）／同じ公演が載っている既存カード 0 件に CoRich のボタン／画面に CoRich のボタン（CSS・linkDefs・ネオン画像 img/btn2_corich.png・VENDOR_TICKET_KEYS・クリック計測）／番人 gate_fields・check_order・画面の番人（描画失敗0）・番人に出た 17 件は入れなかった
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQDm48KJEd5Ez9uEb73YBD

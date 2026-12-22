@@ -1,0 +1,225 @@
+rc=1
+=== reconcile_eplus (today=2026-12-22) 対象29エントリ / e+チケット366枠 ===
+🟠CAST 出演欄にあって登録の出演者に無い名前 19エントリ → tmp/eplus_cast_missing.json（tools/fix_cast_missing.py --apply が足す）
+  id43609 フレデリック / FUNKY MONKEY BΛBY’S / G-FREAK FACTORY / 林萌々子 / Hump Back / JUN SKY WALKER / セックスマシーン!! / T-STONE / YO-KING / や団 / ニッポンの社長 / THE春夏秋冬
+  id48031 ユナイト / ザアザア / CODOMO DRAGON
+  id53694 本公演はスタンプ&ギフト対象公演です。 / 詳細はこちら / eplus.jp/sf/streamingplus/stampgift
+  id62196 Dirt Copy / Fennel / theorem / up and coming / FLUID / YOLZ IN THE SKY / GIVE ME BACK! / kidder
+  id64272 音楽監督柳澤寿男 / 京都フィルハーモニー室内合奏団特別交響楽団 / 京都フィルハーモニー合奏団特別交響団 / 日本センチュリー交響楽団 / 北九州グランフィルハーモニー管弦楽団 / 福岡
+  id65189 30公演:AUTSEKAI / BOYAKI / 00公演:Allay Home / 日日是好日 / 今谷修司 / タコにぃ / カナタ / the cibo / ネコノカオデ / 上川周平とじゃがいもフィルハーモニー / 30公演:Amendose / YOWLL / 00公演:shigusa / sorato / band / タケダタケタ / ジョニー大蔵大臣 / 水中 / それは苦しい / 風駆 / 土屋雄太 / EDEN / Lattestella / トラノコネコカ / 武下詩菜 / 30公演:build a bond / かたこと / 00公演:Mighty Cats / Penny Lane / 水波月奈巳 / 椋子 / カバチタレ / naps / ワイレマシティ / ゼッカ / one virtues / pug / Hymy / moodress / リツカ / mabuta / 無色透明 / Mercy Woodpecker / Wrap Up Party / Exes on TV / 増田敏昭 / おとなりアイニー / ゼロカル / 空きっ腹に酒 / Allay Home×日日是好日 / 今谷修司×タコにぃ / カナタ×the cibo / ネコノカオデ×上川周平とじゃがいもフィルハーモニー / Amendose×YOWLL / shigusa×sorato / タケダタケタ×ジョニー大蔵大臣 / 風駆×土屋雄太 / EDEN×Lattestella / トラノコネコカ×武下詩菜 / build a bond×かたこと / Mighty Cats×Penny Lane / 水波月奈巳×椋子 / カバチタレ×naps / ワイレマシティ×ゼッカ / one virtues×pug / Hymy×moodress / リツカ×mabuta / 無色透明×Mercy Woodpecker / Wrap Up Party×Exes on TV / 増田敏昭×おとなりアイニー / ゼロカル×空きっ腹に酒
+  id67191 Opening Act
+  id67196 キャスト
+  id67197 コロムビアゆりかご会
+  id67198 OKINI☆PARTY’S
+  id67243 吉本新喜劇 / 間寛平 / 西川忠志 / やなぎ浩二 / ケン / 平山昌雄 / 太田芳伸 / 新名徹郎 / 佐藤太一郎 / 小西武蔵 / 服部ひで子 / 重谷ほたる / 野崎塁 / 横山裕輝 / 野呂桃花 / 川本眞優 / 生島碧宙 / 漫才･落語 / 日替わり / 桂文枝 / モンスターエンジン / 吉田たち
+  id68920 いれいす ※オフライン出演 / りうら/-hotoke-/初兎/ないこ/If/悠佑 / すたぽら ※オフライン出演 / くに/Coe./如月ゆう/こったろ / クロノヴァ ※オフライン出演 / しゃるろ/甘夢れむ/かなめ/ARKHE/しの/うるみや / ブラフラ ※イラストでのオンライン出演･会場への登壇はございません / 天來 らいむ/ひづみ/らみ/初噛 みつき/ユエル/リンドウ ネイロ
+  id69252 地下道を往く / Scratch / fuzzy stereo / ammyeleo / GYPSY THE GOAT / ザ･ミクロマン
+  id69797 PSYQUI / KMNZ / t+pazolite / YUC’e / 原口沙輔 / 前澤 / AtoZ / HEAVEN’S GATE CREW / Pa’s Lam System / picco / 原口沙輔 B2B t+pazolite B2B K’s / ハレトキドキ / DJ Heero Yuy / hara / higma / icesawder / KOTONOHOUSE / ケンモチヒデフミ
+  id69799 MeseMoa. / ReLIT / ナナクロニクル / ラムネ商店街 / Milky Monster / わんちゃんわんわんねこにゃんにゃん / パリパリ / あおい / さっさー / 綾野れん / 滝かなた / 西田颯梓 / たける / ピカピカチューンズ! / 渚こうた / 六月とあ / 宮前まさや / ひい / もちもち / あづ / 仁科ひびき / とら / 慧楽壱 / メロメロ / たっくん / 黄ノ瀬はるき / おと / しゅん
+  id69983 Alicemetix / aran / DJ Noriken / DJ Raisei / ど～ぱみん / 長谷川迷子 / Hylen / ケンモチヒデフミ / kors k / 前澤 / Massive New Krew / PASTEL RADIO / RANASOL / RoughSketch / RYOQUCHA / Ryu☆ / USAO / YUKIYANAGI / zensen / BA-CHI- / Choro_Q / 大誤算 / はっぱ / HiTOMi / イヌザキ / KAYLLY / KURORO / N4Gi / NOIA / RuuChan / SDF / しぐりあ / Sigria / suikoko / T.M.P / Hellzappopin’ / キュニコ / LABOnes. / mimi kiddy / ネムレス armed with TARACHINE
+  id70426 Live Set
+  id70428 ゲスト 吉澤嘉代子 / ゲスト lilbesh ramko
+  id70431 本人 / バンド3 / コーラス4
+🚨 FAIL 100件（この枠だけ実ページで見直す）:
+  id39993 t6 [b-発売日ズレ] 発売日2027-02-06のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0082090001-P0030223P021001
+  id39993 t7 [b-発売日ズレ] 発売日2027-02-06のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0082090001-P0030223P021001
+  id39993 t8 [b-発売日ズレ] 発売日2027-02-06のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0082090001-P0030214P021001
+  id39993 t9 [b-発売日ズレ] 発売日2027-02-06のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0082090001-P0030214P021001
+  id43607 t0 [a-締切>公演日] 締切2027-02-05 > 公演2027-02-04
+        https://eplus.jp/sf/detail/0164650006-P0030790P021001
+  id43607 t0 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030790P021001
+  id43607 t1 [a-締切>公演日] 締切2027-02-06 > 公演2027-02-04
+        https://eplus.jp/sf/detail/0164650006-P0030790P021001
+  id43607 t1 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030790P021001
+  id43607 t4 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030793P021001
+  id43607 t5 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030793P021001
+  id43607 t6 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030794P021001
+  id43607 t7 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030794P021001
+  id43607 t8 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030795P021001
+  id43607 t9 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030795P021001
+  id43607 t10 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030795P021002
+  id43607 t11 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030795P021002
+  id43607 t12 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030796P021001
+  id43607 t13 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030796P021001
+  id43607 t14 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030797P021001
+  id43607 t15 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030797P021001
+  id43607 t16 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030798P021001
+  id43607 t17 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030798P021001
+  id43607 t18 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030799P021001
+  id43607 t19 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030799P021001
+  id43607 t20 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030799P021002
+  id43607 t21 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030799P021002
+  id43607 t24 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t25 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t26 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t27 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030802P021001
+  id43607 t28 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t29 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t30 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t31 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030803P021001
+  id43607 t32 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t33 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t34 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t35 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021002
+  id43607 t37 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t38 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t39 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t40 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030804P021001
+  id43607 t42 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t43 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t44 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t45 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030805P021001
+  id43607 t47 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t48 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t49 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t50 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030806P021001
+  id43607 t52 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t53 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t54 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t55 [b-発売前化] 発売前登録(sd=2026-11-28)だが実頁は受付中(sd一致before窓なし)
+        https://eplus.jp/sf/detail/0164650006-P0030807P021001
+  id43607 t57 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t58 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t59 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t60 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021001
+  id43607 t61 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43607 t62 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43607 t63 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43607 t64 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/0164650006-P0030808P021002
+  id43609 t2 [FETCH-404] ページが無い（e+ が作り直した疑い）・/sf/word/ で後継を探す
+        https://eplus.jp/sf/detail/0071600001-P0030282P021001
+  id43609 t4 [FETCH-404] ページが無い（e+ が作り直した疑い）・/sf/word/ で後継を探す
+        https://eplus.jp/sf/detail/0071600001-P0030283P021001
+  id47133 t8 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/0934370001-P0030147P021001
+  id47133 t12 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/0934370001-P0030167P021001
+  id47992 t5 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/4332440001-P0030025P021001
+  id47992 t7 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/4332440001-P0030025P021003
+  id47992 t9 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/4332440001-P0030025P021002
+  id47992 t11 [b-発売日ズレ] 発売日2026-11-28のbefore窓が実頁に無い
+        https://eplus.jp/sf/detail/4332440001-P0030025P021004
+  id55317 t11 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t12 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t13 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030077P021001
+  id55317 t18 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t19 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t20 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t21 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t22 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t23 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t24 [a-締切>公演日] 締切2027-02-22 > 公演2027-02-20
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t24 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t25 [a-締切>公演日] 締切2027-02-23 > 公演2027-02-20
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t25 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030082P021001
+  id55317 t26 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t27 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t28 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t29 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t30 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t31 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t32 [a-締切>公演日] 締切2027-02-22 > 公演2027-02-21
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t32 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t33 [a-締切>公演日] 締切2027-02-23 > 公演2027-02-21
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id55317 t33 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/2197340001-P0030083P021001
+  id65189 t6 [h-時刻欠] 同日複数公演だがバッジに時刻なし(LD=13:30)
+        https://eplus.jp/sf/detail/4233610001-P0030039P021001
+  id65189 t7 [h-時刻欠] 同日複数公演だがバッジに時刻なし(LD=19:00)
+        https://eplus.jp/sf/detail/4233610001-P0030040P021001
+  id65189 t12 [h-時刻欠] 同日複数公演だがバッジに時刻なし(LD=13:30)
+        https://eplus.jp/sf/detail/4233610001-P0030045P021001
+  id65189 t13 [h-時刻欠] 同日複数公演だがバッジに時刻なし(LD=19:00)
+        https://eplus.jp/sf/detail/4233610001-P0030046P021001
+  id67198 t0 [b-締切延長] 締切 2026-12-15 で画面から消えているが実頁は受付中（〜2027-01-07 23:59）
+        https://eplus.jp/sf/detail/4242520001-P0030005P021001
+  id67198 t-1 [m-未登録窓] 実頁のopen窓 2026-12-21 19:00〜2027-01-07 23:59 が登録に無い
+        https://eplus.jp/sf/detail/4242520001-P0030005P021001
+  id67243 t1 [c-死枠] 受付中だが実頁にopen/before窓なし(全窓終了)
+        https://eplus.jp/sf/detail/0060700001-P0030036P021005
+
+--stderr--

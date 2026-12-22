@@ -1,0 +1,4 @@
+rc=2
+
+--stderr--
+gate_bleague_slots: match=0 ng=2 fetcherr=0 -> tmp/gate_bleague_report.txt

@@ -1,0 +1,4 @@
+rc=2
+
+--stderr--
+gate_ticketpay_slots: match=0 ng=1 rawng=1 fetcherr=0 -> tmp/gate_ticketpay_report.txt
