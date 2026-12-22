@@ -1,0 +1,11 @@
+14:33:20 開始＝動画の書き出しとぴあの見直しが終わるのを待つ
+14:39:29 今日発売のままのぴあ 3件
+14:39:56 === tools/heal_stale_deadlines.py --ids 60357,66993,70372 --build rc 0
+14:39:58 === tools/heal_stale_deadlines.py --apply --ids 60357,66993,70372 rc 0
+14:40:01 === tmp/heal_head_compare_1805.py rc 0
+14:40:01 HEAD比べ 枠が消えたエントリ 0件（全 19750件中）
+14:40:04 === tools/compact_events.py --apply rc 0
+14:40:05 === tools/gate_today_started.py rc 0
+14:40:05 今日発売の番人 ?
+14:40:19 === tools/gate_badge_render.js rc 0
+14:40:21 === tools/check_order.js rc 1
