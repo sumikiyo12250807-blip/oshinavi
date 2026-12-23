@@ -1,0 +1,137 @@
+16:46 はじめ カード=19705 新着=1062
+=== tools/fany_harvest.py --selftest rc=0
+selftest 件数(お笑い 明日〜2週間) = 963
+selftest 1ページ目 10件 / load_count=10
+  公演の欠けた欄: なし
+  販売枠の欠けた欄: なし
+selftest OK
+
+
+=== tools/build_fany_entries.py --selftest rc=0
+selftest OK
+
+
+=== tools/fany_harvest.py --from 2026-12-16 --to 2027-06-16 --out tmp/fany_1223d.json rc=0
+FANY 2026-12-16〜2027-06-16  総件数 3074件
+    全体  200/3074件
+    全体  400/3074件
+    全体  600/3074件
+    全体  800/3074件
+    全体  1000/3074件
+    全体  1200/3074件
+    全体  1400/3074件
+    全体  1600/3074件
+    全体  1800/3074件
+    全体  2000/3074件
+    全体  2200/3074件
+    全体  2400/3074件
+    全体  2600/3074件
+    全体  2800/3074件
+    全体  3000/3074件
+  引けた公演 3074件 / 目標 3074件  取れなかったoffset 0個
+    genre=30  200/2893件
+    genre=30  400/2893件
+    genre=30  600/2893件
+    genre=30  800/2893件
+    genre=30  1000/2893件
+    genre=30  1200/2893件
+    genre=30  1400/2893件
+    genre=30  1600/2893件
+    genre=30  1800/2893件
+    genre=30  2000/2893件
+    genre=30  2200/2893件
+    genre=30  2400/2893件
+    genre=30  2600/2893件
+    genre=30  2800/2893件
+  genre=30 お笑い        2893件（目標2893）
+  genre=31 音楽         25件（目標25）
+  genre=32 演劇/ステージ    139件（目標139）
+  genre=33 スポーツ       5件（目標5）
+  genre=36 映画/ライブビューイング 44件（目標44）
+  genre=37 アート/イベント   58件（目標58）
+    genre=38  200/1195件
+    genre=38  400/1195件
+    genre=38  600/1195件
+    genre=38  800/1195件
+    genre=38  1000/1195件
+    genre=38  1195/1195件
+  genre=38 劇場以外       1195件（目標1195）
+→ tmp/fany_1223d.json  公演 3074件 / 販売枠 8056枠
+
+
+=== tools/build_fany_entries.py tmp/fany_1223d.json --out tmp/x1223/day/fany_built03.json rc=0
+組めた 3074件 / 公演 3074件 → tmp/x1223/day/fany_built03.json
+枠 8056枠（買える・発売前・終わった印すべて）
+  ジャンル: {'owarai': 2893, 'art': 51, 'musicetc': 7, 'engeki': 121, 'sports': 2}
+
+
+=== tools/inject_fany.py tmp/x1223/day/fany_built03.json --report tmp/x1223/day/fany_inject_dry03.txt rc=0
+inject_fany: put=99 dup=2951 maybe=24 apply=False -> tmp/x1223/day/fany_inject_dry03.txt
+
+
+=== tools/inject_fany.py tmp/x1223/day/fany_built03.json --apply --report tmp/x1223/day/fany_inject_appl rc=0
+inject_fany: put=99 dup=2951 maybe=24 apply=True -> tmp/x1223/day/fany_inject_apply03.txt
+
+
+=== tools/fold_fany_lv.py --apply --in-lock rc=0
+畳むものなし
+
+
+=== tmp/heal_head_compare_1805.py rc=0
+
+枠が消えたエントリ 0件（全 19705件中）
+
+
+17:00 新着の FANY 207
+=== tools/gate_fany_slots.py --src tmp/fany_1223d.json --ids 59322,59323,59324,60923,60926,60953,66096,6 rc=1
+gate_fany_slots: 一致23 / 食い違い1 / 🚨生データ突合0 / 出演者が売り場にいない0 / 一覧落ち0 / 判定不能0 / リンクだけ0 / 期間外(未照合)0 → tmp/gate_fany_report.txt
+
+
+=== gate_fany_slots (today=2026-12-23) 対象24イベント ===
+一致 23 / 食い違い 1 / 一覧から落ちた 0 / 詳細が読めず判定不能 0 / リンクだけ足した分 0
+
+--- event/detail/23860  id60893,60898,60904,60910,60914,60916,60923,60926,60932,60935,60946,60949 新春！よしもとお笑いレストラン @ よしもと道頓堀シアター
+    只登録側: 一般発売（大阪 R9年 1/30公演）〜R9年 1/30 10:00 | 2027-01-30 | soldout=True saleEnded=False presaleEnded=False
+    只登録側: 一般発売（大阪 R9年 1/9公演）〜R9年 1/9 10:00 | 2027-01-09 | soldout=True saleEnded=False presaleEnded=False
+    只ページ側: 一般発売（大阪 R9年 1/30公演）〜R9年 1/30 10:00 | 2027-01-30 | soldout=False saleEnded=False presaleEnded=False
+    只ページ側: 一般発売（大阪 R9年 1/9公演）〜R9年 1/9 10:00 | 2027-01-09 | soldout=False saleEnded=False presaleEnded=False
+
+=== 🚨生データ突合（ビルダーを通さない・配信の券種）の食い違い 0件 ===
+
+=== 🆕カードにいて売り場の出演者にいない名前 0件（売り場で消えた・入れ替わった）===
+
+=== 一覧から落ちたイベント（詳細ページの受付も全部 受付終了＝公演終了）===
+
+=== 一覧から落ちて詳細ページも読めず判定できなかった（「終わった」とは言えない）===
+
+=== 一覧を取った期間（〜2027-06-16）より先の公演＝今回は照合していない 0件 ===
+
+=== リンクだけ足した分（FANYの枠を足し込めば買える枠が増える候補）===
+=== tools/gate_fields.py rc=1
+
+  R id69586 名前にフェス/FES なのに fes の札が無い（新着・振り分けで fes を足す）: CHEERVISION FESTIVAL vol.3
+  R id70573 名前にフェス/FES なのに fes の札が無い（新着・振り分けで fes を足す）: 2027.01.01 KAIZOKU FES 新春Special
+  P id45836 会期 2027-02-06〜2027-02-07 の外に枠の公演日 2027-01-30〜2027-01-30＝tools/fill_entry_span.py --ids で会期・会場・県を足す: STARGLOW
+  P id59237 会期 2027-01-11〜2027-03-07 の外に枠の公演日 2027-04-03〜2027-04-04＝tools/fill_entry_span.py --ids で会期・会場・県を足す: BE:FIRST 5th Anniversary
+  H2 id2342 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（神奈川 R9年 3/5公演）11/1 10:00発売
+  H2 id2342 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（神奈川 R9年 3/6公演）11/1 10:00発売
+  H2 id3533 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 当日料金/一般発売（福岡 11/23公演）〜11/23 17:00
+  H2 id4690 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（京都 R9年 2/27公演）11/23 10:00発売
+  H2 id4690 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（岩手）（岩手 R9年 3/13公演）11/23 10:00発売
+  H2 id5444 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売【追加公演】（東京 R9年 1/21〜1/26公演）12/6 10:00発売
+  H2 id7326 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（香川 12/5公演）10/3 10:00発売
+  H2 id8405 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売.（広島 12/6公演）10/10 10:00発売
+  H2 id10455 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（東京 R9年 1/17〜1/24公演）12/6 10:00発売
+  H2 id10456 発売日を過ぎて締切が付かず隠れている＝heal_stale_deadlines --ids: 一般発売（大阪 R9年 1/30〜2/7公演）12/6 10:00発売
+=== 🆕11/4 件数だけ（止めない）: N+ 括弧の2つ目以降の県 0 / P 会期の外に枠 2 / H2 隠れたぴあ枠 78 / R 名前にフェスで fes なし 新着 12・既存 6 / S1 links.eplus がどの枠にも無い 0 / S2 e+ 同じ公演に別番号の枠 1 / S3 links.pia の公演に枠なし 0 / T 出演者に「ゲスト:」札 3 ===
+=== 集計: A 0 / B 0 / C 7 / D 4 / F 0 / G 0 / H 190 / I 1 / K 0 / L 1 / N 0 / M 178（既存 1174・止めない） / O 1（既存 42・止めない） ===
+  🚨P 2件＝python tools/fill_span_from_slots.py --apply で会期を伸ばしてから
+=== 🆕11/26: U 別の公演の受付が混ざった 2 / Q 会期の行の県の抜け 0 ===
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 16件（売り場を見て手で直すか venue_ok へ）: 356,693,1334,5360,31148,39932,43278,49290,51759,51842,52356,52363,53766,55864,61028,66918
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 16） ===
+
+
+=== tmp/x1112/commit.py tmp/x1223/day/night_fany_msg.txt index.html rc=0
+
+
+17:00 おわり カード=19804 新着=1161

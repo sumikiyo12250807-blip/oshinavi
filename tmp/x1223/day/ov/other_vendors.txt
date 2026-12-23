@@ -1,0 +1,37 @@
+11:01:15 ##### shochiku
+11:01:21 tools/shochiku_harvest.py --out tmp/x1223/day/ov/shochiku.json rc=0 === 公演 13件 / 読めなかったページ 0 → tmp/x1223/day/ov/shochiku.json ===
+11:01:22 tools/build_shochiku_entries.py tmp/x1223/day/ov/shochiku.json --out tmp/x1223/d rc=0 === 組み上がり 12件 / 載せない 1件 → tmp/x1223/day/ov/b_shochiku.json ===
+11:01:28 tools/gate_shochiku_slots.py --built tmp/x1223/day/ov/b_shochiku.json rc=2 
+11:01:28 shochiku 番人が鳴った（投入の前）＝入れない
+11:01:28 ##### takarazuka
+11:02:44 tools/takarazuka_harvest.py --out tmp/x1223/day/ov/takarazuka.json rc=0 === チケットページ 15 / 読めなかった 0 → tmp/x1223/day/ov/takarazuka.json ===
+11:02:45 tools/build_takarazuka_entries.py tmp/x1223/day/ov/takarazuka.json --out tmp/x12 rc=0 === 組み上がり 14件 / 載せない 1件 → tmp/x1223/day/ov/b_takarazuka.json ===
+11:03:30 tools/gate_takarazuka_slots.py --built tmp/x1223/day/ov/b_takarazuka.json rc=0 
+11:03:32 tools/inject_takarazuka.py tmp/x1223/day/ov/b_takarazuka.json rc=0 
+11:03:35 tools/inject_takarazuka.py tmp/x1223/day/ov/b_takarazuka.json --apply rc=0 
+11:03:36 takarazuka 入れた 0件 []〜[]
+11:03:36 ##### tickebo
+11:06:37 tools/tickebo_harvest.py --out tmp/x1223/day/ov/tickebo.json rc=0 
+11:06:37 tools/build_tickebo_entries.py tmp/x1223/day/ov/tickebo.json --out tmp/x1223/day rc=0 === 組み上がり 37件 / 載せない 23件 → tmp/x1223/day/ov/b_tickebo.json ===
+11:08:25 tools/gate_tickebo_slots.py --built tmp/x1223/day/ov/b_tickebo.json rc=0 
+11:08:27 tools/inject_tickebo.py tmp/x1223/day/ov/b_tickebo.json rc=0 
+11:08:29 tools/inject_tickebo.py tmp/x1223/day/ov/b_tickebo.json --apply rc=0 
+11:08:30 tickebo 入れた 0件 []〜[]
+11:08:30 ##### ticketpay
+11:26:26 tools/ticketpay_harvest.py --limit 400 --out tmp/x1223/day/ov/ticketpay.json rc=0 
+11:26:26 tools/build_ticketpay_entries.py tmp/x1223/day/ov/ticketpay.json --out tmp/x1223 rc=0 === 組み上がり 299件 / 載せない 20件 → tmp/x1223/day/ov/b_ticketpay.json ===
+11:43:19 tools/gate_ticketpay_slots.py --built tmp/x1223/day/ov/b_ticketpay.json rc=0 
+11:43:21 tools/inject_ticketpay.py tmp/x1223/day/ov/b_ticketpay.json rc=0 
+11:43:28 tools/inject_ticketpay.py tmp/x1223/day/ov/b_ticketpay.json --apply rc=0 
+11:43:28 ticketpay 入れた 1件 [71024]〜[71024]
+11:44:01 tools/gate_ticketpay_slots.py --ids 71024 rc=0 
+11:44:06 tmp/x1112/commit.py tmp/x1223/day/ov/msg_ticketpay.txt rc=0 
+11:44:06 ##### tiget
+11:53:06 tools/tiget_harvest.py --stop-known 1 --out tmp/x1223/day/ov/tiget.json rc=0 === イベント 119件 / 読めなかった 14件 → tmp/x1223/day/ov/tiget.json ===
+11:53:06 tools/build_tiget_entries.py tmp/x1223/day/ov/tiget.json --out tmp/x1223/day/ov/ rc=0 === 組み上がり 107件（ツアーを畳む前 107件）/ 載せない 12件 → tmp/x1223/day/ov/b_tiget.json ===
+11:53:08 tools/inject_tiget.py tmp/x1223/day/ov/b_tiget.json rc=0 
+11:53:13 tools/inject_tiget.py tmp/x1223/day/ov/b_tiget.json --apply rc=0 
+11:53:14 tiget 入れた 12件 [71025]〜[71036]
+11:53:24 tools/gate_tiget_slots.py --ids 71025,71026,71027,71028,71029,71030,71031,71032, rc=0 
+11:53:29 tmp/x1112/commit.py tmp/x1223/day/ov/msg_tiget.txt rc=0 
+11:53:29 おわり {"shochiku": "番人が鳴った（投入の前）＝入れない", "takarazuka": "新しい公演 0件", "tickebo": "新しい公演 0件", "ticketpay": "入れた 1件・入れたあとの番人 rc=0", "tiget": "入れた 12件・入れたあとの番人 rc=0"}

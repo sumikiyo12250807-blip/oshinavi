@@ -1,0 +1,4 @@
+rc=0
+
+--stderr--
+inject_tickebo: put=0 dup=10 buttons=24 samename=3 apply=False -> tmp/inject_tickebo_report.txt

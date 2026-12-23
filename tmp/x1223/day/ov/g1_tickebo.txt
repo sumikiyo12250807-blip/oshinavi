@@ -1,0 +1,4 @@
+rc=0
+
+--stderr--
+gate_tickebo_slots: match=37 ng=0 fetcherr=0 unknown=2 -> tmp/gate_tickebo_report.txt

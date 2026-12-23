@@ -401,6 +401,8 @@ def build(ev, today):
             #   取れなければ開場と正直に書く（「11:30公演」と書くと開演が11:30に見える＝ミネのラジオ 開場11:30・開演12:00）
             stime = (ev.get('open2start') or {}).get(ptime) if ptime else None
             when = (f'{md(d)} {stime}公演' if stime else f'{md(d)} {ptime}開場' if ptime else f'{md(d)}公演')
+            if ev.get('fc_only'):          # 🆕2026-12-23 本文が「ファンクラブの方専用の購入ページ」＝券種名に印（tiget_harvest の fc_only）
+                nm = f'{nm}【ファンクラブ会員専用】'
             head = f'{nm}（{pref} {when}）' if pref else f'{nm}（{when}）'
             # 🆕2026-09-24 券種の下の注記（受付：… 〜／受付終了日時：…）＝受付期間の欄が無い券種の発売と締切
             sa, ea = t.get('start_at'), t.get('end_at')

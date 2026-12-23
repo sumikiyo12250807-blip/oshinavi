@@ -31,3 +31,7 @@
 12/23 16:41:24 === tools/check_order.js rc=1
 12/23 16:41:40 === tools/gate_badge_render.js rc=0
 12/23 16:41:40 番人 rakuten 2：gate_fields rc 1／reconcile rc -／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
+12/23 16:41:48 === tmp/x1112/commit.py tmp/x1223/day/extra/msg_rakuten.txt index.html tmp/x1223/day/extra/rk_put.json tmp/x1223/d rc=0
+12/23 16:41:48 commit rakuten rc 0 add 0 warning: in the working copy of 'plan.md', LF will be replaced by CRLF the next time Git touches it  commit 0 新しい番号と特設ページから集め（rakuten_presale_harvest・rakuten_features_sweep）→ build_rakuten_entri
+12/23 16:41:48 rakuten → 入れた 0件・番人を通して commit（push はしない）
+12/23 16:41:48 おわり {"rakuten_button_cands": 1, "rakuten_counts": {"pages": 1377, "presale": 2, "onsale": 56, "soldout": 5, "past": 1209, "error": 129, "feature_pages": 157, "feature_new": 0, "built": 3, "put": 1, "dup": 2}, "rakuten": "入れた 0件・番人を通して commit（push はしない）"}

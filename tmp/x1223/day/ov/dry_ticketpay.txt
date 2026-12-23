@@ -1,0 +1,4 @@
+rc=0
+
+--stderr--
+inject_ticketpay: put=1 dup=274 cands=24 apply=False -> tmp/inject_ticketpay_report.txt

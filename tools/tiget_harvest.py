@@ -494,6 +494,9 @@ def parse_event(html, eid):
             amb.add(o)
         o2s[o] = s
     out['open2start'] = {o: s for o, s in o2s.items() if o not in amb}
+    # 🆕2026-12-23 おっちゃんの抜き打ち＝公演名は「（一般チケット）」なのに本文が「ゴールドファンクラブの方専用の購入ページとなっております。」
+    #   （ニュースタ！FREE LIVE 548338・CHRISTMAS LIVE 543336）＝カードが一般向けに見えていた。本文のこの言い回しの時だけ印を持つ（狭く当てる）
+    out['fc_only'] = bool(re.search(r'(?:ファンクラブ|FC)[^。<]{0,12}専用の購入ページ', unesc(strip_tags(html))))
     # 🆕2026-10-18 すちこ「B」＝売り場どおりの券種名に。申し込みボタンに名前が無い（日付と値段だけ）券種は、
     #   券種一覧の見出し <h6 class="pg-event__detail__ticket__title">●予約</h6> の名前を使う
     #   （空のままだと組み立てで「チケット」に倒れていた＝12952・35457）。

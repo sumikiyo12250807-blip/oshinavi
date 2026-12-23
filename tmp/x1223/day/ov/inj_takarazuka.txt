@@ -1,0 +1,4 @@
+rc=0
+
+--stderr--
+inject_takarazuka: put=0 dup=3 buttons=8 samename=3 apply=True -> tmp/inject_takarazuka_report.txt

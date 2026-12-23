@@ -1,0 +1,15 @@
+08:07:52 待つ：夜通しの鎖（night_chain22.done）と朝の便（am_seq23）
+09:54:23 待つ：夜通しの鎖（night_chain22.done）と朝の便（am_seq23）
+10:38:49 夜通しと朝の便が終わった＝昼の鎖を始める
+10:38:49 tmp/x1223/day/corich_day23.py  開始
+10:56:15 tmp/x1223/day/corich_day23.py  rc=0
+11:01:15 tmp/x1223/day/ov_day23.py tiget tickebo ticketpay shochiku takarazuka 開始
+11:53:29 tmp/x1223/day/ov_day23.py tiget tickebo ticketpay shochiku takarazuka rc=0
+11:58:29 tmp/x1223/day/td_day23.py  開始
+13:37:33 tmp/x1223/day/td_day23.py  rc=1
+15:30:33 tmp/x1223/day/extra_day23.py rakuten 開始
+16:41:48 tmp/x1223/day/extra_day23.py rakuten rc=0
+16:46:48 tmp/x1223/day/fany_day23.py  開始
+17:00:56 tmp/x1223/day/fany_day23.py  rc=0
+17:05:56 17:00 を過ぎた＝ここで止める（残りは夜中 0:30 からの夜通しの鎖へ）
+17:05:56 おわり

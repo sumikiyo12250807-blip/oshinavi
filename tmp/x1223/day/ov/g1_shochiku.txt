@@ -1,0 +1,4 @@
+rc=2
+
+--stderr--
+gate_shochiku_slots: match=11 ng=1 missing=0 fetcherr=0 -> tmp/gate_shochiku_report.txt

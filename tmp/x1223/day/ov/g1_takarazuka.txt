@@ -1,0 +1,4 @@
+rc=0
+
+--stderr--
+gate_takarazuka_slots: match=14 ng=0 missing=0 fetcherr=0 -> tmp/gate_takarazuka_report.txt

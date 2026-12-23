@@ -1,0 +1,4 @@
+rc=0
+
+--stderr--
+inject_tiget: put=12 dup=0 maybe=95 apply=True -> tmp/inject_tiget_report.txt

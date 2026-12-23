@@ -1,0 +1,14 @@
+=== tools/tiget_harvest.py --selftest rc=0
+  実物 492326 ソラヒ []
+  実物 527209 mona records ['MCあんにゅ', 'Watasino', 'アシッド田宮三四郎', 'hanazono ninin']
+selftest OK: parse_jp_date/parse_period/pref_of/parse_list_page/parse_list_meta/券種B形/券種C形/主催
+
+
+=== tools/build_tiget_entries.py --selftest rc=0
+selftest OK: state_of/md/jp/last_period/sale_start/build/ticket_name/consolidate/配信の公演後/配信の見出し
+
+
+=== tools/heal_tiget.py --ids 69070,63197,63936,63164 rc=0
+
+heal_tiget: healed=4 empty=0 fetcherr=0 private_marked=0 apply=False -> tmp/heal_tiget_report.txt
+
