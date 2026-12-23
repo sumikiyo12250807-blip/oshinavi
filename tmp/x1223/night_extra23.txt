@@ -1,0 +1,33 @@
+12/24 04:10:07 開始（止めの時刻 12/24 06:10）rakuten
+12/24 04:10:07 ##### 楽天チケット
+12/24 04:10:07 === tools/rakuten_presale_harvest.py --selftest rc=0
+12/24 04:10:08 === tools/rakuten_features_sweep.py --selftest rc=0
+12/24 04:10:08 === tools/build_rakuten_entries.py --selftest rc=0
+12/24 04:10:09 post-sitemap の最大番号 [28] → 中身のある新しい番号から 2 つ見る
+12/24 04:10:10 === tools/rakuten_presale_harvest.py --maps 28 --out tmp/x1223/extra_n/rk_map28.json rc=0
+12/24 04:10:10 楽天 post-sitemap28 は公演URL 0件＝次の番号へ
+12/24 04:19:22 === tools/rakuten_presale_harvest.py --maps 27 --out tmp/x1223/extra_n/rk_map27.json rc=0
+12/24 04:47:44 === tools/rakuten_presale_harvest.py --maps 26 --out tmp/x1223/extra_n/rk_map26.json rc=0
+12/24 05:00:42 === tools/rakuten_features_sweep.py --out tmp/x1223/extra_n/rk_features.json rc=0
+12/24 05:00:45 特設ページから辿れる公演ページ 214本・登録にも post-sitemap にも無い 178本を読む
+12/24 05:05:56 楽天 読んだページ 1378（発売前 2・販売中 57・売り切れだけ 4・過去 1210・読めない 129）／特設ページ 中身あり 157・そこからだけの公演 0
+12/24 05:06:01 組み立ての前に登録済みを外した 59 → 6
+12/24 05:06:01 楽天のボタンを足す候補 1件（tmp/x1223/extra_n/rk_button_cands.txt）
+12/24 05:06:05 === tools/build_rakuten_entries.py tmp/x1223/extra_n/rk_rows.json --start-id 900000 rc=0
+12/24 05:06:05 楽天 組めた 4件（skip 1）
+12/24 05:06:08 楽天 入れる 2件・二重で外す 2件（tmp/x1223/extra_n/rk_dup.txt）
+12/24 05:06:15 === tools/inject_built.py tmp/x1223/extra_n/rk_put.json rc=0
+12/24 05:06:19 === tools/compact_events.py --apply rc=0
+12/24 05:06:20 楽天 新しく入った 2件（id [71350]〜[71351]）・CRCRLF 0
+12/24 05:06:23 === tmp/heal_head_compare_1805.py rc=0
+12/24 05:06:23 HEAD比べ 枠が消えたエントリ 0件
+12/24 05:06:25 === tools/gate_fields.py rc=1
+12/24 05:06:26 === tools/reconcile_rakuten.py --ids 71350,71351 rc=0
+12/24 05:06:29 === tools/check_order.js rc=1
+12/24 05:06:45 === tools/gate_badge_render.js rc=0
+12/24 05:06:45 番人 rakuten 1：gate_fields rc 1／reconcile rc 0／check_order rc 1／画面 描画失敗0／新しい分で鳴った 2 [71350, 71351]
+12/24 05:06:47 番人に出た 2件を外した：[(71350, '廻花 1st LIVE「想いの丈の測り方」'), (71351, '第10回SAKEフェス-このお酒、好きかも！を見つける3days-inみなとみらい日本丸メモリアルパーク')]
+12/24 05:06:50 === tools/gate_fields.py rc=1
+12/24 05:06:53 === tools/check_order.js rc=1
+12/24 05:07:09 === tools/gate_badge_render.js rc=0
+12/24 05:07:09 番人 rakuten 2：gate_fields rc 1／reconcile rc -／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
