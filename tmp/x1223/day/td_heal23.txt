@@ -1,0 +1,22 @@
+=== tools/heal_ticketdive.py --ids 71141,71156,71183,71199,71206,71221 rc=0 20:24:09
+
+heal_ticketdive: healed=6 empty=0 fetcherr=0 apply=False -> tmp/heal_ticketdive_report.txt
+
+=== tools/heal_ticketdive.py --ids 71141,71156,71183,71199,71206,71221 --apply rc=0 20:24:35
+
+heal_ticketdive: healed=6 empty=0 fetcherr=0 apply=True -> tmp/heal_ticketdive_report.txt
+
+=== tools/compact_events.py --apply rc=0 20:24:39
+index.html：19909件  32.17MB → 26.28MB（-5.89MB）
+書いた
+
+
+=== tools/gate_ticketdive_slots.py --ids 71141,71156,71183,71199,71206,71221 rc=0 20:25:02
+
+gate_ticketdive_slots: match=6 ng=0 fetcherr=0 unknown=0 -> tmp/gate_ticketdive_report.txt
+
+=== tools/gate_badge_render.js rc=0 20:25:18
+今日=2026-12-23 00:00：カード19909件・枠32477（売切表示7887・時刻付き22252）・A違反0・B0・C0・描画失敗0（7.6秒）
+今日=2026-12-23 23:59：カード19909件・枠32241（売切表示7887・時刻付き21905）・A違反0・B0・C0・描画失敗0（7.2秒）
+
+
