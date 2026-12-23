@@ -1,0 +1,14 @@
+14:38:25 今日発売のまま: {'eplus': [53926], 'other': [58822, 58930, 60723, 61980, 62170, 65236, 65701, 67799, 68111, 68244, 68646, 68955, 70503, 70589, 70649, 70676, 70678, 70701], 'pia': [70376, 70985]}
+14:38:30 === tools/heal_stale_deadlines.py --ids 70376,70985 --build rc 0
+14:38:32 === tools/heal_stale_deadlines.py --apply --ids 70376,70985 rc 0
+14:38:35 === tmp/heal_head_compare_1805.py rc 0
+14:38:35 HEAD比べ 枠が消えたエントリ 0件（全 19705件中）
+14:38:38 === tools/compact_events.py --apply rc 0
+14:38:42 === tools/reconcile_pia.py --ids 70376,70985 rc 0
+14:38:42 照合 OK 2 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0
+14:38:42 === tools/gate_today_started.py rc 0
+14:38:42 今日発売の番人 ?
+14:38:44 === tools/check_order.js rc 1
+14:39:00 === tools/gate_badge_render.js rc 0
+14:39:00 画面の番人 描画失敗0
+14:39:01 今日発売のまま残り: {'eplus': 1, 'other': 18, 'pia': 2}
