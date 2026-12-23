@@ -1,0 +1,18 @@
+10:38:49 開始
+10:55:10 === tools/corich_harvest.py --pages -1 --start-pages -1 --out tmp/x1223/day/corich/corich_harvest_full.j rc 0
+10:55:10 === tools/build_corich_entries.py tmp/x1223/day/corich/corich_harvest_full.json --out tmp/x1223/day/cori rc 0
+10:55:10 組み上がり 56件
+10:55:11 クリック計測 そのまま
+10:55:17 === tools/inject_corich.py tmp/x1223/day/corich/corich_built_full.json --apply --same-name-ok --report t rc 0
+10:55:17 既存カードに CoRich のボタン 0件
+10:55:20 === tools/compact_events.py --apply rc 0
+10:55:21 新しく入った 20件（id [71022]〜[71041]）・CRCRLF 0
+10:55:24 === tools/gate_fields.py rc 1
+10:55:26 === tools/check_order.js rc 1
+10:55:40 === tools/gate_badge_render.js rc 0
+10:55:40 番人 1：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 20 [71022, 71023, 71024, 71025, 71026, 71027, 71028, 71029, 71030, 71031, 71032, 71033, 71034, 71035, 71036, 71037, 71038, 71039, 71040, 71041]
+10:55:42 番人に出た 20件を外した：[(71022, 'HUNGER'), (71023, '喝采匡仇討噺'), (71024, 'バッカーノ！'), (71025, 'He wanna be a good tennis player.'), (71026, '「銃劇」'), (71027, 'ぷちフェス９'), (71028, '勝者と敗者'), (71029, 'INDEPENDENT in キビるフェス'), (71030, 'THOUSAND'), (71031, 'MANKAI STAGE『A3!』ACT3!'), (71032, 'セカンドハンズ'), (71033, 'パンセク♡'), (71034, '聖域'), (71035, 'JUMP'), (71036, '『HUNTER×HUNTER』THE STAGE 4 前編'), (71037, '四半時祭'), (71038, '学芸員 鎌目志万とダ・ヴィンチ・ノート'), (71039, '欲望という名の電車'), (71040, 'ハートの奥に火をつけて 眠る私をトキハナツ 昭和レディ・遙'), (71041, 'NARUTO-ナルト-')]
+10:55:44 === tools/gate_fields.py rc 1
+10:55:48 === tools/check_order.js rc 1
+10:56:07 === tools/gate_badge_render.js rc 0
+10:56:07 番人 2：gate_fields rc 1／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
