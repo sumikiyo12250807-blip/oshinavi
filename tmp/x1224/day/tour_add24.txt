@@ -1,0 +1,11 @@
+12/24 17:21:46 待つ：12/25 0:30
+12/24 20:05:20 待つ：12/25 0:30
+12/25 05:05:16 待つ：12/25 0:30
+12/25 05:08:49 === tools/add_eplus_tour_shows.py --apply --report tmp/x1224/day/tour_report24.txt rc 0
+12/25 05:08:49 === add_eplus_tour_shows (today=2026-12-25) 報告 43件・公演ページ 110 === / 足す 40件 123枠 / 足さない公演 4
+12/25 05:17:52 === tools/reconcile_eplus.py --ids 21,1614,8280,21294,22050,29670,33573,33858,37683,39348,3998 rc 1
+12/25 05:18:06 === tools/fix_eplus_fails.py tmp/x1224/day/tour_add24_rec.txt --apply rc 0
+12/25 05:18:08 === tools/fill_span_from_slots.py --apply rc 0
+12/25 05:18:11 === tools/compact_events.py --apply rc 0
+12/25 05:18:27 === tools/gate_badge_render.js rc 0
+12/25 05:18:27 画面の番人 描画失敗0
