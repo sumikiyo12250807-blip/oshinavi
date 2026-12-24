@@ -14,6 +14,7 @@ RES = re.compile(r'(?<!プ)リセール')
 
 def pref(ty, e):
     ms = re.findall(r'（([^（）\s]+?) [^（）]*公演', ty or '')
+    ms = [x for x in ms if not re.match(r'R?\d', x)]                 # 12/25 「R9年」は県ではない
     p = ms[-1] if ms else (e.get('prefecture') or '')
     return '・'.join(q[:-1] if q.endswith(('都', '府', '県')) and q != '京都' else q for q in p.split('・') if q)
 
