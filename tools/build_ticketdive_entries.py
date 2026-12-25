@@ -68,6 +68,8 @@ if __name__ == '__main__':
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 # 調べて確かめた会場の表（会場の公式サイトの住所で確かめたものだけ足す。出所をコメントに残す）
+# 入場券ではない投票ページ（12/25 すちこ「外して」）＝また入れない
+SKIP_URL = {'eiseitokaratea_requestaward2026form'}
 VENUE_PREF = {
 }
 
@@ -210,6 +212,8 @@ def ev_detail(ev):
 def build(ev, today, now=None, place_table=False):
     """1公演 → (エントリ, None) か (None, 理由)。now は JST の datetime（既定＝いま）。"""
     now = now or datetime.datetime.now(JST)
+    if ev.get('url') in SKIP_URL:
+        return None, '入場券ではない投票ページ'
     name = ev.get('name') or ''
     if ev.get('status') and ev.get('status') != 'release':
         return None, '公開されていない（status=%s）' % ev.get('status')
