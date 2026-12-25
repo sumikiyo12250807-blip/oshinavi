@@ -10,16 +10,21 @@ Bリーグは 672件中 23件のために、新しい 46試合が入らないま
 
 ## 守ること（合わなければ例外＝1件も入れない）
 - 報告がこの組み上がりのもの（報告の1行目にパスがある）
-- よけた数＝報告の「食い違い＋読めない＋取りこぼし」、残した数＝報告の「一致」
+- 鳴った行の数＝報告の「食い違い＋読めない＋取りこぼし」、残した数＝報告の「一致」（同じ1件が2行で鳴ることがある）
 - 番号でよける時は、名前も同じか確かめる
 """
 import io, json, re, sys
 
 
+def lines(rep):
+    """鳴った行（「🚨 tp1 …」「❌ id=1 …」「🚨生の突合（…） tp1 …」）→ (印, 番号, 残り)"""
+    return re.findall(r'^(🚨|❌)\S* (?:id=)?(\S+)[ \t]*(.*)$', rep, re.M)
+
+
 def pick(entries, rep):
     """報告の文 → よける番号の集合"""
     cut = set()
-    for mark, key, tail in re.findall(r'^(🚨|❌) (?:id=)?(\S+)[ \t]*(.*)$', rep, re.M):
+    for mark, key, tail in lines(rep):
         m = re.match(r'(?:tp)?(\d+)$', key)
         if not m:
             raise ValueError('報告の番号が読めない: %s %s' % (mark, key))
@@ -59,8 +64,10 @@ def rest(built, report, out):
     E = src['entries'] if isinstance(src, dict) else src
     cut = pick(E, rep)
     ok, ng = total(rep)
-    if len(cut) != ng or len(E) - len(cut) != ok:
-        raise ValueError('数が合わない: よける %d／報告 %d・残り %d／一致 %d' % (len(cut), ng, len(E) - len(cut), ok))
+    # 🆕12/26 同じ1件が「作り直し食い違い」と「生の突合」の2行で鳴る（チケットペイ 66112）＝行の数を報告の数と比べ、件数は一致の数で確かめる
+    n = len(lines(rep))
+    if n != ng or len(E) - len(cut) != ok:
+        raise ValueError('数が合わない: 鳴った行 %d／報告 %d・残り %d／一致 %d' % (n, ng, len(E) - len(cut), ok))
     keep = [e for i, e in enumerate(E) if i not in cut]
     if isinstance(src, dict):
         src['entries'] = keep
@@ -82,6 +89,7 @@ def _selftest():
     assert go(BL, '\n🚨 id=0 A対B\n    https://t/clubs/a/events/AAA\n❌ id=2 events/EEE 読めなかった: x', '一致 1 / 🚨食い違い 1 / ❌読めなかった 1') == (1, ['A対B', 'E対F'])
     TP = [('甲', 'https://p/?event_id=647'), ('乙', 'https://p/?event_id=64712')]
     assert go(TP, '\n🚨 tp64712 event_id=64712 乙', '一致 1 / 🚨作り直し食い違い 1 / 🚨生の突合 0 / ❌読めなかった 0') == (1, ['乙'])
+    assert go(TP, '\n🚨 tp64712 event_id=64712 乙\n\n🚨生の突合（組み立てを通さない） tp64712 event_id=64712 乙', '一致 1 / 🚨作り直し食い違い 1 / 🚨生の突合 1 / ❌読めなかった 0') == (1, ['乙'])
     for bad in (lambda: go(BL, '\n🚨 id=0 ちがう名前', '一致 2 / 🚨食い違い 1'),        # 番号がずれた
                 lambda: go(BL, '\n🚨 id=0 A対B', '一致 1 / 🚨食い違い 2'),              # 報告に書かれていない食い違い
                 lambda: go(BL, '', '')):                                              # 集計なし

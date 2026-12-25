@@ -124,7 +124,7 @@ def gates(tag, new_ids, vendor):
     bad = set()
     newset = set(new_ids)
     rc1, t1, _ = run(['tools/gate_fields.py'], '%s_gate_fields_%s.txt' % (vendor, tag), timeout=1800)
-    bad |= {int(i) for i in re.findall(r'\bid(\d+)\b', t1)} & newset
+    bad |= {int(i) for i in re.findall(r'\bid(\d+)\b', '\n'.join(x for x in t1.splitlines() if not re.match(r'\s*[MR] id\d+ ', x)))} & newset   # 🆕12/26 M（出演者の欄が公演名）・R（fes の札）は振り分けで直す知らせ＝外さない（楽天3件が落ちた）
     rcr = '-'
     if vendor == 'rakuten' and new_ids:
         rcr, tr, _ = run(['tools/reconcile_rakuten.py', '--ids', ','.join(map(str, new_ids))], 'rakuten_reconcile_%s.txt' % tag, timeout=3600)
