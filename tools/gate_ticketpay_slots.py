@@ -131,8 +131,14 @@ def raw_check(f, entry_date, slots, today):
     return out
 
 
+_PREF_IN_BRACKET = re.compile(r'（[^（）\d]+?\s+(?=(?:R\d+年\s*)?\d{1,2}/\d{1,2})')
+
+
 def key(t):
-    return (t.get('type'), t.get('date'), t.get('startDate'), bool(t.get('soldout')), bool(t.get('saleEnded')))
+    # 🆕2026-11-18 括弧の県は比べない＝チケットペイの売り場は県を書かないので組み立ては「（12/5 11:30公演）」、
+    #   登録はあとから fill_slot_pref／県の調べが「（東京 12/5 11:30公演）」と足す → 72件が食い違いに見えて振り分けが止まった
+    ty = _PREF_IN_BRACKET.sub('（', t.get('type') or '')
+    return (ty, t.get('date'), t.get('startDate'), bool(t.get('soldout')), bool(t.get('saleEnded')))
 
 
 LIST_MARK = {'完売': '完売', '受付終了': '受付終了'}

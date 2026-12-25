@@ -23,7 +23,7 @@ def snippet(page_kind):
             ":/linksynergy|ticket\\.rakuten/.test(h)?'rakuten'"
             ":/valuecommerce|expedia/.test(h)?'hotel'"
             ":/pia\\.jp|eplus\\.jp|l-tike|tiget|fany|zaiko|livepocket|yoshimoto|tv-asahi|ticket-web-shochiku"
-            "|ticketdive|ticketpay|bleague|tickebo|ticketrugby|kageki\\.hankyu|fujitvdirect|nodamap/.test(h)?'ticket':'';"
+            "|ticketdive|ticketpay|bleague|tickebo|ticketrugby|kageki\\.hankyu|fujitvdirect|nodamap|corich/.test(h)?'ticket':'';"
             "if(!k)return;var im=a.querySelector('img'),t=(a.textContent||'').trim()||(im&&im.alt)||'';"
             "gtag('event',k==='ticket'?'ticket_click':'affiliate_click',{link_kind:k,link_text:t.slice(0,60),"
             "page_kind:'" + page_kind + "',link_url:h.slice(0,200),transport_type:'beacon'});},true);</script>")

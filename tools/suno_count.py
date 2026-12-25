@@ -16,6 +16,17 @@ for f in glob.glob('C:/Users/user/Downloads/*.mp3'):
         used.append(d)
 n = len(used)
 left = LIMIT - n
+# 🆕12/19 Downloads の mp3 だけ数えると、あたしが Suno の道具（audio-download）で落とした分が入らない
+#   （「残り30」と出たが Suno の答えは残り16）＝Suno が返した credits_remaining を --left N で書き残し、それを正にする
+import sys, json
+ST = 'C:/Users/user/oshinavi/.claude/state/suno_left.json'
+if '--left' in sys.argv:
+    json.dump({'left': int(sys.argv[sys.argv.index('--left') + 1]), 'date': today.isoformat()}, io.open(ST, 'w', encoding='utf-8'))
+if os.path.exists(ST):
+    st = json.load(io.open(ST, encoding='utf-8'))
+    if st['date'] >= start.isoformat():
+        left = st['left']
+        n = LIMIT - left
 days = (nxt - today).days  # 今日から次に戻る日の前日まで
 pace = left / days if days else left
 if pace >= 2:
