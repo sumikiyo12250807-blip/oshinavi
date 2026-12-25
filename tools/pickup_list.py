@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""記事を「1本ずつ足して、受付が終わったら下ろす」形で並べる（2026-11-09 新設）。
+"""記事を「1本ずつ足して、公演が終わったら下ろす」形で並べる（2026-11-09 新設）。
+
+🆕2026-12-25 すちこ「コンサートとか公演が終わるまで載せててもよくない？ チケット発売終わりまでじゃなく」
+＝受付が終わっても、公演の最後の日までは載せる（11/8 の「受付が終わったら下ろす」は失効）。
+最後の日＝見る id のカードの date のいちばん遅い日。台帳の last_show に残す＝カードが先に消えても分かる。
 
 すちこ 11/8夜「記事を一日３本づつくらいたしていくの」「終わったらさげてよ」「記事の順番は発売日順にして」
 ＝週1の号の差し替えは失効。記事1本＝1ページ（pickup/a/<slug>.html・11/8号の組のページもそのまま1本として数える）。
@@ -8,7 +12,7 @@
 やること：
   1. 記事ごとに、見る id の枠のうち「まだ買える受付」を数える（売り切れの印・締切が過ぎた枠は数えない。
      締切が出ていない枠＝発売日と締切が同じ日の枠は、画面と同じく発売日の翌日まで）
-  2. 買える受付が0になった記事は一覧から下ろす（ページのファイルは消さない＝Xから来た人が404にならない）
+  2. 公演の最後の日が過ぎた記事は一覧から下ろす（ページのファイルは消さない＝Xから来た人が404にならない）
   3. index.html の記事欄＝新しい記事3本＋「記事の一覧」ボタン／pickup/index.html＝載っている記事の全部
      並び＝載せた日の新しい順・同じ日の中は発売日時の早い順（台帳の並び）
 
@@ -49,17 +53,22 @@ def status(arts, E, today):
     out = []
     for a in arts:
         best, n, missing = None, 0, []
+        show = a.get('last_show') or ''
+        seen = ''
         for w in a['watch']:
             e = by.get(w)
             if not e:
                 missing.append(w)
                 continue
+            seen = max(seen, e.get('date') or '')
             for t in e.get('tickets') or []:
                 u = alive_until(t, today, a.get('from'))
                 if u:
                     n += 1
                     best = max(best or u, u)
-        out.append(dict(a, live=n, until=best, missing=missing))
+        # カードが全部残っている時は今の日付が正（延期・短縮も映る）。1枚でも消えていたら台帳の日付とくらべて遅いほう
+        show = max(show, seen) if missing else (seen or show)
+        out.append(dict(a, live=n, until=best, missing=missing, last_show=show, on=bool(n) or show >= today))
     return out
 
 
@@ -117,13 +126,13 @@ def top_section(live):
     items = '\n'.join(item(a, a['href']) for a in live[:TOP_N])
     return f"""<section class="pickup" id="pickup">
   <style>
-    /* 11/9〜 記事は1本ずつ足して、受付が終わったら下ろす（tools/pickup_list.py が書く） */
+    /* 11/9〜 記事は1本ずつ足して、公演が終わったら下ろす（tools/pickup_list.py が書く） */
     .pickup a.pk-more {{ text-align: center; text-decoration: none; margin-top: 14px; }}
     .pickup a.pk-more::after {{ content: ' →'; }}
 {ITEM_CSS}
   </style>
   <span class="pk-label">📖 ピックアップ記事</span>
-  <p class="pk-sub">チケットが買えるうちだけ載せている記事よ（新しい順）</p>
+  <p class="pk-sub">公演が終わるまで載せている記事よ（新しい順）</p>
 {items}
   <a class="pk-more" href="pickup/index.html" target="_blank" rel="noopener">記事の一覧（{len(live)}本）</a>
 </section>"""
@@ -132,7 +141,7 @@ def top_section(live):
 def list_page(live):
     tpl = io.open('pickup/2026-11-08/index.html', encoding='utf-8').read()
     head = tpl[:tpl.index('<body>')]
-    desc = 'チケットが買えるうちだけ載せている OSHINAVI の記事の一覧（新しい順）'
+    desc = '公演が終わるまで載せている OSHINAVI の記事の一覧（新しい順）'
     head = re.sub(r'<title>.*?</title>', '<title>ピックアップ記事の一覧 - OSHINAVI</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + desc, head)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + desc, head)
@@ -154,7 +163,7 @@ def list_page(live):
 <article class="pickup" id="pickup">
   <span class="pk-label">📖 ピックアップ記事</span>
   <h1 class="pk-title">ピックアップ記事の一覧</h1>
-  <p class="pk-sub">チケットが買えるうちだけ載せている記事よ（新しい順）</p>
+  <p class="pk-sub">公演が終わるまで載せている記事よ（新しい順）</p>
   <style>
 {SEARCH_CSS}
   </style>
@@ -181,18 +190,22 @@ def main():
     st = status(arts, load_events(), today)
     # 載せた日の新しい順（同じ日の中は台帳の並び＝発売日時の早い順）
     order = sorted(range(len(st)), key=lambda k: (st[k]['added'], -k), reverse=True)
-    live = [st[k] for k in order if st[k]['live']]
-    down = [st[k] for k in order if not st[k]['live']]
+    live = [st[k] for k in order if st[k]['on']]
+    down = [st[k] for k in order if not st[k]['on']]
     for a in live:
-        print(f"載せる {a['added']} {a['name']}｜買える受付 {a['live']}・いちばん遅い締切 {a['until']}"
+        print(f"載せる {a['added']} {a['name']}｜買える受付 {a['live']}・いちばん遅い締切 {a['until']}・公演の最後の日 {a['last_show']}"
               + (f"｜⚠ 台帳の id が無い {a['missing']}" if a['missing'] else ''))
     for a in down:
-        print(f"下ろす {a['added']} {a['name']}｜買える受付 0" + (f"｜⚠ 台帳の id が無い {a['missing']}" if a['missing'] else ''))
+        print(f"下ろす {a['added']} {a['name']}｜公演の最後の日 {a['last_show'] or '不明'}" + (f"｜⚠ 台帳の id が無い {a['missing']}" if a['missing'] else ''))
     print(f'載せる {len(live)} / 下ろす {len(down)}')
     if not apply:
         return
     for k, a in enumerate(st):
-        if not a['live'] and not arts[k].get('down'):
+        if a['last_show']:
+            arts[k]['last_show'] = a['last_show']
+        if a['on']:
+            arts[k].pop('down', None)
+        elif not arts[k].get('down'):
             arts[k]['down'] = today
     io.open(REG, 'w', encoding='utf-8').write(json.dumps(R, ensure_ascii=False, indent=1))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
