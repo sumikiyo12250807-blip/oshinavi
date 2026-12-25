@@ -7,6 +7,11 @@ import io, os, subprocess, sys, time
 os.chdir('C:/Users/user/oshinavi')
 D = 'tmp/x1225/'
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
+# 🆕12/26 朝の便（morning_go26＝ぴあのヒールと振り分けの照合）と同時にぴあを読まない＝終わるまで待つ（最大5時間）
+import os as _o, time as _t
+_t0 = _t.time()
+while _o.path.exists('C:/Users/user/oshinavi/tmp/x1226/morning_go26.started') and not _o.path.exists('C:/Users/user/oshinavi/tmp/x1226/after_push26.done') and _t.time() - _t0 < 18000:
+    _t.sleep(30)
 L = io.open(D + 'night25_pia.txt', 'a', encoding='utf-8')
 
 
