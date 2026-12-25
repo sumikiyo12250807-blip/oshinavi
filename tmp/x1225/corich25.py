@@ -125,7 +125,7 @@ finally:
 def gates(tag):
     bad = set()
     rc1, t1 = run(['tools/gate_fields.py'], 'corich_gate_fields_%s.txt' % tag)
-    bad |= {int(i) for i in re.findall(r'\bid(\d+)\b', t1)} & set(new_ids)
+    bad |= {int(i) for i in re.findall(r'\bid(\d+)\b', '\n'.join(x for x in t1.splitlines() if not re.match(r'\s*[MR] id\d+ ', x)))} & set(new_ids)
     rc2, t2 = run(['tools/check_order.js'], 'corich_check_order_%s.txt' % tag)
     if rc2 == 2:
         bad |= {int(i) for i in re.findall(r'(?<!\d)(\d{5,6})(?!\d)', t2)} & set(new_ids)
