@@ -6,6 +6,7 @@
   python tools/pia_soldout_sweep.py --apply         # 売り切れの印を付ける
   python tools/pia_soldout_sweep.py --group 0|1|2   # 組を指定（既定＝今日の日付で自動・3日で一周）
   python tools/pia_soldout_sweep.py --ids 1,2       # id を指定
+  python tools/pia_soldout_sweep.py --asof 2026-12-24 --apply --resume  # 抜けた日の分を取り返す（その日に見るはずだった組・記録はその日の名前）
 
 ## なぜ要るか
 ぴあだけ、登録済みの枠が売り切れたかを定期的に見ていなかった（TIGET・livePocket・ZAIKO・FANY・楽天は毎朝全件）。
@@ -93,6 +94,13 @@ def update_ledger(E, today):
     return L
 
 
+def asof_day():
+    """どの日の分を見るか（既定＝今日。--asof で抜けた日）。枠が生きているかは、いつも今日で見る。"""
+    if '--asof' in sys.argv:
+        return datetime.date.fromisoformat(sys.argv[sys.argv.index('--asof') + 1])
+    return datetime.date.today()
+
+
 def due_today(e, live, grp, L=None):
     """🆕2026-10-11 ユーザー「3日前に発売のものをチェックするんだよ／そして、さらに3日後にまだチェックする」
     ＝枠の発売日から3日目・6日目・9日目…に見る（毎日回す）。発売日は今の startDate と控え帳（update_ledger）の両方から取る。
@@ -108,7 +116,7 @@ def due_today(e, live, grp, L=None):
             sds = {r['first']}
     if not sds:
         return e['id'] % 3 == grp
-    td = datetime.date.today()
+    td = asof_day()
     return any((td - datetime.date.fromisoformat(sd)).days > 0 and (td - datetime.date.fromisoformat(sd)).days % 3 == 0 for sd in sds)
 
 
@@ -134,7 +142,7 @@ def main():
         ids = [int(x) for x in sys.argv[sys.argv.index('--ids') + 1].split(',')]
         grp = 'ids'
     else:
-        grp = int(sys.argv[sys.argv.index('--group') + 1]) if '--group' in sys.argv else datetime.date.today().toordinal() % 3
+        grp = int(sys.argv[sys.argv.index('--group') + 1]) if '--group' in sys.argv else asof_day().toordinal() % 3
         ids = [e['id'] for e in E if e.get('genre') != 'new' and due_today(e, live_pia(e, today), grp, L)]
         # 🆕2026-11-04 抜き打ち 43052 TOMOKI plays SAKATA（tmp/x1104/spot/rootcause.md）＝ぴあの枠が**発売前だけ**のエントリは
         #   live_pia が空＝一度も照合されず、登録のあとでぴあが足した先行（poco 11/4・プリセール 11/6）が入らなかった（753件がこの形）。
@@ -146,7 +154,8 @@ def main():
             ids += pre
             print(f'発売前だけのエントリ {len(pre)}件も照合に入れる（3日で一周）', flush=True)
     # 🆕2026-10-11：途中経過を逐次書く・--resume で続きから（夜に回して2晩とも最後まで届かず、ログが空のまま何も残らなかった）
-    stp = f'tmp/pia_sweep_state_{today}.json'
+    logday = asof_day().isoformat()
+    stp = f'tmp/pia_sweep_state_{logday}.json'
     S = {'grp': str(grp), 'done': [], 'stale': [], 'missing': [], 'fetch_ng': []}
     if '--resume' in sys.argv and os.path.exists(stp):
         S0 = json.load(io.open(stp, encoding='utf-8'))
@@ -157,8 +166,8 @@ def main():
     fetch_ng = list(S['fetch_ng'])
     qc = list(S.get('qc', []))
     cast = [(i, list(n)) for i, n in S.get('cast', [])]
-    rep = io.open(f'logs/pia_sweep_{today}.md', 'w', encoding='utf-8')
-    rep.write(f'# ぴあの見直し {today}（組 {grp}・{len(ids)}件）\n\n## 途中経過\n')
+    rep = io.open(f'logs/pia_sweep_{logday}.md', 'w', encoding='utf-8')
+    rep.write(f'# ぴあの見直し {logday}' + ('' if logday == today else f'（{today} に取り返し）') + f'（組 {grp}・{len(ids)}件）\n\n## 途中経過\n')
     if S['done']:
         rep.write(f'- 続きから（済み {len(S["done"])}束）\n')
     rep.flush()
@@ -314,7 +323,7 @@ def main():
         rep.write(f'- id{i} 混雑ページ\n')
     for i, ty in unread:
         rep.write(f'- id{i} {ty}\n')
-    print(f'=== 照合 {len(ids)}件 / 売り切れの印 {len(marked)} / 売り切れ以外 {len(ended)} / 取りこぼし {len(missing)} / 読めず {len(fetch_ng) + len(unread)} → logs/pia_sweep_{today}.md ===')
+    print(f'=== 照合 {len(ids)}件 / 売り切れの印 {len(marked)} / 売り切れ以外 {len(ended)} / 取りこぼし {len(missing)} / 読めず {len(fetch_ng) + len(unread)} → logs/pia_sweep_{logday}.md ===')
     io.open('tmp/pia_sweep_missing_ids.txt', 'w', encoding='utf-8').write(','.join(str(i) for i in sorted({i for i, _ in missing})))
 
 
