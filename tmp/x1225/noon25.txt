@@ -1,0 +1,19 @@
+13:16:13 開始
+13:18:18 === tools/heal_eplus_started.py --apply rc 0
+13:18:19 今日発売のまま: {'pia': 64, 'eplus': 3, 'other': 18}
+13:21:51 === tools/heal_stale_deadlines.py --ids 1863,38744,38745,53685,57048,60355,60575,61451,61483,6 rc 0
+13:21:53 === tools/heal_stale_deadlines.py --apply --ids 1863,38744,38745,53685,57048,60355,60575,61451 rc 0
+13:21:53 today 止まった 6：['1863', '53685', '65958', '68455', '68860', '71919']
+13:21:56 === tools/heal_union_stale.py --ids-src --apply rc 0
+13:21:59 === tmp/heal_head_compare_1805.py rc 0
+13:21:59 HEAD比べ 枠が消えたエントリ 0件（全 20527件中）
+13:22:02 === tools/compact_events.py --apply rc 0
+13:23:53 === tools/reconcile_pia.py --ids 1863,38744,38745,53685,57048,60355,60575,61451,61483,61833,61 rc 0
+13:23:53 今日発売 照合 OK 59 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 5 / ❌FETCH 0 / ❌QC 0
+13:23:54 === tools/check_unknown_end.py rc 0
+13:23:55 今日発売のまま残り: {'eplus': 3, 'other': 18, 'pia': 8}
+13:23:56 === tools/gate_today_started.py rc 1
+13:23:56 今日発売の番人 今日 2026-12-25 13:23 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：5
+13:23:56 🚨 発売時刻を過ぎたのに締切の無い枠がある＝noon25_gate_today.txt を見て、売り場のページで直す（あたしが見る）
+13:24:11 === tools/gate_badge_render.js rc 0
+13:24:11 画面の番人 today 描画失敗0
