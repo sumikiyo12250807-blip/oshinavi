@@ -313,6 +313,19 @@ def pager_html(cur, npages, total):
     return " ｜ ".join(parts)
 
 
+def closed_already(t, today, now):
+    """今日が締切で、枠の名前の終わりの時刻（〜12/24 13:00）をもう過ぎた枠か（2026-12-25 id53339）。
+    売り切れの印・締切の無い「本日発売」・売り切れまで販売・締切不明の枠は対象にしない。"""
+    if t.get("soldout") or t.get("saleUntilSoldOut") or t.get("saleEndUnknown"):
+        return False
+    if today != now.date() or t.get("date") != today.isoformat():
+        return False
+    m = re.search(r"[〜～](?:R\d+年 ?)?(\d{1,2})/(\d{1,2}) (\d{1,2}):(\d{2})$", t.get("type") or "")
+    if not m or (int(m.group(1)), int(m.group(2))) != (today.month, today.day):
+        return False
+    return (int(m.group(3)), int(m.group(4))) <= (now.hour, now.minute)
+
+
 def build(today):
     # 更新スタンプ＝実際にビルドした日時。毎日2回のビルドで刻み、閲覧者に情報の鮮度を
     # 正直に見せる（ぴあは照合後も締切を動かすので「◯時時点」を明示するのが誠実・
@@ -321,6 +334,8 @@ def build(today):
     update_stamp = f"{today.year}年{today.month}月{today.day}日 {_n:%H:%M}"
 
     events = [e for e in extract_events_array("index.html") if e.get("verified") is True]
+    for e in events:
+        e["tickets"] = [t for t in (e.get("tickets") or []) if not closed_already(t, today, _n)]
 
     # 表示対象（次アクションあり=販売中or発売前）を次アクション日順に
     rows = []
