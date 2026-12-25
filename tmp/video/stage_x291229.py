@@ -126,7 +126,21 @@ if CFG.get('x29'):
         for _i in range(_nw):
             _xa, _xb = _gw * _i + 28, _gw * (_i + 1) - 28
             _ds2.rounded_rectangle((_xa, 106, _xb, PHv - 160), 12, fill=(222, 170, 96, 255), outline=(94, 60, 38, 255), width=7)
-            _ds2.line(((_xa + _xb) / 2, 106, (_xa + _xb) / 2, PHv - 160), fill=(94, 60, 38, 255), width=5)
+            _sc, _sb = (146, 92, 54, 255), PHv - 164       # 窓の影（ねこ・小鳥・ねこ…）
+            _cx = (_xa + _xb) / 2
+            if _i % 2 == 0:                               # すわったねこ（耳2つ・しっぽ）
+                _cx -= 4
+                _ds2.ellipse((_cx - 34, _sb - 92, _cx + 34, _sb + 40), fill=_sc)
+                _ds2.ellipse((_cx - 30, _sb - 136, _cx + 30, _sb - 80), fill=_sc)
+                _ds2.polygon([(_cx - 29, _sb - 112), (_cx - 25, _sb - 154), (_cx - 3, _sb - 130)], fill=_sc)
+                _ds2.polygon([(_cx + 29, _sb - 112), (_cx + 25, _sb - 154), (_cx + 3, _sb - 130)], fill=_sc)
+                _ds2.arc((_cx + 14, _sb - 70, _cx + 52, _sb + 20), 200, 80, fill=_sc, width=10)
+                _ds2.rectangle((_xa, _sb + 1, _xb, _sb + 5), fill=(94, 60, 38, 255)); _ds2.rectangle((_xa - 4, _sb + 6, _xb + 4, _sb + 46), fill=(20, 26, 58, 255))
+            else:                                         # 小鳥2羽
+                for _q, _r in ((-26, 0), (24, -34)):
+                    _bx, _by = _cx + _q, _sb - 60 + _r
+                    _ds2.ellipse((_bx - 19, _by - 11, _bx + 13, _by + 13), fill=_sc); _ds2.ellipse((_bx + 3, _by - 21, _bx + 21, _by - 3), fill=_sc)
+                    _ds2.polygon([(_bx + 19, _by - 15), (_bx + 29, _by - 11), (_bx + 19, _by - 8)], fill=_sc); _ds2.polygon([(_bx - 14, _by - 2), (_bx - 32, _by - 10), (_bx - 27, _by + 6)], fill=_sc)
         STRv = STRv.filter(ImageFilter.GaussianBlur(1.2))
 
     def _passV(a, b, q):
