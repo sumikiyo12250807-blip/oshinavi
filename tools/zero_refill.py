@@ -202,7 +202,7 @@ def do_heals(E, ids):
             continue
         with Lock():
             r = run(['tools/%s.py' % tool, '--ids', ','.join(map(str, g)), '--apply'])
-        log('%s %d枚：%s' % (host, len(g), (r.stdout.strip().splitlines() or ['出力なし'])[-1][:140])); out += g
+        log('%s %d枚：%s' % (host, len(g), ((r.stdout + r.stderr).strip().splitlines() or ['出力なし'])[-1][:140])); out += g
         for x in re.findall(r'❌[^\n]*', io.open('tmp/%s_report.txt' % tool, encoding='utf-8').read()):
             log('  ' + x + '（ページが作り直されていないか _siblings や番号の近くを見る）')
     return out
