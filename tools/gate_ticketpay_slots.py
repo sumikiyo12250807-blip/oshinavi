@@ -84,6 +84,8 @@ def raw_facts(t):
     #   <… class="info_sold_out_mini">完売</…> に出る（2026-11-12 試運転で番人のほうが見落とした）
     segs = re.split(r'(?=<h2>)', tb.group(1))[1:] if tb else []
     f['n_types'] = len(segs)
+    # 🆕2026-12-26 席種の行の「※完売」（券種の選択欄が出ない受付前のページでも付く＝66075）
+    f['n_seats_sold'] = len(re.findall(r'<span class="soldout">\s*※?\s*(?:完売|売切|売り切れ)', t))
     # 券種の説明（class="input_ex"）は主催者の自由文＝「完売次第終了」を拾わないよう外して読む
     f['n_types_sold'] = sum(1 for x in segs if re.search(r'完売(?!次第)|売切|売り切れ',
                                                      visible(re.sub(r'<p class="input_ex[^"]*">.*?</p>', ' ', x, flags=re.S))))
@@ -102,7 +104,10 @@ def raw_check(f, entry_date, slots, today):
         out.append('ページは「完売」なのに soldout でない枠がある')
     if f['mark'] == '受付終了' and len(ended) != len(slots):
         out.append('ページは「受付終了」なのに saleEnded でない枠がある')
-    if f['mark'] == '受付前' and len(pre) != len(slots):
+    # 受付前で全部の席に完売＝売り切れと言い切れない（発売前のままにする＝組み立てと同じ決まり）
+    if f.get('n_seats_sold', 0) > len(sold) and not (f['mark'] == '受付前' and not sold and f['n_seats_sold'] == len(slots)):
+        out.append('席種の「※完売」%d個 ＞ soldout の枠 %d個' % (f['n_seats_sold'], len(sold)))
+    if f['mark'] == '受付前' and len(pre) + len(sold) != len(slots):
         out.append('ページは「受付前」なのに発売日の無い枠・印の付いた枠がある')
     if f['mark'] == '受付期間中' and pre:
         out.append('ページは「受付期間中」なのに発売前の枠がある')
@@ -185,7 +190,7 @@ def _selftest():
             '</div><div class="reservation">')
     f = raw_facts(page)
     assert f == {'mark': '受付期間中', 'show_last': '2026-12-03', 'sale_start': '2026-10-27', 'sale_end': '2026-11-30',
-                 'n_types': 2, 'n_types_sold': 1}, f
+                 'n_types': 2, 'n_seats_sold': 0, 'n_types_sold': 1}, f
     ok = [{'type': 'A（12/3公演）〜11/30 23:59', 'date': '2026-11-30'},
           {'type': 'B（12/3公演）〜11/30 23:59', 'date': '2026-11-30', 'soldout': True}]
     assert raw_check(f, '2026-12-03', ok, '2026-11-12') == []

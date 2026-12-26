@@ -272,6 +272,10 @@ def build(ev, today, unknown=None):
                 skipped.append((u['name'], '読めない札：%s' % u.get('raw_status')))
                 continue
             state = u['sub']
+        # 🆕2026-12-26 受付前でも一部の席だけ先に「※完売」が付く（66075 花より熱波6 スーパーシート＝先行で売り切れ）＝発売前の枠にしない
+        #   ただし全部の席に完売が付いた受付前（65816・65804＝「1/17 販売開始」なのに唯一の席が※完売）は、売り切れと言い切れない＝発売前のまま
+        if state == 'unopened' and u['sub'] == 'soldout' and any(x['sub'] != 'soldout' for x in units):
+            state = 'soldout'
         if state == 'unopened':
             if not st:
                 skipped.append((u['name'], '発売前なのに開始日時が読めない＝日付を作らない'))
@@ -437,6 +441,13 @@ def _selftest():
                     period={'start': ['2026-11-07', '12:00'], 'end': ['2026-12-09', '20:59']}), today)
     assert e['dateLabel'] == '2026年11月18日(水)〜2026年12月9日(水)' and e['date'] == '2026-12-09', e
     assert e['tickets'][0]['type'] == 'チケット（東京 11/18〜12/9）〜12/9 20:59', e['tickets'][0]
+    # ⑰ 受付前のページで一部の席だけ完売
+    e, _ = build(ev(mark='受付前', seats=[{'name': 'SS席', 'status': '9,000円 ※完売', 'price': 9000, 'soldout': True},
+                           {'name': 'S席', 'status': '5,500円', 'price': 5500, 'soldout': False}]), today)
+    assert [bool(x.get('soldout')) for x in e['tickets']] == [True, False], e['tickets']
+    assert 'startDate' not in e['tickets'][0] and e['tickets'][1].get('startDate'), e['tickets']
+    e, _ = build(ev(mark='受付前', seats=[{'name': '指定席', 'status': '3,000円 ※完売', 'price': 3000, 'soldout': True}]), today)
+    assert not e['tickets'][0].get('soldout') and e['tickets'][0].get('startDate'), e['tickets']
     print('selftest OK（一覧の札・期間切れは販売終了・席種の値段行・開催期間／1枠/券種・券種の完売・受付前の締切・R9年・開始なしは作らない・完売/受付終了・読めない札・'
           '締切を公演日で締める・終演/出す側/セミナー・抽選・未定・県なし・レジャー）')
     return 0
