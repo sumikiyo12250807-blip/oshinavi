@@ -117,6 +117,8 @@ def expected(summ, evd, stock, now):
     tm = summ.get('eventStartTime')
     tm = '' if tm in (None, '$undefined') else '%d:%s' % (int(tm.split(':')[0]), tm.split(':')[1])
     end = jst(summ.get('saleEndAt'))
+    if end is not None and end.date().isoformat() == day and end.hour < 6 and not re.match(r'\d{1,2}:\d\d', str(tm or '')):
+        end = None   # 2026-12-26 時間未定＝仮の締切は使わない（ビルダーと同じ決まり）
     if end is None or end.date().isoformat() > day:
         end_date, end_txt = day, mdd(day)
     else:

@@ -146,6 +146,8 @@ def build(ev, today, now, notes=None):
         return None, '駐車券（試合の券ではない）'
 
     end = BH.utc_to_jst(d.get('saleEndAt'))
+    if end is not None and not stime and end.date().isoformat() == date and end.hour < 6:
+        end = None   # 2026-12-26 時間未定＝0:00 から数えた仮の締切（〜4/2 2:00）＝時刻が決まるまで〜試合日
     scheds = d.get('salesSchedules') or []
     guest = [BH.utc_to_jst(x.get('saleStartAt')) for x in scheds if undef(x.get('condition'))]
     if any(g is None for g in guest):
