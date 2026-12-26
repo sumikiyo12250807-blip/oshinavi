@@ -147,6 +147,20 @@ def arg_ids():
     return [int(x) for x in raw.replace(' ', '').split(',') if x]
 
 
+def keep_past_start(old, new, today):
+    """🆕2026-12-27 ぴあのページは終わった公演を出さない＝作り直すと会期の始まりが後ろへ縮む（57594 BUCK∞TICK・60310 Number_i）。
+    今の会期が「A〜B」で A がもう過ぎていて、作り直しの始まりが A より後なら、始まりは A のまま残す（公演日は事実の会期）"""
+    ds = lambda s: ['%s-%02d-%02d' % (y, int(m), int(d)) for y, m, d in re.findall(r'(\d{4})年(\d+)月(\d+)日', s or '')]
+    a, b = ds(old), ds(new)
+    if len(a) < 2 or not b or not (a[0] < today and a[0] < b[0]):
+        return new
+    if a[1] == b[-1]:
+        return old
+    head = re.match(r'^[^〜\s]*', old).group(0)
+    tail = re.search(r'(\d{4}年\d+月\d+日(?:\([^)]*\))?)(?!.*\d{4}年\d+月\d+日)', new).group(1)
+    return head + '〜' + tail + re.sub(r'^\S*', '', old, count=1)
+
+
 def main():
     h = open('index.html', encoding='utf-8').read()
     m, EVENTS = load_events(h)
@@ -258,6 +272,7 @@ def main():
             #   複数ページのツアーは tools/fill_span_from_slots.py（prepush）と gate_fields P で守る
             if o.get('nurl') == 1 and o.get('date') and o.get('dateLabel') and not keep \
                     and not [t for t in e['tickets'] if (t.get('url') or '') and 'pia.jp' not in (t.get('url') or '')]:
+                o['dateLabel'] = keep_past_start(e.get('dateLabel'), o['dateLabel'], today)
                 _dp = lambda s: re.match(r'^[^\s（]*', s or '').group(0)
                 if o['date'] != e.get('date') or _dp(o['dateLabel']) != _dp(e.get('dateLabel')):
                     print(f"  📅 id={e['id']} カードの日付: {e.get('date')} ｜ {e.get('dateLabel')} → {o['date']} ｜ {o['dateLabel']}")
