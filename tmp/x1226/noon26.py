@@ -49,7 +49,7 @@ def left_today():
     by = collections.defaultdict(set)
     for e in E:
         for t in e.get('tickets') or []:
-            if t.get('startDate') == T and re.search(r'\d{1,2}:\d{2}発売$', t.get('type') or ''):
+            if not t.get('soldout') and t.get('startDate') == T and re.search(r'\d{1,2}:\d{2}発売$', t.get('type') or ''):
                 u = t.get('url') or ' '.join(x or '' for x in (e.get('links') or {}).values())
                 v = 'pia' if 'pia.jp' in u else 'eplus' if 'eplus.jp' in u else 'other'
                 by[v].add(e['id'])
@@ -100,6 +100,15 @@ finally:
 t = run(['tools/reconcile_pia.py', '--ids', ids], 'noon26_rec.txt')
 m = re.search(r'集計: (.+?) ===', t)
 W('今日発売 照合 %s' % (m.group(1) if m else '?'))
+# 🆕12/26 発売日に売り切れた枠はぴあが締切を出さない＝締切なしのまま何週間も残っていた（11月の発売から55枚）→ その場で売り切れの印
+rest = sorted(left_today().get('pia', set()))
+if rest:
+    lock('noon26_soldout')
+    try:
+        run(['tools/mark_soldout.py', '--ids', ','.join(map(str, rest)), '--apply'], 'noon26_soldout.txt')
+        run(['tools/compact_events.py', '--apply'], 'noon26_soldout_compact.txt')
+    finally:
+        unlock()
 run(['tools/check_unknown_end.py'], 'noon26_unknown_end.txt')
 lf = left_today()
 W('今日発売のまま残り: %s' % {k: len(v) for k, v in lf.items()})

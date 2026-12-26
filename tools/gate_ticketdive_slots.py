@@ -147,13 +147,15 @@ def window_key(w):
             w['end_date'], w['start_date'])
 
 
-def check_entry(e, ed, today, now):
+def check_entry(e, ed, today, now, part=False):
     """1カード（登録か組み上がり）と公演ページを突き合わせる → (食い違いのリスト, 分からない受付のリスト)。"""
     ng = []
     reg = [t for t in e.get('tickets') or [] if 'ticketdive.com' in (t.get('url') or '')]
     rk = []
     for t in reg:
         k = badge_key(t)
+        if t.get('saleEnded') or ((t.get('date') or '') < today and not t.get('soldout')):   # 締切が過ぎた枠は画面に出ない・ページ側も数えない
+            continue   # 🆕12/26 売り場が受付を閉じた枠＝「販売終了」の印で残している
         if k is None:
             ng.append('バッジの文字が読めない: %s' % t.get('type'))
         else:
@@ -170,10 +172,10 @@ def check_entry(e, ed, today, now):
     if len(rk) != len(set(rk)):
         ng.append('同じ枠が2つ以上ある')
     fut = sorted({st.date().isoformat() for _, st, _, _ in stages if st.date().isoformat() >= today})
-    if fut and e.get('date') != fut[-1]:
+    if fut and (e.get('date') or '') < fut[-1] or fut and not part and e.get('date') != fut[-1]:
         ng.append('カードの日付 %s ≠ 最後の公演日 %s' % (e.get('date'), fut[-1]))
     for _, st, venue, addr in stages:
-        if st.date().isoformat() >= today and venue and venue not in (e.get('venue') or ''):
+        if st.date().isoformat() >= today and venue and venue.strip() not in (e.get('venue') or ''):
             ng.append('会場「%s」がカードに無い' % venue)
         ap = [p for p in PREFS if p + ('' if p == '北海道' else ('都' if p == '東京' else '府' if p in ('大阪', '京都') else '県')) in addr]
         if st.date().isoformat() >= today and len(ap) == 1 and ap[0] not in (e.get('prefecture') or ''):
@@ -181,7 +183,7 @@ def check_entry(e, ed, today, now):
     ev = ed.get('event') or {}
     # 🆕12/9 「#ﾆｷﾌﾟﾚ」と「#ニキプレ」の全角半角だけの違いは同じ名前（NFKC・空白を無視）
     _nk = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))
-    if ev.get('name') and _nk(ev['name']) != _nk(e.get('name')):
+    if not part and ev.get('name') and _nk(ev['name']) != _nk(e.get('name')):
         ng.append('公演名が違う: 登録「%s」／ページ「%s」' % (e.get('name'), ev['name']))
     # 🆕2026-12-26 抜き打ち 58853＝カードを作ったあとに売り場で出演者が14組足されたのに、名前を見比べていなかった
     have = _nk(e.get('artist'))
@@ -194,6 +196,15 @@ def check_entry(e, ed, today, now):
     if miss:
         ng.append('出演者がカードに無い: %s' % '／'.join(miss))
     return ng, unknown
+
+
+def part_entry(e, key):
+    """🆕12/26 部ごとにページが分かれたカード（_parts＝URL→部）を、1ページぶんのカードに切り出す（枠の頭の【1部】を外す）。"""
+    url = 'https://ticketdive.com/event/' + key
+    p = '【%s】' % (e.get('_parts') or {}).get(url, '')
+    ts = [dict(t, type=(t.get('type') or '')[len(p):] if (t.get('type') or '').startswith(p) else t.get('type'))
+          for t in e.get('tickets') or [] if (t.get('url') or '').endswith('/event/' + key)]
+    return dict(e, tickets=ts)
 
 
 def load_page(url_key, sleep):
@@ -250,6 +261,10 @@ def _selftest():
     ed3['stages'][0]['artists'] = [{'name': 'あ'}, {'name': 'い'}]
     assert check_entry(dict(good, artist='あ'), ed3, today, now)[0] == ['出演者がカードに無い: い']
     assert not check_entry(dict(good, artist='い／あ'), ed3, today, now)[0]
+    pe = dict(good, name='テスト（部まとめ）', _parts={'https://ticketdive.com/event/x': '1部', 'https://ticketdive.com/event/y': '2部'},
+              tickets=[dict(t, type='【1部】' + t['type']) for t in good['tickets']] + [{'type': '【2部】別', 'date': '2026-12-03', 'url': 'https://ticketdive.com/event/y'}])
+    assert not check_entry(part_entry(pe, 'x'), ed, today, now, part=True)[0]
+    assert check_entry(part_entry(dict(pe, tickets=pe['tickets'][1:]), 'x'), ed, today, now, part=True)[0], '部ごとのカードで枠が足りない'
     assert badge_key({'type': '先行（R9年 1/5公演）〜12/20 23:59', 'date': '2026-12-20'})[1] == '1/5'
     assert BADGE_RE.match('先行（R9年 1/5公演）〜12/20 23:59').group('pref') is None
     assert BADGE_RE.match('先行（大阪 R9年 1/5公演）〜12/20 23:59').group('pref') == '大阪'
@@ -283,15 +298,24 @@ def main():
     for e, key in targets:
         urls = sorted({u for t in (e.get('tickets') or []) + [{'url': (e.get('links') or {}).get('ticketdive')}]
                        for u in re.findall(r'ticketdive\.com/event/([A-Za-z0-9_\-.%]+)', t.get('url') or '')})
-        if len(urls) != 1:
+        parts = e.get('_parts') or {}
+        multi = len(urls) > 1 and all('https://ticketdive.com/event/' + u in parts for u in urls)
+        if len(urls) != 1 and not multi:
             ng.append((e, key, ['TicketDive の公演ページが %d 個（1公演1カードのはず）: %s' % (len(urls), urls)]))
             continue
-        try:
-            ed = load_page(urls[0], a.sleep)
-        except Exception as ex:
-            err.append((e, key, urls[0], str(ex)[:80]))
+        msgs, unk, bad = [], [], False
+        for u in urls:
+            try:
+                ed = load_page(u, a.sleep)
+            except Exception as ex:
+                err.append((e, key, u, str(ex)[:80]))
+                bad = True
+                continue
+            m1, u1 = check_entry(part_entry(e, u) if multi else e, ed, a.today, now, part=multi)
+            msgs += m1
+            unk += u1
+        if bad and not msgs:
             continue
-        msgs, unk = check_entry(e, ed, a.today, now)
         if unk:
             unk_all.append((e, key, unk))
         if msgs:
