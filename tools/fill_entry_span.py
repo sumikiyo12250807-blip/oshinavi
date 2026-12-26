@@ -86,6 +86,9 @@ def plan(e, sp):
     mt = re.match(r'^全国ツアー（(.*)）$', v)
     have = [x for x in (mt.group(1).split('／') if mt else ([v] if v else [])) if x]
     hk = {_vkey(x) for x in have}
+    # 🆕2026-12-27 配信の窓口は会場ではない＝会場のあるカードに足さない（60361 が「全国ツアー（パシフィコ横浜／PIA LIVE STREAM）」になった）
+    if have:
+        venues = [x for x in venues if _vkey(x) != 'PIALIVESTREAM']
     add = [x for x in venues if _vkey(x) not in hk and not any(_vkey(x) in k or k in _vkey(x) for k in hk if k)]
     if add:
         allv = have + add

@@ -28,9 +28,9 @@ if '--check' in sys.argv:
     print('ある' if os.path.exists(chain) else '無い', chain)
     sys.exit(0 if os.path.exists(chain) else 1)
 os.makedirs(T, exist_ok=True)
-BASES = ['night_%s' % '{}', 'push_pm', 'night_collect', 'night_onsale', 'overnight_%s' % '{}', 'night_fany', 'pref', 'night_chain', 'night_more', 'ov_night', 'corich', 'night_extra']
+BASES = ['night_%s' % '{}', 'push_pm', 'night_collect', 'night_onsale', 'overnight_%s' % '{}', 'night_fany', 'pref', 'night_chain', 'night_more', 'ov_night', 'corich', 'night_extra', 'zero_night']
 M = {'night_%s.py' % Y0.strftime('%m%d'): 'night_%s.py' % t, 'overnight_%s.py' % y: 'overnight_%s.py' % t}
-for k in ('push_pm', 'night_collect', 'night_onsale', 'night_fany', 'night_chain', 'night_more', 'ov_night', 'corich', 'night_extra'):
+for k in ('push_pm', 'night_collect', 'night_onsale', 'night_fany', 'night_chain', 'night_more', 'ov_night', 'corich', 'night_extra', 'zero_night'):
     M['%s%s.py' % (k, yd)] = '%s%s.py' % (k, td)
 M['pref%sn.py' % yd] = 'pref%sn.py' % td
 # night_word の番号（前の晩の番号 N → 今夜 N+1・前の晩の state は tmp/x<昨日>/night_wordN/）
@@ -63,7 +63,7 @@ for a, b in M.items():
     s = s.replace('fany_%sn' % y, 'fany_%sn' % t).replace("'--from', '%s'" % T0.isoformat(), "'--from', '%s'" % N0.isoformat())
     for pre in ('fany_built', 'fany_inject_dry', 'fany_inject_apply', 'night_fany'):
         s = s.replace('%s%s3' % (pre, yd[-1]), '%s%s3' % (pre, td[-1]))
-    for k in ('night_collect', 'night_onsale', 'night_fany', 'night_chain', 'night_more', 'ov_night', 'corich', 'pref', 'push_pm', 'night_extra'):
+    for k in ('night_collect', 'night_onsale', 'night_fany', 'night_chain', 'night_more', 'ov_night', 'corich', 'pref', 'push_pm', 'night_extra', 'zero_night'):
         s = s.replace(k + yd, k + td)
     s = s.replace('night_%s' % y, 'night_%s' % t).replace('overnight_%s' % y, 'overnight_%s' % t)
     for k in ('wait_noon', 'night', 'msg_night'):

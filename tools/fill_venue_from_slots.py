@@ -168,7 +168,10 @@ def main():
         OK = set()
     if '--ids' in sys.argv:
         ids = {int(x) for x in sys.argv[sys.argv.index('--ids') + 1].split(',')}
-        tg = [e for e in E if e['id'] in ids]
+        # 🚨2026-12-27 番号で指定した時も「会場が1つのカード（is_O）」だけ書き替える。前は全国ツアーのカードまで、
+        #   受付の url を読めた会場だけで丸ごと書き直し、前からあった会場を消した（25269 Chevon 11会場→2・51637 8→4）。
+        #   会場が2つ以上のカードに足すのは下の V か fill_entry_span --ids（足すだけ）
+        tg = [e for e in E if e['id'] in ids and is_O(e)]
     else:
         tg = [e for e in E if e.get('genre') != 'new' and is_O(e) and str(e['id']) not in OK]
     fix, single, cannot = {}, [], []

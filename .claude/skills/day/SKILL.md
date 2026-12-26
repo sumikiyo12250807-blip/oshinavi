@@ -201,6 +201,9 @@ description: OSHINAVIの1日の運転表。ユーザーの「おはよう」で�
    - 終了コード **2＝要対応**（公演まで31日より先なのに枠0）／1＝30日以内のみ／0＝健全
    - 出たら `node tools/check_zero_badge.js --ids` で id を取り、`reconcile_pia.py --ids` で照合 →
      **ぴあに買える枠があれば `build_pia_entries` で取り直す**／無ければ削除ゲートへ
+   - 🆕🚨（2026-12-27）番号を出して終わりにしない＝**`python -X utf8 tools/zero_refill.py --third`**（ぴあ・e+・チケットボードほかを取り直して入れる）。毎晩の鎖の `zero_night` の段が回す。
+     朝は `tmp/x<MMDD>/zero_night<DD>.txt` の 🚨 と、`tmp/zero_refill.txt` の「楽天 受付あり（手で足す）」を見て手で片づける。
+     12/27 に735枚を見たら **400枚を超える**カードで、先行のあとの次の受付が載っていなかった
    - 🚨**この型は他のどの道具でも拾えない**＝ヒールは startDate==date だけ、reconcile --new は新着だけ、
      check_expired は全枠死亡の子だけ。2026-08-20 に**54件**が埋もれているのが見つかった（ユーザーが画面で発見）
 

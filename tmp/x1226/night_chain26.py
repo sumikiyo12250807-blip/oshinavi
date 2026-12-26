@@ -16,7 +16,7 @@ D = 'tmp/x1226/'
 # 🆕12/26 20:5x tour_add17 は昨夜済み＝待ちを外した。昼に止められた残り left18（e+ 公演の抜け・ぴあの見直し 組・全体の隠れ枠ヒール）を night_1226 の直後に
 # 🆕12/26 21:xx 待っている間に鎖も tour_add23 もメモリ不足で止められた（2本並び）＝tour_add23 を鎖の1段に入れて1本にした
 # （旧）12/26 20:4x 今夜は tour_add23（tmp/x1226/day・0:30 から e+ 公演の抜け17件）がある＝e+ を使う段（集め以降）の前で、そのおわりを待つ（503・最大3時間）
-L = [(D, 'night_1226.py', []), (D, 'after_tour_go.py', []), (D, 'night_more26.py', []), (D, 'night_extra26.py', ['rakuten']),
+L = [(D, 'night_1226.py', []), (D, 'after_tour_go.py', []), (D, 'night_more26.py', []), (D, 'night_extra26.py', ['rakuten']), (D, 'zero_night26.py', []),
      (D, 'night_collect26.py', []), (D, 'night_onsale26.py', []), (D, 'overnight_1226.py', []),
      (D, 'night_fany26.py', []), (D, 'pref26n.py', []), (D, 'night_extra26.py', ['kokuchpro']), (D, 'rest26.py', [])]
 import datetime as _dt
