@@ -444,7 +444,7 @@ def _build_one_raw(p, today, genre_map, unknown):
         # 🆕2026-10-28 出演者が無い時の代わりの p['name'] は一覧の「・・・」で切れていることがある（42539 神速ティッド寄席＝gate_fields D）→ 切れていない公演名で代える
         'artist': (lambda a: name if re.search(r'(・・・|…)$', a or '') and name else a)(artist_of(p)),
         'name': name,
-        'date': d,
+        'date': max(d, dend or d),   # 🆕12/26 期間もの（1/1〜1/31 のパス）が初日で消えないように最後の日
         'dateLabel': label,
         'venue': venue,
         'prefecture': pref,

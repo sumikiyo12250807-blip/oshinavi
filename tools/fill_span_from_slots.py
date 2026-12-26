@@ -42,8 +42,7 @@ def plan(e, today):
     anchored = False
     spans = []
     for t in e.get('tickets') or []:
-        if not (t.get('soldout') or t.get('saleUntilSoldOut') or (t.get('date') or '') >= today):
-            continue
+        # 🆕12/26 締切の過ぎた枠も、公演がこれからなら見る（44191 土岐麻子＝3/30・4/6 の先行の締切が過ぎて会期が 1/24 のまま）
         sp = GF.slot_span(t, lo, hi)   # 🆕11/5 年の書いていない括弧は 1年後で会期に入るならそちら（TIGET 45783 ほか）
         if not sp or sp[1] < today or sp[0] > sp[1]:
             continue
@@ -52,7 +51,8 @@ def plan(e, today):
             anchored = True   # 会期と重なる枠がある＝今の会期は枠に裏付けがある
         nlo, nhi = min(nlo, sp[0]), max(nhi, sp[1])
     if (nlo, nhi) == (lo, hi):
-        return None
+        # 🆕12/26 会期の表示は合っているのにカードの日付（date）だけ短い＝千秋楽の前に消える（FANY の「1/1〜1/31」のパス・展示）
+        return {'date': (e.get('date'), hi)} if hi >= today and hi > (e.get('date') or '') and spans else None
     if not anchored and hi >= today:
         # （会期がもう終わっている＝元の公演が済んで、あとから足された公演だけ残っている型は伸ばしてよい＝650 木村至信 8/29 → 11/28）
         # 🆕2026-11-05 42719＝枠は 12/12・会期と date は 12/19＝会期の側が違う。伸ばすと嘘が増える＝触らず報告
@@ -86,8 +86,7 @@ def main():
             continue
         if str(e['id']) in span_ok:
             continue
-        if (e.get('date') or '') < today:
-            continue
+        # 🆕12/26 カードの日付が過ぎた分も見る（39877 筋肉少女帯＝12/20 のカードに 2/18 の公演が足されたのに、ここで飛ばして直らなかった）
         p = plan(e, today)
         if p:
             fixes[e['id']] = (e, p)
@@ -136,6 +135,15 @@ def _selftest():
     e3 = {'id': 2, 'date': '2026-12-01', 'dateLabel': '2026年12月1日(火) 東京 X',
           'tickets': [{'type': '先行（東京 11/1公演）〜10/20 23:59', 'date': '2026-10-20'}]}
     assert plan(e3, today) is None
+    e6 = {'id': 39877, 'date': '2026-11-01', 'dateLabel': '2026年11月1日(日) 東京 LIQUIDROOM',
+          'tickets': [{'type': '先着一般発売（東京 R9年 2/18公演）12/19 10:00発売', 'date': '2027-02-14'}]}
+    assert plan(e6, today)['date'][1] == '2027-02-18' and plan(e6, today)['dateLabel'][1].startswith('2026年11月1日(日)〜2027年2月18日(木)'), plan(e6, today)
+    e7 = {'id': 44191, 'date': '2027-01-24', 'dateLabel': '2027年1月24日(日) 東京・大阪',
+          'tickets': [{'type': '先行（東京 R9年 1/24公演）〜11/8 23:59', 'date': '2026-11-08'}, {'type': '先行（東京 R9年 4/6公演）〜11/1 23:59', 'date': '2026-11-01'}]}
+    assert plan(e7, today)['date'][1] == '2027-04-06'
+    e8 = {'id': 59322, 'date': '2027-01-01', 'dateLabel': '2027年1月1日(金)〜2027年1月31日(日)',
+          'tickets': [{'type': '一般発売（大阪 R9年 1/1〜R9年 1/31公演）〜R9年 1/28 23:59', 'date': '2027-01-28'}]}
+    assert plan(e8, today) == {'date': ('2027-01-01', '2027-01-31')}, plan(e8, today)
     # 🆕年の書いていない括弧（TIGET 45783＝2027-12-30 の公演）＝伸ばさない
     e4 = {'id': 45783, 'date': '2027-12-30', 'dateLabel': '2027年12月30日(木) 大阪',
           'tickets': [{'type': '●前売りチケット（3,000円）（大阪 12/30公演）〜12/15 23:59', 'date': '2026-12-15'}]}
