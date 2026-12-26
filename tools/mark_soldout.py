@@ -58,7 +58,8 @@ def is_pia_ticket(t):
     url が空の枠は links.pia 由来＝ぴあとみなす（従来どおり）。
     """
     u = t.get("url") or ""
-    return not OTHER_VENDOR.search(u)
+    # 🆕2026-12-26 62104＝吉本（ticket.fany.lol）が OTHER_VENDOR に無く、ぴあの売り切れで吉本の枠に印を付けた → ぴあか空だけ
+    return not u or "pia.jp" in u
 
 
 def pia_rows(url):

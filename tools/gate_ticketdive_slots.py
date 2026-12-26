@@ -183,6 +183,16 @@ def check_entry(e, ed, today, now):
     _nk = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))
     if ev.get('name') and _nk(ev['name']) != _nk(e.get('name')):
         ng.append('公演名が違う: 登録「%s」／ページ「%s」' % (e.get('name'), ev['name']))
+    # 🆕2026-12-26 抜き打ち 58853＝カードを作ったあとに売り場で出演者が14組足されたのに、名前を見比べていなかった
+    have = _nk(e.get('artist'))
+    miss = []
+    for s in ed.get('stages') or []:
+        for x in s.get('artists') or []:
+            n = (x.get('name') or '').strip()
+            if n and _nk(n) not in have and n not in miss:
+                miss.append(n)
+    if miss:
+        ng.append('出演者がカードに無い: %s' % '／'.join(miss))
     return ng, unknown
 
 
@@ -236,6 +246,10 @@ def _selftest():
     ed2['ticketInfoList'][0]['ticketTypes'][0]['status'] = 'closed'
     ng2, unk2 = check_entry(dict(good, tickets=good['tickets'][1:]), ed2, today, now)
     assert not ng2 and len(unk2) == 1, (ng2, unk2)
+    ed3 = json.loads(json.dumps(ed))
+    ed3['stages'][0]['artists'] = [{'name': 'あ'}, {'name': 'い'}]
+    assert check_entry(dict(good, artist='あ'), ed3, today, now)[0] == ['出演者がカードに無い: い']
+    assert not check_entry(dict(good, artist='い／あ'), ed3, today, now)[0]
     assert badge_key({'type': '先行（R9年 1/5公演）〜12/20 23:59', 'date': '2026-12-20'})[1] == '1/5'
     assert BADGE_RE.match('先行（R9年 1/5公演）〜12/20 23:59').group('pref') is None
     assert BADGE_RE.match('先行（大阪 R9年 1/5公演）〜12/20 23:59').group('pref') == '大阪'

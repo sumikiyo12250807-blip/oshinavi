@@ -47,8 +47,18 @@ def performers(html):
     # 🆕2026-11-20 抜き打ち 54987 寛平 新喜劇出前ツアー＝「間寛平/アキ/未知やすえ/…」（16組）・「間寛平、アキ、島田珠代 ほか」と
     #   1行に並べる書き方がある＝改行だけで分けると長すぎて捨てる／3人が1つの名前になる → 「/」「／」「、」でも分け、末尾の「ほか」を外す
     lines = []
+    # 🆕2026-12-26 抜き打ち 44234＝「- 中村大史 Hirofumi Nakamura(音楽家)-」の見出しの下に紹介文が続く書き方。
+    #   紹介文まで名前と読んでいた → 見出しの行が2つ以上ある時は、見出しの名前だけを取る（日本語の名前のうしろのローマ字は外す）
+    prof = [m_.group(1).strip() for m_ in (re.match(r'^\s*[-–—]\s*(.+?)\s*[(（][^()（）]*[)）]\s*[-–—]\s*$', x) for x in body.split('\n')) if m_]
+    if len(prof) >= 2:
+        names = [re.sub(r'(?<=[^\x00-\x7f])\s+[A-Za-z][A-Za-z .\'-]*$', '', x) for x in prof]
+        return list(dict.fromkeys(re.sub(r'(?<=[^\x00-\x7f])\s+(?=[^\x00-\x7f])', '', x) for x in names))
     for ln in body.split('\n'):
-        if '：' not in ln and ':' not in ln and re.search(r'[/／、]', ln) and not re.search(r'[(（][^)）]*[/／、]', ln):
+        # 🆕2026-12-26 抜き打ち 55913＝「加納三栄子、Marimba Duo Rin(加納三栄子、加納里奈)、池田祐子」＝かっこの外の「、」が2つ以上なら、かっこの外だけで分ける
+        flat = re.sub(r'[(（][^()（）]*[)）]', '', ln)
+        if '：' not in ln and ':' not in ln and re.search(r'[(（][^)）]*[/／、]', ln) and flat.count('、') >= 2 and '。' not in ln:
+            lines += [re.sub(r'\s*(?:ほか|他|ほか多数)\s*$', '', x) for x in re.split(r'\s*、\s*(?![^(（]*[)）])', ln)]
+        elif '：' not in ln and ':' not in ln and re.search(r'[/／、]', ln) and not re.search(r'[(（][^)）]*[/／、]', ln):
             lines += [re.sub(r'\s*(?:ほか|他|ほか多数)\s*$', '', x) for x in re.split(r'\s*[/／、]\s*', ln)]
         else:
             lines.append(ln)

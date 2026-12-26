@@ -13,7 +13,7 @@ ticketdive_harvest.Site.event（/_next/data の JSON）→ build_ticketdive_entr
 - TicketDive 以外の売り場の枠は残す＝TicketDive の枠だけ差し替える
 - id・ジャンル・名前・会場は触らない（公演名が変わった時は報告だけ）
 - カードの日付は、TicketDive だけのカードで作り直しと違う時に date・dateLabel を差し替える（公演日の変更）
-- 出演者の欄は「公演名のまま（手直ししていない）」時だけ作り直しの出演者に差し替える
+- 出演者の欄は「公演名のまま（手直ししていない）」時は作り直しの出演者に差し替え、そうでなければ足りない名前を足すだけ（消さない）
 """
 import argparse
 import datetime
@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 _KEEP = []
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,6 +69,13 @@ def heal_one(e, built):
     if built.get('artist') and built['artist'] != built.get('name') and n(e.get('artist')) == n(e.get('name')):
         notes.append('出演者: %s → %s' % (e.get('artist'), built['artist']))
         e['artist'] = built['artist']
+    elif built.get('artist') and built['artist'] != built.get('name'):
+        # 🆕2026-12-26 抜き打ち 58853＝あとから足された出演者を足す（今ある名前は消さない）
+        k = lambda s: n(unicodedata.normalize('NFKC', s or ''))
+        add = [x for x in built['artist'].split('／') if k(x) not in k(e.get('artist'))]
+        if add:
+            notes.append('出演者を足した: %s' % '／'.join(add))
+            e['artist'] = '／'.join([e.get('artist') or ''] + add).strip('／')
     if n(built.get('name')) != n(e.get('name')):
         notes.append('⚠️公演名が変わった（触っていない）: %s → %s' % (e.get('name'), built.get('name')))
     return notes
@@ -86,8 +94,8 @@ def _selftest():
     e2 = {'name': 'B', 'artist': '手直し', 'date': '2026-12-03', 'dateLabel': 'x',
           'tickets': [{'type': '旧', 'url': 'https://ticketdive.com/event/b'}]}
     heal_one(e2, dict(b, name='B', date='2026-12-05', dateLabel='2026年12月5日(土) 東京'))
-    assert e2['date'] == '2026-12-05' and e2['artist'] == '手直し', e2
-    print('selftest OK: TicketDive の枠だけ差し替え/日付の直し/出演者は公演名のままの時だけ')
+    assert e2['date'] == '2026-12-05' and e2['artist'] == '手直し／あ', e2
+    print('selftest OK: TicketDive の枠だけ差し替え/日付の直し/出演者は公演名のままなら差し替え・ほかは足すだけ')
 
 
 def main():
