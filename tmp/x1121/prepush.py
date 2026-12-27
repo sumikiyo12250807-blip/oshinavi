@@ -15,6 +15,9 @@ def run(args, n=6, node=False):
     return r.returncode
 d0 = datetime.date.today()
 days = f'{d0.isoformat()},{(d0 + datetime.timedelta(days=1)).isoformat()}'
+# 12/27〜 前の晩〜今日に発売した TicketDive・TIGET の枠が締切なしのまま公開に乗るところだった（16枚）＝鍵を取る前に取り直す
+#   （売り場を読むのは 17時まで＝夜の push では数えるだけ）
+run(['tools/heal_started_others.py'] + (['--apply'] if datetime.datetime.now().hour < 17 else []), 8)
 LK = 'tmp/x1112/index.lock'
 while True:
     try:

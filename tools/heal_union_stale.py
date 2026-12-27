@@ -61,8 +61,13 @@ def replaces(n, o):
     # ② は「元に無かった【…】の札が付いただけ」の書き替えに限る（【仙台大会】）。
     #    同じ売り場の番号でも【電子チケット】↔【紙チケット】、4次プリセール↔一般発売、poco先行↔一般発売は別の枠。
     strip = lambda s: re.sub(r'【[^】]*】', '', s)
-    return bool(n.get('url') and o.get('url') and un == uo and '【' not in bo
-                and strip(bn) == bo and H.perf_key(n.get('type')) == H.perf_key(o.get('type')))
+    same_perf = '【' not in bo and strip(bn) == bo and H.perf_key(n.get('type')) == H.perf_key(o.get('type'))
+    # 12/27（71391 全日本プロレス）：飛び先が枠に無いカードで、発売日に【後楽園大会】の札が付いた＝url が空だと②に入らず2枠並んだ。
+    #   発売日を過ぎた「M/D HH:MM発売」の形の元の枠に限って、飛び先が空でも同じ枠と見る
+    if same_perf and (not n.get('url') or not o.get('url')) and OLD_FORM.search(o.get('type') or '') \
+            and (o.get('startDate') or '9999') <= TODAY:
+        return True
+    return bool(n.get('url') and o.get('url') and un == uo and same_perf)
 
 
 def vis(ts):

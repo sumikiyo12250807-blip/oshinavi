@@ -206,6 +206,8 @@ def artist_of(p):
     # 🆕2026-10-24 「※最新の出演者情報は…公式ホームページ（http:／…）でご確認ください。」の注意書きの行も落とす
     #   （M-1 3回戦の6件で artist が注意書きになり gate_fields A が鳴った）
     s = '\n'.join(x for x in s.split('\n') if not re.match(r'\s*[※＊*]', x) and not re.search(r'https?:|ご確認ください', x))
+    # 🆕2026-12-27 抜き打ち 59331 すち子の家＝「イベント時を除き、本人の在廊はございません。」の行が「、」で割れて「イベント時を除き」が出演者になった
+    s = '\n'.join(x for x in s.split('\n') if not re.search(r'(ございません|いたしません|ありません|致しません)[。\s]*$', x))
     parts = [x.strip() for x in re.split(r'[／/\n、]+', s) if x.strip()]
     # 🆕2026-11-04（11/2 rootcause G・41060 Kiwami極LIVE）＝「ゲスト:滝音」「MC:…」の札が名前にくっついたまま（これから 255件）。札だけ落とす
     parts = [re.sub(r'^(ゲスト|MC|ＭＣ|司会|出演)\s*[:：]\s*', '', x).strip() for x in parts]
@@ -524,6 +526,8 @@ def _selftest():
     # 🆕11/28 名前の終わりの「。」は名前（41825 ですよ。）・文の「。」は案内文（19427）
     assert artist_of({'performer_detail': 'もう中学生、ギャロップ、ですよ。、スマイル、他'}) == 'もう中学生／ギャロップ／ですよ。／スマイル'
     assert artist_of({'performer_detail': 'A／B\n本チケットは参加券となります。\n注意'}) == 'A／B'
+    assert artist_of({'name': '企画展', 'performer_detail': 'イベント時を除き、本人の在廊はございません。'}) == '企画展'
+    assert artist_of({'performer_detail': 'A／ですよ。\nB'}) == 'A／ですよ。／B'
     # 🆕11/4 「ゲスト:」「MC:」の札は落とす（41060）
     assert artist_of({'performer_detail': 'ゲスト:滝音／カベポスター\nMC：ジャルジャル'}) == '滝音／カベポスター／ジャルジャル', \
         artist_of({'performer_detail': 'ゲスト:滝音／カベポスター\nMC：ジャルジャル'})

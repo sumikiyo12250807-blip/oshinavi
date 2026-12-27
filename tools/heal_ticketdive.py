@@ -87,6 +87,9 @@ def heal_venue(e, vens, prefs):
     """公演ページのこれからの会場 vens をカードに入れる。返り値＝説明のリスト。"""
     k = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))
     old, op = e.get('venue') or '', e.get('prefecture') or ''
+    # 12/27（67601 ツインテールフェス）：公式で確かめた会場が入っているのに、売り場の「会場未定」で消すところだった
+    if old and not re.search('未定|未発表|調整中', old):
+        vens = [v for v in vens if not re.search('未定|未発表|調整中', v)]
     miss = [v for v in vens if k(v) not in k(old)]
     if not miss:
         return []
@@ -108,7 +111,11 @@ def _selftest():
     assert heal_venue(ev, ['B'], ['大阪']) and ev['venue'] == 'B' and ev['tickets'][0]['type'] == '一般（大阪 1/9公演）〜1/9' and ev['dateLabel'] == '1/9 大阪', ev
     ev = {'venue': 'A', 'prefecture': '', 'tickets': []}
     assert heal_venue(ev, ['A', 'C'], []) and ev['venue'] == 'A／C' and not heal_venue(ev, ['C', 'A'], [])
-    e = {'id': 1, 'name': 'A公演', 'artist': 'A公演', 'date': '2026-12-03', 'dateLabel': '2026年12月3日(木) 東京',
+    ev = {'venue': 'A／B', 'prefecture': '東京', 'tickets': []}
+    assert not heal_venue(ev, ['会場未定'], []) and ev['venue'] == 'A／B'
+    ev = {'venue': '会場未定', 'prefecture': '東京', 'tickets': []}
+    assert heal_venue(ev, ['C'], ['東京']) and ev['venue'] == 'C'
+    e = {'id': 1, 'name': 'A公演', 'artist': 'A公演', 'date': '2026-12-03','dateLabel': '2026年12月3日(木) 東京',
          'tickets': [{'type': 'ぴあ枠', 'url': 'https://t.pia.jp/x'},
                      {'type': '旧', 'url': 'https://ticketdive.com/event/a'}]}
     b = {'name': 'A公演', 'artist': 'あ', 'date': '2026-12-03', 'dateLabel': '2026年12月3日(木) 東京',
