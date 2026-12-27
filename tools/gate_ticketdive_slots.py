@@ -175,6 +175,8 @@ def check_entry(e, ed, today, now, part=False):
     if fut and (e.get('date') or '') < fut[-1] or fut and not part and e.get('date') != fut[-1]:
         ng.append('カードの日付 %s ≠ 最後の公演日 %s' % (e.get('date'), fut[-1]))
     for _, st, venue, addr in stages:
+        if venue and (e.get('venue') or '') and any(w in venue for w in ('未定', '未発表', '調整中')):
+            continue   # 12/27 67601 ツインテールフェス＝公式で会場が決まっているのに売り場だけ「会場未定」
         if st.date().isoformat() >= today and venue and venue.strip() not in (e.get('venue') or ''):
             ng.append('会場「%s」がカードに無い' % venue)
         ap = [p for p in PREFS if p + ('' if p == '北海道' else ('都' if p == '東京' else '府' if p in ('大阪', '京都') else '県')) in addr]

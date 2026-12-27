@@ -154,6 +154,16 @@ def main():
         if cp and '・' not in cp:
             for t in rebuilt:
                 t['type'] = re.sub(r'（(?=(\d|R\d)[^（）]*公演）)', '（%s ' % cp, t.get('type') or '', count=1)
+        # 🆕12/27 69453 友貴 東名阪＝1ページに3都市の公演が並ぶツアーは、売り場の会場欄が1つ（東京）だけ＝作り直しで大阪・名古屋の枠まで「東京」になった
+        #   → 県が2つ以上のカードは、同じ券種・同じ公演日の元の枠の県を引き継ぐ
+        if '・' in cp:
+            _pk = re.compile(r'（(?:([^\s\d（）]{2,4}) )?((?:R\d+年 )?\d{1,2}/\d{1,2}[^（）]*公演）)')
+            _ky = lambda ty: _pk.sub(r'（\2', (ty or ''), count=1).split('公演）')[0]
+            _op = {_ky(t.get('type')): _pk.search(t.get('type') or '').group(1) for t in old if _pk.search(t.get('type') or '')}
+            for t in rebuilt:
+                p_ = _op.get(_ky(t.get('type')))
+                if p_:
+                    t['type'] = _pk.sub(lambda m_: '（%s %s' % (p_, m_.group(2)), t['type'], count=1)
         e['tickets'] = others + rebuilt
         # 🆕🚨2026-11-05 カードの日付も売り場に合わせる（すちこ「日付の間違いは一番やってはいけない間違い・ゲートがダメなんだよね」）
         #   ＝主催者が公演日を変えると、受付だけ新しい日付・カードは古い日付のまま残っていた
@@ -173,6 +183,9 @@ def main():
         #   ヒールは tickets だけ＝出演者は公演名のまま残った。**出演者の欄が公演名のまま（手で直していない）時だけ**、
         #   作り直しで読めた出演者に差し替える（手直しした欄は巻き戻さない）。公演名が変わった時は報告だけ（名前は触らない決まり）
         _n = lambda s: re.sub(r'[\s　]', '', s or '')
+        # 🆕12/27 69083＝売り場の説明文だけに名前がある出演者（_castExtra に手で書いた分）は、出演者リンクで差し替える時も残す
+        if has_perf:
+            arts += [x for x in e.get('_castExtra') or [] if x not in arts]
         # 🆕2026-11-19 抜き打ち 37905・45660（tmp/x1119/spot/rootcause.md B）＝売り場の出演者リンクが入れ替わった時も差し替える
         #   （1ページだけのカードで、売り場に出演者リンクがある時だけ＝gate_tiget_slots の出演者の比べと同じ条件）
         _perf = len(urls) == 1 and has_perf and arts and {_n(x) for x in arts} != {_n(x) for x in (e.get('artist') or '').split('／')}
