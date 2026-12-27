@@ -89,6 +89,13 @@ for i in ids:
     if stale:
         print('id%-5s 古い発売日の取り直しを捨てる %d枠：%s' % (i, len(stale), ' ／ '.join(n.get('type') for n in stale)))
         new = [n for n in new if n not in stale]
+    # 12/27（36105 ASKA・9126 浮世絵）：ぴあの「年末年始(12/16～1/5)は販売停止」の間は、取り直しが何週間も前の発売日だけの枠になる
+    #   ＝元の「〜締切」の枠を置き換えると画面から消える。発売から3日より前の「M/D HH:MM発売」だけの取り直しは足さずに捨てる（元の枠を残す）
+    lim = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    past = [n for n in new if OLD_FORM.search(n.get('type') or '') and not n.get('soldout') and (n.get('startDate') or '9999') < lim]
+    if past:
+        print('id%-5s 過ぎた発売日だけの取り直しを捨てる %d枠：%s' % (i, len(past), ' ／ '.join(n.get('type') for n in past)))
+        new = [n for n in new if all(n is not p for p in past)]
     # 12/11（55864 ラグビー 1/10 公演）：ぴあの取り直しが、発売前の公演に「M/D HH:MM発売」の形と
     #   「〜締切（startDate=発売日・まだ先）」の形の2枚を作る＝締切の形は画面で「発売開始まで あと n 日」の横に締切が出る（画面の番人 A）。
     #   同じ券種の「M/D HH:MM発売」の形の発売日がまだ先なら、締切の形は足さない
