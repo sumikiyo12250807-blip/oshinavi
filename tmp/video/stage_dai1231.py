@@ -77,10 +77,10 @@ if CFG.get('dai'):
         for i, (x, y, c, sd) in enumerate(FWd):
             a = t - on - i * .55
             if not 0 <= a < 1.7: continue
-            r_ = np.random.RandomState(sd); m = 46; th = r_.uniform(0, 6.3, m); v = r_.uniform(.55, 1, m) * 150 * (1 - math.exp(-2.6 * a))
+            r_ = np.random.RandomState(sd); m = 46; th = r_.uniform(0, 6.3, m); v = r_.uniform(.55, 1, m) * 210 * (1 - math.exp(-2.6 * a))
             col = [(255, 214, 110), (255, 130, 170), (140, 220, 255), (200, 160, 255)][c]
             for q in range(m):
-                cv2.circle(g, (int((x + v[q] * math.cos(th[q])) * 8), int((y + v[q] * math.sin(th[q]) + 26 * a * a) * 8)), 34, [z_ * max(0, 1 - a / 1.7) for z_ in col], -1, cv2.LINE_AA, 3)
+                cv2.circle(g, (int((x + v[q] * math.cos(th[q])) * 8), int((y + v[q] * math.sin(th[q]) + 26 * a * a) * 8)), 44, [z_ * max(0, 1 - a / 1.7) for z_ in col], -1, cv2.LINE_AA, 3)
         s = cv2.resize(cv2.GaussianBlur(cv2.resize(g, (624, 416)), (0, 0), 5), (1248, 832))
         return g + s * 1.3
 
