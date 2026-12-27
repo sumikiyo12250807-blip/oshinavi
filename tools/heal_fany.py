@@ -72,6 +72,15 @@ def marked(t):
     return bool(t.get('soldout') or t.get('saleEnded') or t.get('presaleEnded'))
 
 
+def ntype(t):
+    return re.sub(r'\d+/\d+ [\d:]+発売〜', '〜', t.get('type') or '')
+
+
+def only_soldout(t):
+    """受付ページで付けた「予定数終了」だけの印（先行終了・販売終了の印は一覧から作れるので含めない）。"""
+    return bool(t.get('soldout')) and not t.get('saleEnded') and not t.get('presaleEnded')
+
+
 def bone(t):
     """券種名の頭＝「券種（県 M/D公演）」まで。発売→締切・締切の延長で後ろが変わっても同じ枠と見る。"""
     ty = t.get('type') or ''
@@ -82,10 +91,20 @@ def bone(t):
 def heal_one(old_fany, new):
     """(merged, lost) を返す。lost＝作り直しで消える印の無い枠（あれば当てない）。"""
     old_by_key = {GF.key(t): t for t in old_fany}
+    # 🆕🚨2026-12-27 FANY の一覧には「予定数終了」が出ない＝受付ページで付けた印（fany_mark_soldout）が、作り直しで毎回消えていた
+    #   （全件の下見で1928件・同じ枠を「外して足す」）→ 券種と締切が同じなら印を残す（再開は追わない）
+    #   「12/9 10:00発売〜1/23」→「〜1/23」のように頭の発売日が落ちるだけの時も同じ枠と見る（ntype）
+    sold_same = {(ntype(t), t.get('date')): t for t in old_fany if only_soldout(t)}
     new_bones = {bone(t) for t in new}
     merged = []
     for t in new:
         o = old_by_key.get(GF.key(t))
+        # 販売終了（saleEnded）に変わった時も、売り切れと確かめた枠は「予定枚数終了」のまま（格下げしない＝DELETE_GATE 8/14）
+        if o is None and (not marked(t) or (t.get('saleEnded') and not t.get('presaleEnded'))):
+            s = sold_same.get((ntype(t), t.get('date')))
+            if s is not None:
+                merged.append(dict({k: v for k, v in t.items() if k not in ('saleEnded', 'saleEndedSince')}, soldout=True, **({'soldoutSince': s['soldoutSince']} if s.get('soldoutSince') else {})))
+                continue
         if o is not None:
             keep = dict(o)
             keep['url'] = t.get('url') or o.get('url')
@@ -365,6 +384,14 @@ def _selftest():
     p2 = dict(p1, soldout=True, soldoutSince='2026-09-21', presaleEnded=True)
     mg, lost = heal_one([p1], [p2])
     check('先行が終わって印が付いたら置き換える', mg == [p2] and not lost)
+    # ⑤-2 🆕12/27 受付ページで付けた「予定数終了」は、同じ券種・同じ締切の作り直しで消さない／締切が変わった時は作り直しが新しい
+    s1 = dict(live, soldout=True, soldoutSince='2026-10-01')
+    mg, lost = heal_one([s1], [live])
+    check('予定数終了の印は同じ枠なら残す', len(mg) == 1 and mg[0].get('soldout') and mg[0]['soldoutSince'] == '2026-10-01' and not lost)
+    mg, lost = heal_one([s1], [dict(live, date='2026-10-14', type=live['type'].replace('10/15', '10/14'))])
+    mg2, lost2 = heal_one([s1], [dict(live, type=live['type'].replace('9/21 10:00発売〜', '〜'))])
+    check('頭の発売日が落ちるだけでも印は残す', len(mg2) == 1 and mg2[0].get('soldout') and '発売〜' not in mg2[0]['type'] and not lost2)
+    check('締切が変わったら作り直しの側', len(mg) == 1 and not mg[0].get('soldout') and not lost)
     # ⑥ 券種名の頭の取り方
     check('券種名の頭', bone(live) == '一般発売（大阪 10/16公演）')
     # ⑦ 🆕11/4 出演者が増えた時だけ差し替える（22821・41060）／手直し（含まれない名前）は巻き戻さない

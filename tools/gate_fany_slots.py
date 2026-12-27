@@ -242,6 +242,10 @@ def main():
                 castng.append((fid, entries[0], gone_cast))
         rk = {key(t) for t in fany_slots}
         gk = {key(t) for t in page.get(fid, [])}
+        # 🆕2026-12-27 一覧には「予定数終了」が出ない＝受付ページで付けた印（fany_mark_soldout）だけの違いは食い違いにしない
+        #   （印のあるカードが毎回鳴って、同じ催しのカードが振り分けで止まり続けた＝23860 新春！よしもとお笑いレストラン 12枚）
+        rk = {(k[0], k[1], False, False, False)
+              if k[2] and not k[3] and not k[4] and (k[0], k[1], False, False, False) in gk else k for k in rk}
         if fid not in page and rng_to and not perfs.get(fid) and all(
                 (e.get('date') or '') > rng_to for e in entries):
             # 🆕2026-09-30 一覧を取った期間（--to）より先の公演は、一覧に無くて当たり前＝「落ちた」ではない
