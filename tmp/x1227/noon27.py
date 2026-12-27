@@ -162,6 +162,9 @@ def push_noon():
     io.open(D + 'push_noon27.done', 'w').write('pushed' if p.returncode == 0 else 'push_failed')
 push_noon()
 
+# 2c) 🆕12/27 ぴあの見直しは e+ と並べて回す（e+ が長くて 17:00 までにぴあの番が来ず、6日分抜けた）
+PS = subprocess.Popen([sys.executable, '-X', 'utf8', 'tools/pia_sweep_parallel.py'], env=env)
+
 # 3) e+ 3分の1の照合
 run(['tools/reconcile_eplus.py', '--third'], 'noon27_rec_eplus.txt')
 lock('noon27_efix')
@@ -180,7 +183,8 @@ if OK1[0] and render('eplus'):
 tt = run(['tools/gate_eplus_tour_shows.py', '--third'], 'noon27_tour.txt')
 W('e+ 公演の抜け %s' % ' '.join(tt.strip().splitlines()[1:2]))
 
-# 4b) ぴあの見直し 今日の組
+# 4b) ぴあの見直し 今日の組（並べて回した分が終わるのを待ってから、残りと取りこぼしの heal）
+PS.wait()
 OK2 = [True]
 grp = datetime.date(2026, 12, 27).toordinal() % 3
 W('ぴあの見直し 組%d 始め' % grp)

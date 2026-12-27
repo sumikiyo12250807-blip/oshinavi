@@ -406,6 +406,7 @@ description: OSHINAVIの1日の運転表。ユーザーの「おはよう」で�
      `python tools/pia_soldout_sweep.py --apply --resume` → logs/pia_sweep_YYYY-MM-DD.md（途中経過を逐次書く・止まったら同じコマンドで続きから）。「予定枚数終了」なら売り切れの印（消さない）・
      取りこぼしは tmp/pia_sweep_missing_ids.txt → heal_stale_deadlines --ids → 足し算。翌朝のpushで出る
      Why＝2026-10-09 ぴあだけ登録済みの売り切れを定期的に見ていなかった（ユーザー「発売から２日おきに見に行って確認すればいいかも」）
+     🆕🚨（2026-12-27）昼の push のあとすぐ `python -X utf8 tools/pia_sweep_parallel.py`＝**e+ の照合と並べて回す**（e+ のあとに回すと 17:00 までに番が来ない＝12/20・12/22〜26 の6日分が抜けた）。記録 tmp/pia_sweep_parallel_<日>.txt の最後が「おわり」かを 17:00 に見る
    - 🆕🚨**毎日の抜き打ち＝ランダム30件**（朝の便のpushの前）＝`tmp/x1009/spot_sample2.py` の形で振り分け済み・買える枠ありから30件 →
      別の係3人に10件ずつ「全欄を売り場の実物とゼロから突き合わせ・🔴実害🟠表示🟡軽い」→ 🔴🟠は直す・型は gate_fields かビルダーに足す →
      **「30件中ズレ◯件（🔴◯）」を毎日報告**（2026-10-09 ユーザー「これは重大な問題よ」＝1回目ズレ19/30・2回目16/30）
