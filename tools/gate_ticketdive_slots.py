@@ -185,7 +185,7 @@ def check_entry(e, ed, today, now, part=False):
     ev = ed.get('event') or {}
     # 🆕12/9 「#ﾆｷﾌﾟﾚ」と「#ニキプレ」の全角半角だけの違いは同じ名前（NFKC・空白を無視）
     _nk = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))
-    if not part and ev.get('name') and _nk(ev['name']) != _nk(e.get('name')):
+    if not part and ev.get('name') and _nk(ev['name']) != _nk(re.sub(r'【(?:男性|女性)は入場できません】$', '', e.get('name') or '')):
         ng.append('公演名が違う: 登録「%s」／ページ「%s」' % (e.get('name'), ev['name']))
     # 🆕2026-12-26 抜き打ち 58853＝カードを作ったあとに売り場で出演者が14組足されたのに、名前を見比べていなかった
     have = _nk(e.get('artist'))
