@@ -50,7 +50,11 @@ def main():
     #   実測 2026-09-23 夜＝要確認96件のうち88件がこれだった（[[feedback_harvest_name_dedup_blindspot]]
     #   ＝名前で重複を判定すると巻き添えが出る、と同じ型）。
     ap.add_argument('--same-name-ok', action='store_true')
+    # 🆕2026-12-28 同じ日・同じ出演者でも別の回（1/18 池袋mono＝19:00 のライブ 548984 と 21:15 のトーク 548982）。
+    #   売り場のページで時刻と公演名が違うのを**確かめた番号だけ**ここに渡す（TIGETのイベント番号・カンマ区切り）
+    ap.add_argument('--checked', default='')
     a = ap.parse_args()
+    checked = {x for x in a.checked.split(',') if x}
 
     src = json.load(open(a.src, encoding='utf-8'))
     built = src['entries'] if isinstance(src, dict) else src
@@ -79,6 +83,9 @@ def main():
             dup.append((e, 'TIGETのURLが既に登録にある %s' % sorted(ids & have_urls)))
             continue
         na, nn = norm(e.get('artist')), norm(e.get('name'))
+        if ids & checked:
+            put.append(e)
+            continue
         if (na, e['date']) in namedate or (nn, e['date']) in namedate:
             maybe.append((e, '名前×公演日が登録と一致'))
             continue
