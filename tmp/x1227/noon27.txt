@@ -35,3 +35,11 @@
 14:57:50 === tools/compact_events.py --apply rc 0
 14:58:04 === tools/gate_badge_render.js rc 0
 14:58:04 画面の番人 eplus 描画失敗0
+14:58:10 === tmp/x1112/commit.py tmp/x1227/msg_noon27e.txt tmp/x1227/noon27.txt rc 0
+16:58:12 === tools/gate_eplus_tour_shows.py --third rc 1
+16:58:12 e+ 公演の抜け 公演の抜け 19件 / 読めない 38件
+16:58:12 ぴあの見直し 組0 始め
+16:58:54 === tools/pia_soldout_sweep.py --group 0 --apply --resume rc 0
+16:58:54 組0 取りこぼし 83件
+17:04:20 === tools/heal_stale_deadlines.py --ids 21,529,722,731,2121,2159,2496,2538,2544,2990,3535,3676 rc 0
+17:04:20 17:00 を過ぎた＝売り場を見る道具（tools/heal_stale_deadlines.py）から先は回さずに終わる・続きは翌日の昼か夜中に
