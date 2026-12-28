@@ -420,7 +420,7 @@ def build(today):
     # sitemap.xml も同時生成（ページ数の増減に自動追従）
     sm = ['<?xml version="1.0" encoding="UTF-8"?>']
     sm.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for u in ["", "index.html"]:
+    for u in [""]:   # 2026-12-28 index.html は外した＝canonical が / を指すので Search Console が「代替ページ」と知らせてきた
         sm.append(f'  <url><loc>https://oshinavi.jp/{u}</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq></url>')
     for i in range(npages):
         sm.append(f'  <url><loc>https://oshinavi.jp/{page_name(i)}</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq></url>')
