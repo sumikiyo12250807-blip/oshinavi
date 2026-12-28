@@ -23,7 +23,10 @@ def plan(E):
     pairs = find_pairs(E)
     cnt = collections.Counter()
     for d, a, b, k, short in pairs:
-        cnt[a['id']] += 1; cnt[b['id']] += 1
+        # 🆕2026-12-28 抜き打ち 32920／51571 石若駿＝名前の重なりが薄い別の候補（3/7）が1つあるだけで「1対1でない」になり、
+        #   名前がそっくり同じ組が二重のまま残っていた（7組）→ 名前がほぼ同じ組だけで数える
+        if k >= 4 and k >= 0.85 * short:
+            cnt[a['id']] += 1; cnt[b['id']] += 1
     watch = set()
     for a in json.load(io.open(R + 'tools/pickup_articles.json', encoding='utf-8'))['articles']:
         watch.update(a.get('watch') or [])

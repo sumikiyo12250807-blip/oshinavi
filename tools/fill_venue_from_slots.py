@@ -75,6 +75,9 @@ def load_vcan():
 
 def tour_venues(e):
     m = re.match(r'全国ツアー（(.*)）$', e.get('venue') or '')
+    # 🆕2026-12-28 県が「全国」なのに会場が1つだけのカード（620 イルカ・3187 綾小路きみまろ）は、O（県に「・」）にも V にも当たらなかった
+    if not m and e.get('prefecture') == '全国' and e.get('venue') and not re.search(r'全国|ほか|未定|配信', e['venue']):
+        return [e['venue']]
     return m.group(1).split('／') if m else None
 
 
@@ -84,8 +87,9 @@ def v_missing(e, vp, today=TODAY):
     if not vs or (e.get('date') or '') < today:
         return []
     have = [vp.get(_vk(x)) for x in vs]
-    if None in have:
-        return []
+    # 🆕2026-12-28 抜き打ち 30590 locofrank＝県の分からない会場が1つでもあると見ない決まりで、10会場の抜けを黙って通した（106件）。
+    #   分からない会場の数より、足りない県の数のほうが多い時は、少なくともその差の分は抜けている＝見る
+    unknown = have.count(None)
     need = []
     for t in e.get('tickets') or []:
         if (t.get('date') or '') < today or t.get('soldout'):
@@ -93,7 +97,7 @@ def v_missing(e, vp, today=TODAY):
         m = _PERF1.search(t.get('type') or '')
         if m and m.group(1) != '全国' and m.group(1) not in have and m.group(1) not in need:
             need.append(m.group(1))
-    return need
+    return need if len(need) > unknown else []
 
 
 def v_urls(e, miss):

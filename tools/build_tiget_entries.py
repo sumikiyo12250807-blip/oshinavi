@@ -224,6 +224,17 @@ def ticket_name(raw):
     #    （2026-09-18＝「［ナチュスク10周年記念！祝い＆応援して欲しいTシャツ&…」）。
     #    そのまま28字を返すとカッコ不均衡のまま出てしまうので「チケット」に倒す。
     cut = cut.rstrip('・、 /')
+    # 🆕2026-12-28 抜き打ち 73551「●予約(カメラパス付きチケット(通常エリアでの場所取りNG))」＝カッコが二重だと
+    #   外側のカッコごと落ちて「●予約」だけになり、別の券種と見分けが付かなかった → 内側のカッコを落とし、長ければ切って閉じる
+    if cut in ('●予約', '予約') and nm != cut:
+        m2 = re.match(r'(●?予約)（(.*)）$', nm)
+        if m2:
+            inner = re.sub(r'（[^（）]*）', '', m2.group(2)).strip()[:24]
+            while inner and not _balanced(inner):
+                inner = inner[:-1]
+            inner = inner.rstrip('・、 /')
+            if inner:
+                cut = '%s（%s）' % (m2.group(1), inner)
     if stream and not re.search(STREAM_RE, cut):
         cut = cut[:24]
         while cut and not _balanced(cut):
@@ -557,7 +568,8 @@ def artist_from(ev, name):
     if perf:
         return '／'.join(perf)
     # 🆕2026-11-25 抜き打ち 16954・43499＝リンクが無くても説明文の「出演：」「ゲスト：」の行に名前がある
-    dc = [x for x in (ev.get('desc_cast') or []) if x]
+    #   🆕2026-12-28 72782＝その行が「出演者は都合により変更することがあります。」の注意書きの時は使わない（eplus_harvest.NOTE_RE と同じ）
+    dc = [x for x in (ev.get('desc_cast') or []) if x and not re.search(r'変更(?:と|に)?な(?:る|り)|変更する(?:こと|場合)|予めご了承|あらかじめご了承|出演者は.*(?:変更|未定)', x)]
     if dc:
         return '／'.join(dc)
     org = (ev.get('organizer') or '').strip()
@@ -795,6 +807,8 @@ def _selftest():
     assert ticket_name('') == 'チケット'
     assert ticket_name('●予約(アフタートークのみ(19:45開場予定))') == '●予約（アフタートークのみ）'
     assert ticket_name('●予約(開場17:00)') == 'チケット'
+    assert ticket_name('●予約(カメラパス付きチケット(通常エリアでの場所取りNG))') == '●予約（カメラパス付きチケット）'
+    assert ticket_name('●予約') == '●予約'
     # 出す側＝載せない
     for nm in ('☆VTuber様限定！ご本人様のグッズ委託販売&配布ブース',
                '第3回 ブイ×カケフェス VTuberグッズ即売会',

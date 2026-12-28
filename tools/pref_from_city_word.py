@@ -33,12 +33,21 @@ def judge(v):
     parts = [x.strip() for x in re.split(r'[／/]', v) if x.strip()]
     ps = {judge1(x) for x in parts}
     return ps.pop() if len(ps) == 1 and None not in ps else None
+#  🆕2026-12-28 抜き打ち 60179「…-静岡-」＝会場名に街の名が無く、公演名に「○○公演／○○編／【○○】／in ○○」とある型。
+#   その形で書いてある地名だけを見る（公演名のただの地名は見ない）。会場が書いていない分・地名が2つの県に割れる分は入れない
+_PL = '|'.join(sorted({c for c, p in CITY if re.match(r'[ぁ-ん一-龥]', c)} | {p for c, p in CITY} | {'愛知', '沖縄', '三重', '埼玉', '兵庫', '滋賀', '栃木', '群馬', '茨城', '山梨', '香川', '愛媛', '石川', '宮城', '岩手'}, key=len, reverse=True))
+_NM = re.compile(r'(?:(%s)(?:単独公演|公演|出張編|編|大会)|[【〔\-](%s)[】〕\-]|\bin (%s)(?![一-龥]))' % (_PL, _PL, _PL))
+def judge_name(name, venue):
+    if not venue or re.search(r'未定|配信|オンライン|ほか|全国|[／/]|WEB|Vimeo|Instagram', venue, re.I):
+        return None
+    hit = {dict(CITY).get(w, w) for m in _NM.finditer(name or '') for w in m.groups() if w}
+    return hit.pop() if len(hit) == 1 else None
 def run(E):
     got = []
     for e in E:
         if e.get('genre') == 'new' or (e.get('prefecture') or '').strip():
             continue
-        p = judge(e.get('venue') or '')
+        p = judge(e.get('venue') or '') or judge_name(e.get('name') or '', e.get('venue') or '')
         if p:
             got.append((e, p))
     return got

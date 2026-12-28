@@ -207,6 +207,10 @@ def eplus_artists(html):
     return out
 
 
+# 🆕2026-12-28 抜き打ち 42958「PARTY PARTY／(出演者は一部変更となる場合がございます。)」・72782（TIGET）＝注意書きの行を出演者の名前にしていた
+NOTE_RE = re.compile(r'変更(?:と|に)?な(?:る|り)|変更する(?:こと|場合)|予めご了承|あらかじめご了承|出演者は.*(?:変更|未定)')
+
+
 def eplus_cast(html):
     """出演者の欄（🆕2026-11-04・11/2 抜き打ち 44749 Retro Page＝対バン5組が落ちた）。
     ① アーティストのリンク（eplus_artists）② ページの <dt>出演</dt> 欄（eplus_fill_performers.performers）。
@@ -225,7 +229,8 @@ def eplus_cast(html):
     dt = [x for x in dt if not re.fullmatch(r'[=＝]*\s*[A-Za-z]{1,8}\s*[=＝]+', x)]
     # 🆕2026-11-29 抜き打ち 44842＝「アルカラ / ABSTRACT MASH [ツーマンライブ]」の公演の形の注記が最後の名前にくっつく＝外す
     dt = [re.sub(r'\s*[\[［【][^\]］】]*(ライブ|マン|LIVE|Live|公演|対バン)[^\]］】]*[\]］】]\s*$', '', x) for x in dt]
-    dt = [x for x in dt if x]
+    dt = [x for x in dt if x and not NOTE_RE.search(x)]
+    links = [x for x in links if not NOTE_RE.search(x)]
     _bare = lambda x: re.sub(r'\s*[(（][^()（）]*[)）]\s*$', '', x)
     _k = lambda s: re.sub(r'[\s　]', '', s or '').lower()
     # 楽器の札付きの並び（「キクチタケシ(vo,pf)／Arrow(cho)／植木栄(g)」＝バンドのメンバー表）は使わない＝リンクのまま
