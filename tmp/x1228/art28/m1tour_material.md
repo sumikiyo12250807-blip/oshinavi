@@ -1,0 +1,12 @@
+# M-1グランプリ2026 スペシャルツアー の材料（文 → URL）
+- 61公演・33日程・29都道府県、会場・開場開演・出演者・受付期間（検索結果61件を全部読んだ） → https://ticket.fany.lol/search/event?search_type=keyword&keywords=M-1%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA2026%20%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%84%E3%82%A2%E3%83%BC
+- 静岡 2/23（2公演・抽選先行と一般発売） → https://ticket.fany.lol/event/detail/24885
+- 石川 5/9（2公演・一般発売だけ） → https://ticket.fany.lol/event/detail/24860
+- 全席指定 前売5,000円・10枚まで・予定枚数に達し次第終了（33日程の受付ページを1つずつ見て、料金は全部同じ） → https://ticket.fany.lol/reception/80081/63401
+- 宮城は6枚まで → https://ticket.fany.lol/reception/80108/63515
+- 出演者は変更になる場合がある → https://ticket.fany.lol/event/detail/24853
+- ぴあ 宮城の一般発売 1/9 10:00 → https://t.pia.jp/pia/event/event.do?eventCd=2692046
+- ぴあ 秋田の一般発売 1/9 10:00 → https://t.pia.jp/pia/event/event.do?eventCd=2691986
+- ぴあ 石川の一般発売 1/9 10:00 → https://t.pia.jp/pia/event/event.do?eventCd=2691982
+- コンビのインタビューの言葉 → https://www.m-1gp.com/
+- 空前メテオの読み（クウマエメテオ） → https://www.m-1gp.com/combi/9803.html

@@ -1,0 +1,13 @@
+# 宝塚歌劇 宙組『The London Way』『Ivresse Vague』の材料（文 → URL）
+- 正式名・公演期間（兵庫 2027/1/30〜3/14、東京 4/3〜5/16）・一般前売日（1/9、3/7）・座席料金 → https://kageki.hankyu.co.jp/revue/2027/thelondonway/index.html
+- 物語・ショーの紹介文・主演 → https://kageki.hankyu.co.jp/revue/2027/thelondonway/info.html
+- 配役（エイドリアン＝桜木、エレノア＝春乃、リチャード・ヘイル＝水美） → https://kageki.hankyu.co.jp/revue/2027/thelondonway/cast.html
+- 公演時間は休憩を含め約3時間・兵庫の日程 → https://kageki.hankyu.co.jp/revue/2027/thelondonway/schedule_takarazuka.html
+- 東京の日程（4/11・5/8 の2回目は貸切公演） → https://kageki.hankyu.co.jp/revue/2027/thelondonway/schedule_tokyo.html
+- 兵庫の一般前売＝Webチケットサービス 1/9 10:00・1公演2枚まで → https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_takarazuka.html
+- 東京の一般前売＝Webチケットサービス 3/7 10:00・1公演2枚まで → https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_tokyo.html
+- 読み（ローマ字 Minato Sakuragi） → https://kageki.hankyu.co.jp/star/sakuragi_minato.html
+- 読み（ローマ字 Sakura Haruno） → https://kageki.hankyu.co.jp/star/haruno_sakura.html
+- 読み（ローマ字 Maito Minami） → https://kageki.hankyu.co.jp/star/minami_maito.html
+- ぴあの貸切公演4つの日時・いち早プレリザーブ・一般発売・5/8 は一般発売なし → https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671748
+- 3/11 の終演後の舞台挨拶（中止になる場合あり） → https://lp.p.pia.jp/article/news/528664/index.html
