@@ -31,6 +31,12 @@ try:
             if i in SOLD: t['soldout'] = True
             print(i, t['type'], t['date'], '売切' if t.get('soldout') else '')
         assert n == (2 if i == 70715 else 1), (i, n)
+        if i == 58930:   # 券種・締切・売り場のページが同じ枠が2つになる＝1つに
+            k = []
+            for t in D[i]['tickets']:
+                if t not in k: k.append(t)
+            assert len(k) == len(D[i]['tickets']) - 1
+            D[i]['tickets'] = k; print('  1つにまとめた', [t['type'] for t in k])
         if i in (71214, 71215) and not any('前方エリア' in t['type'] for t in D[i]['tickets']):
             u = D[i]['tickets'][-1]
             u['type'] = u['type'].replace('前売販売（', '前売販売 一般エリア（')
