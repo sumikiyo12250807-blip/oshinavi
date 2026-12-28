@@ -39,7 +39,7 @@ if CFG.get('shin'):
         assert h >= .95, (k, h)
         j = min(len(ns) - 1, max(0, int((t - t0) / h))); f_ = (t - t0) - j * h
         cur = _viewS1(ns[j], kind, u, t)
-        if j > 0 and f_ < .26 and ns[j] != ns[j - 1]: cur = Image.blend(_viewS1(ns[j - 1], kind, u, t), cur, _ease(f_ / .26))
+        if j > 0 and f_ < .12 and ns[j] != ns[j - 1]: cur = Image.blend(_viewS1(ns[j - 1], kind, u, t), cur, _ease(f_ / .12))
         return cur
 
     # ---- 変わり目の絵
