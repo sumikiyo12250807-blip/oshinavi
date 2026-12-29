@@ -1,0 +1,41 @@
+12/29 10:30:49 開始（止めの時刻 12/29 12:20）kokuchpro
+12/29 10:30:49 ##### こくちーずプロ
+12/29 10:30:50 === tools/kokuchpro_harvest.py --selftest rc=0
+12/29 10:30:50 === tools/build_kokuchpro_entries.py --selftest rc=0
+12/29 10:30:50 === tools/inject_kokuchpro.py --selftest rc=0
+12/29 10:30:50 こくちーず 1人目から（前の晩の続き）
+12/29 10:36:15 === tools/kokuchpro_harvest.py --names 100 --skip 0 --out tmp/x1229/kk_n/kk_0000.json rc=0
+12/29 10:41:36 === tools/kokuchpro_harvest.py --names 100 --skip 100 --out tmp/x1229/kk_n/kk_0100.json rc=0
+12/29 10:47:00 === tools/kokuchpro_harvest.py --names 100 --skip 200 --out tmp/x1229/kk_n/kk_0200.json rc=0
+12/29 10:52:24 === tools/kokuchpro_harvest.py --names 100 --skip 300 --out tmp/x1229/kk_n/kk_0300.json rc=0
+12/29 10:57:48 === tools/kokuchpro_harvest.py --names 100 --skip 400 --out tmp/x1229/kk_n/kk_0400.json rc=0
+12/29 11:03:12 === tools/kokuchpro_harvest.py --names 100 --skip 500 --out tmp/x1229/kk_n/kk_0500.json rc=0
+12/29 11:08:40 === tools/kokuchpro_harvest.py --names 100 --skip 600 --out tmp/x1229/kk_n/kk_0600.json rc=0
+12/29 11:14:05 === tools/kokuchpro_harvest.py --names 100 --skip 700 --out tmp/x1229/kk_n/kk_0700.json rc=0
+12/29 11:19:35 === tools/kokuchpro_harvest.py --names 100 --skip 800 --out tmp/x1229/kk_n/kk_0800.json rc=0
+12/29 11:25:07 === tools/kokuchpro_harvest.py --names 100 --skip 900 --out tmp/x1229/kk_n/kk_0900.json rc=0
+12/29 11:30:34 === tools/kokuchpro_harvest.py --names 100 --skip 1000 --out tmp/x1229/kk_n/kk_1000.json rc=0
+12/29 11:36:01 === tools/kokuchpro_harvest.py --names 100 --skip 1100 --out tmp/x1229/kk_n/kk_1100.json rc=0
+12/29 11:41:35 === tools/kokuchpro_harvest.py --names 100 --skip 1200 --out tmp/x1229/kk_n/kk_1200.json rc=0
+12/29 11:46:54 === tools/kokuchpro_harvest.py --names 100 --skip 1300 --out tmp/x1229/kk_n/kk_1300.json rc=0
+12/29 11:52:10 === tools/kokuchpro_harvest.py --names 100 --skip 1400 --out tmp/x1229/kk_n/kk_1400.json rc=0
+12/29 11:57:33 === tools/kokuchpro_harvest.py --names 100 --skip 1500 --out tmp/x1229/kk_n/kk_1500.json rc=0
+12/29 12:02:58 === tools/kokuchpro_harvest.py --names 100 --skip 1600 --out tmp/x1229/kk_n/kk_1600.json rc=0
+12/29 12:08:14 === tools/kokuchpro_harvest.py --names 100 --skip 1700 --out tmp/x1229/kk_n/kk_1700.json rc=0
+12/29 12:13:40 === tools/kokuchpro_harvest.py --names 100 --skip 1800 --out tmp/x1229/kk_n/kk_1800.json rc=0
+12/29 12:19:02 === tools/kokuchpro_harvest.py --names 100 --skip 1900 --out tmp/x1229/kk_n/kk_1900.json rc=0
+12/29 12:21:02 === tools/kokuchpro_harvest.py --names 100 --skip 2000 --out tmp/x1229/kk_n/kk_2000.json rc=timeout
+12/29 12:21:02 こくちーず 2001人目からが止まった rc=timeout
+12/29 12:21:02 こくちーず 名前 2000人を引いた（全 22475人・次は --skip 2000 から）・これからの講演 13件・読めない 0
+12/29 12:21:03 === tools/build_kokuchpro_entries.py tmp/x1229/kk_n/kk_all.json --out tmp/x1229/kk_n/kk_built.json rc=0
+12/29 12:21:04 === tools/inject_kokuchpro.py tmp/x1229/kk_n/kk_built.json --report tmp/x1229/kk_n/kk_inject_dry.txt --cands tmp/x rc=0
+12/29 12:21:04 こくちーず 組めた 3件 → 入れる 3・URLが登録にある 0・名前×公演日が登録と同じ（ボタン候補） 0
+12/29 12:21:10 === tools/inject_kokuchpro.py tmp/x1229/kk_n/kk_built.json --apply --report tmp/x1229/kk_n/kk_inject.txt --cands t rc=0
+12/29 12:21:13 === tools/compact_events.py --apply rc=0
+12/29 12:21:13 こくちーず 新しく入った 3件（id [74018]〜[74020]）・CRCRLF 0
+12/29 12:21:15 === tmp/heal_head_compare_1805.py rc=0
+12/29 12:21:15 HEAD比べ 枠が消えたエントリ 0件
+12/29 12:21:17 === tools/gate_fields.py rc=0
+12/29 12:21:19 === tools/check_order.js rc=1
+12/29 12:21:33 === tools/gate_badge_render.js rc=0
+12/29 12:21:33 番人 kokuchpro 1：gate_fields rc 0／reconcile rc -／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
