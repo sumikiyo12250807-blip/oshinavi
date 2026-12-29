@@ -4,7 +4,7 @@ txt = io.open(D + 'expired.txt', encoding='utf-8', errors='replace').read()
 out = io.open(D + 'expired_headers.txt', 'w', encoding='utf-8')
 b = collections.defaultdict(list)
 # 🆕12/30 公演名に改行がある分も読む（むげんこんぜ・Moonlight の4枚が消えずに残っていた）
-for m in filter(None, (re.match(r'  id=(\d+): (.*)\[([^\]]*)\]\s*$', re.split(r'\n     - |\n\n', c)[0], re.S) for c in re.split(r'(?m)^(?=  id=\d+: )', txt))):
+for m in filter(None, (re.match(r'  id=(\d+): (.*)\[([^\]]*)\]\s*$', re.split(r'\n(?= {4,}|\s*$|===|⚠|---)', c)[0], re.S) for c in re.split(r'(?m)^(?=  id=\d+: )', txt))):
     tag = m.group(3)
     if '📺' in tag: k = 'live'
     elif tag.startswith('開催終了'): k = 'del'

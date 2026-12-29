@@ -127,6 +127,7 @@ if cand['bleague']:
     bad['bleague'] = guard('bleague', 'tmp/gate_bleague_report.txt', ids_in(io.open('tmp/gate_bleague_report.txt', encoding='utf-8').read()))
 if cand['eplus']:
     o = run(['tools/reconcile_eplus.py', '--ids', ','.join(map(str, cand['eplus']))], 'eplus.txt')
+    o = re.sub(r'(?ms)^🟠CAST.*?(?=^🚨 FAIL|^===|\Z)', '', o)   # 🆕12/30 出演欄のお知らせは枠の食い違いではない（29枚が毎日残っていた）
     bad['eplus'] = ids_in(o)
 io.open(D + 'eplus.done', 'w').write('done')   # ここから先は e+ を叩かない＝夜通しの収集（e+）を始めてよい
 if 'nopia' in sys.argv:
