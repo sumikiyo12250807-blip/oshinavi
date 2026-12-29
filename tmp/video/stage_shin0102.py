@@ -75,8 +75,14 @@ if CFG.get('shin'):
         N1, N2 = _noiseP(5, .004), _noiseP(6, .008)
         def _steamP(pic, c, t):
             n1 = np.roll(N1, -int(t * 190) % PHs, 0); n2 = np.roll(np.roll(N2, -int(t * 300) % PHs, 0), int(t * 40) % PWs, 1); n = .6 * n1 + .4 * n2
-            a = np.clip(c * 2.5 - 1.05 + n, 0, 1); a = (a * a * (3 - 2 * a))[..., None] * .95; col = np.float32([226, 235, 239]) + (n[..., None] - .5) * np.float32([44, 32, 28])
+            a = np.clip(c * 2.5 - 1.05 + n, 0, 1); a = (a * a * (3 - 2 * a))[..., None] * .93; nn = np.clip((n - .5) * 1.9, -.5, .5)[..., None]; col = np.float32([204, 222, 232]) + nn * np.float32([100, 66, 46])
             return Image.fromarray((np.asarray(pic, np.float32) * (1 - a) + col * a).clip(0, 255).astype(np.uint8))
+
+        def _mowaP(pic, a, dt):                           # 湯気の中の「もわ〜ん」
+            if a <= 0: return pic
+            S_ = 2; g = Image.new('RGBA', (PWs * S_, PHs * S_), (0, 0, 0, 0)); d_ = ImageDraw.Draw(g); fo = _FNs(104 * S_)
+            for i, ch in enumerate('もわ〜ん'): d_.text(((PWs / 2 + (i - 1.5) * 122) * S_, (PHs / 2 + 26 * math.sin(i * 1.3 + dt * 5) - dt * 60) * S_), ch, font=fo, fill=(38, 116, 150, int(235 * a)), anchor='mm', stroke_width=7 * S_, stroke_fill=(255, 255, 255, int(235 * a)))
+            pic = pic.convert('RGBA'); pic.alpha_composite(g.resize((PWs, PHs), Image.LANCZOS)); return pic.convert('RGB')
 
     # ---- 額
     FWs, FHs = PWs + (PLs + MGs) * 2, PHs + BDs + MGs * 2 + 6; RW = PLs + MGs
@@ -165,7 +171,7 @@ if CFG.get('shin'):
             _paste(im, g, fx, fy)
         else:
             u = min(1.0, max(0.0, (t - STs[k]) / (ENDs[k] - STs[k]))); pic = _mixS(k, t, lambda g: _viewP(g, SCs[k][1], u, t))
-            if near < TRs: c = 1 - near / TRs; pic = _steamP(pic, 1.0 if c > .82 else _ease(c / .82), t)
+            if near < TRs: c = 1 - near / TRs; pic = _steamP(pic, 1.0 if c > .92 else _ease(c / .92), t); pic = _mowaP(pic, _ease(min(1.0, max(0.0, (c - .35) / .4))), t - min(STs[1:], key=lambda x: abs(t - x)))
             g = FR0.copy(); d_ = ImageDraw.Draw(g)        # 上のお湯（波）
             for j, (c_, h_) in enumerate((((44, 134, 164, 255), 34), ((70, 170, 194, 255), 54))):
                 d_.polygon([(16, BDs - 7)] + [(x, h_ + 4 * math.sin(x / 34 + t * (2.1 + j) + j * 2)) for x in range(16, FWs - 15, 6)] + [(FWs - 17, BDs - 7)], fill=c_)
