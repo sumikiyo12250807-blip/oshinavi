@@ -3,7 +3,7 @@
 #  条件は gate_cross_vendor_dup.py の頭の説明どおり
 import re, unicodedata, collections
 from difflib import SequenceMatcher
-VEND = ('pia', 'eplus', 'rakuten', 'fany', 'tiget', 'ticketpay', 'ticketdive', 'confetti', 'takarazuka', 'shochiku', 'tickebo', 'bleague', 'rugby', 'corich', 'official')
+VEND = ('pia', 'eplus', 'rakuten', 'fany', 'tiget', 'ticketpay', 'ticketdive', 'confetti', 'takarazuka', 'shochiku', 'tickebo', 'bleague', 'rugby', 'corich', 'kokuchpro', 'official')
 
 def nz(s):
     s = unicodedata.normalize('NFKC', s or '')

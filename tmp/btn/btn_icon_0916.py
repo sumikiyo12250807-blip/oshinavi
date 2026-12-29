@@ -234,6 +234,10 @@ JOBS = {
     'ticketrugby': ('ticketrugby_logo', 'TicketRugby', 'ticket'),
     'tickebo': ('tickebo_logo', 'チケットボード', 'ticket'),
     'bleague': ('bleague_logo', 'B.LEAGUE', 'ticket'),
+    # 🆕2026-12-02 すちこ「CoRich のボタンを足して新着に入れて」
+    'corich': ('corich_logo', 'CoRich', 'ticket'),
+    # 2026-12-29 こくちーずプロ（講演会・12/2 すちこ OK の集め先）
+    'kokuchpro': ('kokuchpro_logo', 'こくちーず', 'ticket'),
 }
 
 

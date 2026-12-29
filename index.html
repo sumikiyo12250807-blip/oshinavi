@@ -10,7 +10,7 @@
 
     gtag('config', 'G-RM1EQ5M4HT');
   </script>
-  <script>/* oshinavi-click-track */document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.href||'',k=/amazon\.co\.jp|amzn\.to/.test(h)?'amazon':/7net\.omni7|7net%2Eomni7/i.test(h)?'7net':/linksynergy|ticket\.rakuten/.test(h)?'rakuten':/valuecommerce|expedia/.test(h)?'hotel':/pia\.jp|eplus\.jp|l-tike|tiget|fany|zaiko|livepocket|yoshimoto|tv-asahi|ticket-web-shochiku|ticketdive|ticketpay|bleague|tickebo|ticketrugby|kageki\.hankyu|fujitvdirect|nodamap|corich/.test(h)?'ticket':'';if(!k)return;var im=a.querySelector('img'),t=(a.textContent||'').trim()||(im&&im.alt)||'';gtag('event',k==='ticket'?'ticket_click':'affiliate_click',{link_kind:k,link_text:t.slice(0,60),page_kind:'top',link_url:h.slice(0,200),transport_type:'beacon'});},true);</script>
+  <script>/* oshinavi-click-track */document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.href||'',k=/amazon\.co\.jp|amzn\.to/.test(h)?'amazon':/7net\.omni7|7net%2Eomni7/i.test(h)?'7net':/linksynergy|ticket\.rakuten/.test(h)?'rakuten':/valuecommerce|expedia/.test(h)?'hotel':/pia\.jp|eplus\.jp|l-tike|tiget|fany|zaiko|livepocket|yoshimoto|tv-asahi|ticket-web-shochiku|ticketdive|ticketpay|bleague|tickebo|ticketrugby|kageki\.hankyu|fujitvdirect|nodamap|corich|kokuchpro/.test(h)?'ticket':'';if(!k)return;var im=a.querySelector('img'),t=(a.textContent||'').trim()||(im&&im.alt)||'';gtag('event',k==='ticket'?'ticket_click':'affiliate_click',{link_kind:k,link_text:t.slice(0,60),page_kind:'top',link_url:h.slice(0,200),transport_type:'beacon'});},true);</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>今日・明日発売のチケットと先行の締切まとめ｜推しの名前で検索 OSHINAVI</title>
@@ -1227,6 +1227,13 @@
       background: rgba(200, 70, 110, 0.15);
       color: #ff8fb0;
       border: 1px solid rgba(200, 70, 110, 0.35);
+    }
+
+    /* 2026-12-29 こくちーずプロ（講演会・トークショー） */
+    .btn-kokuchpro {
+      background: rgba(230, 180, 40, 0.15);
+      color: #ffd76a;
+      border: 1px solid rgba(230, 180, 40, 0.35);
     }
 
     /* 2026-11-20 B.LEAGUE チケット（バスケットボール） */
@@ -39331,6 +39338,8 @@
       { key: "bleague",  label: "B.LEAGUE",         cls: "btn-bleague",  icon: "🏀" },
       /* 2026-12-02 すちこ「CoRich のボタンを足して新着に入れて」＝CoRich舞台芸術! の公演ページ（予約ボタンはそのページの中） */
       { key: "corich",   label: "CoRich",           cls: "btn-corich",   icon: "🎭" },
+      /* 2026-12-29 こくちーずプロ＝講演会・トークショーの告知ページ（申込はそのページの中） */
+      { key: "kokuchpro", label: "こくちーず",      cls: "btn-kokuchpro", icon: "🎤" },
       { key: "amazon",   label: "最新のCD", cls: "btn-amazon",   icon: "🎧" },
       { key: "amazonGoods", label: "グッズを見る",   cls: "btn-amazon",   icon: "🛍" },
       { key: "amazon2",  label: "最新のCD②", cls: "btn-amazon", icon: "🎧" },
@@ -39402,6 +39411,7 @@
       "B.LEAGUE": "img/btn2_bleague.png",
       // 🆕2026-12-02 CoRich も同じ型（tmp/btn/btn_icon_0916.py corich）
       "CoRich": "img/btn2_corich.png",
+      "こくちーず": "img/btn2_kokuchpro.png",
       // 🆕2026-09-22 夜 ユーザー「応援グッズとか、ほかにも、ボタン揃えて欲しいの」＝まだ字のまま出ていた5つを同じ型でそろえた
       //   （グッズ系は字だけの型＝tmp/btn/btn_from_cd_0915.py／公式チケットは売り場と同じ半券の線画＝tmp/btn/btn_icon_0916.py）
       "公式チケット": "img/btn2_official.png",
@@ -39641,7 +39651,7 @@
     // 下部の単一チケット販売ボタンが誤誘導になるので非表示にする（CD/グッズ/ホテルは残す）
     const uniqTicketUrls = [...new Set((ev.tickets || []).map(t => t.url).filter(Boolean))];
     const multiTicketUrl = uniqTicketUrls.length > 1;
-    const VENDOR_TICKET_KEYS = ["rakuten", "pia", "eplus", "lawson", "tiget", "fany", "zaiko", "livepocket", "ticketpay", "ticketdive", "yoshimoto", "tvasahi", "shochiku", "takarazuka", "ticketrugby", "tickebo", "bleague", "corich", "official"];
+    const VENDOR_TICKET_KEYS = ["rakuten", "pia", "eplus", "lawson", "tiget", "fany", "zaiko", "livepocket", "ticketpay", "ticketdive", "yoshimoto", "tvasahi", "shochiku", "takarazuka", "ticketrugby", "tickebo", "bleague", "corich", "kokuchpro", "official"];
     // ボタンの文字はエントリごとに差し替えられる（links に "<キー>Label" を足す）。
     // 🚨Amazonリンクの中身はCDとは限らない＝三木大雲は本しか出ないのに「最新CD」と
     // 出ていた（2026-09-06 ユーザー指摘）。中身に合う言葉を links.amazonLabel で指定する。
