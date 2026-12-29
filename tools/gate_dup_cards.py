@@ -6,9 +6,12 @@
 名前・会場・ジャンル・リンク・枠（種類・締切・飛び先）が全部同じ＝あとの id を外してよい（買える受付は減らない）。
 1つでも違えば出さない（ツアーと個別・公演日違いは別のカード）。
 
+🆕12/29：同じ公演が「まとめページ（eventBundleCd）」と「1公演のページ（eventCd）」の2枚に分かれている組も知らせる
+（28組見つかった。名前か出演者・日付・会場が同じ。枠が違ってもよい）。同じ公演かは売り場で見て1枚に＝知らせだけ・exit は変えない。
+
 使い方： python tools/gate_dup_cards.py [--out ファイル]
 """
-import io, os, sys, json
+import io, os, re, sys, json, time, unicodedata
 from collections import defaultdict
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, 'tools')
@@ -27,12 +30,33 @@ def groups(E):
     return [(v, json.loads(k)[0]) for k, v in g.items() if len(v) > 1]
 
 
+def split_pairs(E):
+    n = lambda z: re.sub(r'[\W_]', '', unicodedata.normalize('NFKC', z or '')).lower()
+    day = lambda e: re.findall(r'\d+年\d+月\d+日', e.get('dateLabel') or '')
+    g = defaultdict(list)
+    for e in E:
+        u = (e.get('links') or {}).get('pia') or ''
+        if e.get('genre') == 'new' or (e.get('date') or '') < time.strftime('%Y-%m-%d') or not day(e) or not e.get('venue') or 'pia.jp' not in u:
+            continue
+        g[(tuple(day(e)), n(e['venue']))].append((e, 'eventBundleCd' in u))
+    r = []
+    for v in g.values():
+        for a, x in v:
+            for b, y in v:
+                if x and not y and (n(a.get('name')) == n(b.get('name')) or (n(a.get('artist')) and n(a.get('artist')) == n(b.get('artist')))):
+                    r.append((a['id'], b['id'], a.get('name'), b.get('name')))
+    return r
+
+
 def main():
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     E = C.load(io.open('index.html', encoding='utf-8', newline='').read())
     r = groups(E)
     lines = ['%s ｜ %s' % (v, n) for v, n in r]
     lines.append(('🚨 二重登録 %d組' % len(r)) if r else '二重登録 0組')
+    sp = split_pairs(E)
+    lines += ['🟠 同じ公演の2枚かも（売り場で見る） %d ← %d ｜ %s ｜ %s' % x for x in sp]
+    lines.append('🟠 同じ公演の2枚かも %d組' % len(sp))
     txt = '\n'.join(lines) + '\n'
     if out:
         io.open(out, 'w', encoding='utf-8').write(txt)
