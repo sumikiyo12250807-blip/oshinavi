@@ -1,0 +1,19 @@
+07:59:56 待つ
+13:02:09 開始
+13:02:12 === tools/heal_eplus_started.py --apply rc 0
+13:02:13 今日発売のまま: {'eplus': 3, 'pia': 14, 'other': 39}
+13:02:44 === tools/heal_stale_deadlines.py --ids 38721,42553,45464,70378,70379,71860,72889,72921,72927, rc 0
+13:02:46 === tools/heal_stale_deadlines.py --apply --ids 38721,42553,45464,70378,70379,71860,72889,7292 rc 0
+13:02:49 === tmp/heal_head_compare_1805.py rc 0
+13:02:49 HEAD比べ 枠が消えたエントリ 0件（全 19527件中）
+13:02:52 === tools/compact_events.py --apply rc 0
+13:03:07 === tools/reconcile_pia.py --ids 38721,42553,45464,70378,70379,71860,72889,72921,72927,72981,7 rc 0
+13:03:07 今日発売 照合 OK 14 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0
+13:03:10 === tools/mark_soldout.py --ids 73818 --apply rc 0
+13:03:14 === tools/compact_events.py --apply rc 0
+13:03:15 === tools/check_unknown_end.py rc 0
+13:03:15 今日発売のまま残り: {'eplus': 3, 'other': 39, 'pia': 1}
+13:03:16 === tools/gate_today_started.py rc 0
+13:03:16 今日発売の番人 今日 2026-12-29 13:03 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+13:03:30 === tools/gate_badge_render.js rc 0
+13:03:30 画面の番人 today 描画失敗0
