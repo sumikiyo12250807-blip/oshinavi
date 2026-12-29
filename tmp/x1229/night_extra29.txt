@@ -1,0 +1,28 @@
+12/30 01:51:21 開始（止めの時刻 12/30 06:10）rakuten
+12/30 01:51:21 ##### 楽天チケット
+12/30 01:51:21 === tools/rakuten_presale_harvest.py --selftest rc=0
+12/30 01:51:21 === tools/rakuten_features_sweep.py --selftest rc=0
+12/30 01:51:22 === tools/build_rakuten_entries.py --selftest rc=0
+12/30 01:51:23 post-sitemap の最大番号 [28] → 中身のある新しい番号から 2 つ見る
+12/30 01:51:25 === tools/rakuten_presale_harvest.py --maps 28 --out tmp/x1229/extra_n/rk_map28.json rc=0
+12/30 01:51:25 楽天 post-sitemap28 は公演URL 0件＝次の番号へ
+12/30 01:59:00 === tools/rakuten_presale_harvest.py --maps 27 --out tmp/x1229/extra_n/rk_map27.json rc=0
+12/30 02:19:15 === tools/rakuten_presale_harvest.py --maps 26 --out tmp/x1229/extra_n/rk_map26.json rc=0
+12/30 02:32:42 === tools/rakuten_features_sweep.py --out tmp/x1229/extra_n/rk_features.json rc=0
+12/30 02:32:45 特設ページから辿れる公演ページ 210本・登録にも post-sitemap にも無い 179本を読む
+12/30 02:36:27 楽天 読んだページ 1383（発売前 0・販売中 53・売り切れだけ 3・過去 1221・読めない 130）／特設ページ 中身あり 158・そこからだけの公演 1
+12/30 02:36:31 組み立ての前に登録済みを外した 54 → 7
+12/30 02:36:31 楽天のボタンを足す候補 1件（tmp/x1229/extra_n/rk_button_cands.txt）
+12/30 02:36:35 === tools/build_rakuten_entries.py tmp/x1229/extra_n/rk_rows.json --start-id 900000 rc=0
+12/30 02:36:35 楽天 組めた 5件（skip 1）
+12/30 02:36:39 楽天 入れる 1件・二重で外す 4件（tmp/x1229/extra_n/rk_dup.txt）
+12/30 02:36:44 === tools/inject_built.py tmp/x1229/extra_n/rk_put.json rc=0
+12/30 02:36:48 === tools/compact_events.py --apply rc=0
+12/30 02:36:49 楽天 新しく入った 1件（id [74058]〜[74058]）・CRCRLF 0
+12/30 02:36:51 === tmp/heal_head_compare_1805.py rc=0
+12/30 02:36:51 HEAD比べ 枠が消えたエントリ 0件
+12/30 02:36:53 === tools/gate_fields.py rc=1
+12/30 02:36:54 === tools/reconcile_rakuten.py --ids 74058 rc=0
+12/30 02:36:57 === tools/check_order.js rc=1
+12/30 02:37:17 === tools/gate_badge_render.js rc=0
+12/30 02:37:17 番人 rakuten 1：gate_fields rc 1／reconcile rc 0／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
