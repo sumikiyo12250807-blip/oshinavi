@@ -1,0 +1,80 @@
+19:51:01 始め 鍵=なし
+19:51:01 未push の commit:
+42c26f6463d7 12/29 昼の便の終わり＝夜中へ渡す分を plan.md に・夜の公開と記事の道具
+782005db9077 12/29 夜の X 3本（12/30 発売）を予約した＝文・確かめ・台帳・plan.md
+b34b9e6908dc 12/29 1/2 発売のまとめ動画2本＝すちこ OK で仕上げに決まり（試し動画と長さ・絵が同じと確かめた）・SNS の文を今のカードと突き合わせ（plan.md に記録）
+f5ea7b6aa9ff 12/29 昼（commit だけ）：reconcile_eplus --third → fix_eplus_fails --apply（売り切れ・締切ずれを e+ の実ページどおりに）
+371f62149fbb 12/29 数字の日報（X・サイト・検索）＝主役をまとめのいちばん上に置く形の判定・台帳・フォロワー99を記録
+b199f7aa05c8 12/29 昼（commit だけ・公開は夜 19:45）：73526 新春イベント（1/4 大阪 A-kukan）を外した＝TIGET の 549962 が404・主催が作り直した 550783 は 73686 で載っている（出演者13人とも一致・売り場で確かめた）→ 画面の番人で確認
+99d50fdb6f5e 12/29 昼（commit だけ・公開は夜 19:45）：ぴあのまとめページに中身が全部入っていた1公演ページのカード16枚を、まとめのカードに寄せた（同じ文字・同じ締切の枠は1つに・残った枠は減っていない）→ 画面の番人 違反0・描画失敗0・二重登録0組。ぴあの照合は昼の見直しのあとに回す
+650b0adab4e0 12/29 昼の push のあと（commit だけ・公開は夜 19:45）：65323 口火vol.702・66279 月刊JACKPOT に、会場の楽屋A が自分で売っている配信の枠を足した（ツイキャスの売り場のページで 1/20 23:59 まで・1/25 23:59 までを確かめた）→ 画面の番人 違反0・描画失敗0。69652 のうさぎゆんのグッズ付きは、いつまで売るかが売り場に書いていないので足していない／plan.md に昼の push を記録
+
+19:53:23 l_slot_pref.py --apply rc 0
+fill_slot_pref: 県を入れる枠 0（0件）
+=== tools/fill_entry_pref.py --apply rc 0
+当てた 0 / 0件
+=== tools/pref_from_city_word.py --apply --nolock rc 0
+
+=== tools/fill_label_pref.py --apply rc 0
+fill_label_pref: 直す 0件 / apply=True → C:/Users/user/oshinavi/tmp/fill_label_pref.txt
+=== tools/fill_venue_from_slots.py --apply rc 0
+fill_venue_from_slots: 直す 0 / 会場は本当に1つ 4 / ぴあ・e+ の受付が無く読めない 35 428,1554,2133,4088,5339,5459,5597,6539,7541,8287,17323,22712,29309,29888,34296,36750,40653,46036,50742,51699,51843,52355,52357,55371,55992,55994,56974,57001,59924,60492,60516,65915,68153,69735,70947
+書いた 0件・venue_ok 34件
+=== tools/fix_stale_rep_link.py --apply rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_stale_rep_link.py rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_halfwidth_kana.py --apply rc 0
+fix_halfwidth_kana: 半角カナの欄 0（0件）
+=== tools/fill_genre_keywords.py --apply --nolock rc 0
+fill_genre_keywords: 足した 0件 {}
+=== tools/merge_cross_vendor.py --apply --nolock rc 0
+merge_cross_vendor: まとめた 0組 ／ 迷うので残した 139組
+=== tools/gate_cross_vendor_dup.py rc 4
+gate_cross_vendor_dup: 同じ公演が別の売り場で2枚 139組 → tmp/gate_cross_vendor_dup.txt
+=== tools/fold_parts.py --check rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/gate_fields.py rc 0
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 9件（売り場を見て手で直すか venue_ok へ）: 502,1308,2397,8396,9400,27857,38721,40650,67013
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 9） ===
+=== tools/gate_dup_cards.py rc 0
+二重登録 0組
+🟠 同じ公演の2枚かも（売り場で見る） 62086 ← 68864 ｜ Hi-Fi Un!corn ｜ Hi-Fi Un!corn
+🟠 同じ公演の2枚かも 1組
+=== tools/gate_today_started.py rc 0
+今日 2026-12-29 19:52 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+=== tools/gate_sweep_missed.py rc 0
+ぴあの見直し 抜けた日なし
+=== tools/gate_badge_render.py --today 2026-12-29,2026-12-30 rc 0
+[現在の index.html] 今日=2026-12-29 00:00：カード19509件・枠32987（売切表示7770・時刻付き23361）・A違反0・B0・C0・描画失敗0（7.0秒）
+[現在の index.html] 今日=2026-12-29 23:59：カード19509件・枠32775（売切表示7770・時刻付き22998）・A違反0・B0・C0・描画失敗0（6.7秒）
+[現在の index.html] 今日=2026-12-30 00:00：カード19509件・枠32352（売切表示7553・時刻付き22868）・A違反0・B0・C0・描画失敗0（6.4秒）
+[現在の index.html] 今日=2026-12-30 23:59：カード19509件・枠32117（売切表示7553・時刻付き22592）・A違反0・B0・C0・描画失敗0（6.3秒）
+=== tools/check_order.js rc 1
+     - SHE’S | 先着当日券受付（神奈川 11/15公演）10/31 12:00発売
+     - SHE’S | 先着当日券受付（京都 11/19公演）10/31 12:00発売
+     - SHE’S | 先着当日券受付（東京 11/25公演）10/31 12:00発売
+     - OKAMOTO’S | 抽選プレオーダー受付（東京 11/19 19:00公演）11/19 0:00発売
+=== tools/check_zero_badge.js rc 2
+  あと  2日 id24221 公演2026-12-31  吉本梨乃(vl)／池内響(Br)／阪哲朗(びわ湖ホール芸術監督)／大
+  あと  2日 id40941 公演2026-12-31  【2026年12月】「Kakeru翔パス」
+  … ほか110件
+=== tools/build_ai_page.py rc 0
+wrote 354 pages + sitemap.xml + index.html本体SSR埋込 (17677 tickets, today=2026-12-29)
+files 119 / 公式の名前 1479 -> C:\Users\user\oshinavi\tools\artist_official_x.json
+artist pages 11681 + 受付中なし 22220 + artists.html + sitemap (today=2026-12-29)
+=== tools/gate_artist_pages.py rc 0
+=== gate_artist_pages (today=2026-12-29) 一覧 11681組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+=== tools/compact_events.py --apply rc 0
+index.html：19509件  26.17MB → 26.17MB（-0.00MB）
+
+19:53:23 止める行: []
+20:00:47 commit rc=0  
+20:00:47 手元の最終更新 最終更新：2026年12月29日 19:52
+20:01:26 push rc=0  To https://github.com/***/oshinavi.git
+   b332ba3da3ef..f262bb54d604  main -> main
+
+20:04:18 公開の最終更新 最終更新：2026年12月29日 13:33
+20:05:20 公開の最終更新 最終更新：2026年12月29日 19:52
