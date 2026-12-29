@@ -17,6 +17,8 @@ os.makedirs(W, exist_ok=True)
 LK = D + 'index.lock'
 # 11/13→11/14：昨夜の続き（読んだページ・出演者は飛ばす）。組み立てと番人に昨夜は6時間かかった＝朝までに終わるよう 02:00 で集めるのを止める
 # 🆕12/10 深夜：日付を書いた形だと写すたびに前の日のまま（12/10 夜は 12/2 02:00 のまま＝始めてすぐ止まり候補0）→ 動いた日から次の 02:00 を出す（OV_STOP_H で時を変えられる）
+while datetime.datetime.now().hour in (6, 7, 8, 9) and not os.path.exists('tmp/x1230/am_seq30.done'):
+    time.sleep(20)
 _n = datetime.datetime.now()
 STOP = datetime.datetime.combine(_n.date() + datetime.timedelta(days=0), datetime.time(int(os.environ.get('OV_STOP_H', '3')), 0))
 # 🆕12/13：夜のうち（12時より後）に始まったら止めは翌日の 03:00／12/29 夜は楽天が 01:41 まで延びて e+ が 33分しか集められなかった＝始めてから最低 90分は集める

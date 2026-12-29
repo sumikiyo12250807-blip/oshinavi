@@ -39,7 +39,7 @@ if mode == 'sweep':
     t = run(['tools/reconcile_pia.py', '--ids', ids + ',69970,4634,4635,61051,51855,53752,47985,52359,51795,56990,51670,55345,53771,60353,66971'], 'rest29_rec.txt')
     W('照合 ' + ' '.join(l for l in t.splitlines() if '集計:' in l))
 else:
-    end = n.replace(hour=2, minute=15) if n.hour < 5 else n.replace(hour=6, minute=10)
-    ok = heal('all', [], '12/30 夜中（commit だけ）：ぴあ全体の締切の取り直し（heal_stale_deadlines --build → --apply）', max(60, int((end - n).total_seconds())))
+    end = n.replace(hour=2, minute=15) if n.hour < 5 else (n.replace(hour=6, minute=10) if n.hour < 6 else n.replace(hour=12, minute=0))
+    ok = heal('all', [], '12/30（commit だけ）：ぴあ全体の締切の取り直し（heal_stale_deadlines --build → --apply）', max(60, int((end - n).total_seconds())))
 W('おわり')
 sys.exit(0 if ok else 1)
