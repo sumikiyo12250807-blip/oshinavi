@@ -42,6 +42,9 @@ def add_nav(t):
         i = t.rindex('</style>')
         j = t[:i].rfind('\n') + 1
         t = t[:j] + CSS.replace('\n', nl) + t[j:]
+    if 'neon_sub.css' not in t:   # 12/30 トップと同じ「トリプルネオン」の色（css/neon_sub.css）
+        up = '../../' if '../../index.html' in t else '../'
+        t = t.replace('</head>', '<link rel="stylesheet" href="' + up + 'css/neon_sub.css?v=1230a">' + nl + '</head>', 1)
     if 'id="pkToTop"' not in t:
         k = t.rindex('</body>')
         t = t[:k] + BTN.replace('\n', nl) + t[k:]
