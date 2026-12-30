@@ -1,0 +1,6 @@
+:root { --accent:#ffe600; --accent2:#00e5ff; --bg2:#141414; --bg3:#232323; --text:#fff; --text-muted:#c4c4c4; --border:#4a4a4a;
+ --logo:#ffe600; --head:#111; --navink:#eee; --line:#111; --heroink:#111; --glow:3px 0 0 #00e5ff,-2px 0 0 #ff2b5e; --pageink:#2b2700; --pageaccent:#111;
+ --btn:#ff2b5e; --onbtn:#fff; --chip:#111; --chipline:#111; --chipink:#fff; --arrow:#ffe600; --side:repeating-linear-gradient(135deg,#ffe600 0 9px,#111 9px 18px); --datebg:#ffe600; --dateink:#111; --dateline:#ff2b5e; --sglow:none; --bglow:none; }
+body { background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),#ffe600; }
+.hero { padding:40px 14px 58px; background:repeating-linear-gradient(135deg,#111 0 16px,#ffe600 16px 32px) left bottom/100% 20px no-repeat; } .hero h1 { font-size:31px; }
+.event-card::before { width:10px; } .pickup .pk-sub { color:#00e5ff; }

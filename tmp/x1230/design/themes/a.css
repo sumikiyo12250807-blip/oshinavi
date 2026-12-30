@@ -1,0 +1,4 @@
+/* 1 白とピンク＝すっきり */
+:root { --accent:#d81b72; --accent2:#a3195b; --bg:#fff; --bg2:#fff; --bg3:#fff; --text:#2b1a24; --text-muted:#6f5a66; --border:#f3cfdf;
+ --logo:#d81b72; --herobg:#ffd9e8; --heroink:#8c0f4b; --btn:#d81b72; --onbtn:#fff; --chip:#fff; --chipline:#eeb3cc; --datebg:#ffeaf2; --r:16px; --rc:20px; }
+body { background:#fff6fa; }

@@ -1,0 +1,7 @@
+/* 3 紙のチケット＝カードが半券の形・朱色と緑 */
+:root { --accent:#d23b1e; --accent2:#0f5f56; --bg:#fff; --bg2:#fffdf6; --bg3:#fffdf6; --text:#2a2118; --text-muted:#6a5c4c; --border:#dcc9a4;
+ --logo:#d23b1e; --herobg:#d23b1e; --heroink:#fff; --btn:#0f5f56; --onbtn:#fff; --chip:#fffdf6; --chipline:#cdb88f; --datebg:#e3f1ea; --r:4px; --rc:4px; }
+body { background:#f6e7c4; }
+.event-card { border-color:#dcc9a4; overflow:visible; }
+.event-card::before { width:8px; background:radial-gradient(circle at 0 9px,#f6e7c4 5px,#d23b1e 5.5px) 0 0/8px 18px; }
+.ticket-section { border-top:2px dashed #cdb88f; }

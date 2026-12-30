@@ -1,0 +1,11 @@
+/* 4 ライブの照明＝今の紫と水色を残し、地を明るい色の移り変わりに・カードは白 */
+:root { --accent:#9a1fc0; --accent2:#006985; --bg:#fff; --bg2:#fff; --bg3:#fbf8ff; --text:#1f1233; --text-muted:#5d5170; --border:#dccbf2;
+ --logo:#fff; --herobg:transparent; --heroink:#fff; --btn:#7a1fd0; --onbtn:#fff; --chip:#fff; --chipline:#fff; --datebg:#e2f7fc; --r:18px; --rc:20px; }
+body { background:linear-gradient(180deg,#6a1fd0 0,#c22bb5 520px,#e0468f 1050px,#b58cf0 1700px,#8fdcf2 2600px,#8fdcf2 100%); }
+header { background:#4a129c; border-bottom:0; } nav a { color:#e9dcff; } nav a.active { color:#7ff0ff !important; }
+.hero h1 { font-size:29px; }
+.last-updated .lu-stamp, .last-updated .lu-note, .filter-label, .artists-link { color:#fff; }
+.result-meta, .result-meta span { color:#1f1233; }
+#searchInput { border-color:#fff; }
+.filter-btn.active, .genre-group:has(.filter-btn.active) > .genre-group-toggle { background:#1f1233; border-color:#1f1233; }
+.event-card::before { background:linear-gradient(180deg,#e040fb,#00c4e0); width:5px; }

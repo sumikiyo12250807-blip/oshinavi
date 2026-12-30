@@ -1,0 +1,67 @@
+/* トリプルネオン＝おっちゃんの案D（ピンク・水色・緑がほぼ同じ量）。すちこ 12/30「左がいいわ これを参考に考えて」 */
+:root { --p:#ff2fb4; --c:#19e6ff; --g:#4dff2e; --accent:#ff5cc6; --accent2:#19e6ff; --bg:#04070f; --bg2:#070c18; --bg3:#0b1424; --text:#fff; --text-muted:#b4c2d6; --border:#1d3c52; --red:#ff6b8f; --orange:#ffc04d; --green:#6dff52; --show:#ffc04d;
+ --glP:0 0 5px rgba(255,47,180,.95),0 0 16px rgba(255,47,180,.6); --glC:0 0 5px rgba(25,230,255,.95),0 0 16px rgba(25,230,255,.55); --glG:0 0 5px rgba(77,255,46,.9),0 0 16px rgba(77,255,46,.5); }
+body { background:linear-gradient(90deg,rgba(255,47,180,.16),transparent 22%,transparent 78%,rgba(77,255,46,.14)),#04070f; }
+header { background:rgba(4,7,15,.96); border-bottom:2px solid transparent; border-image:linear-gradient(90deg,var(--p),var(--c),var(--g)) 1; }
+.logo { background:none; color:#fff; -webkit-text-fill-color:#fff; } .logo::before { display:none; } nav a { color:#d5e2f0; } nav a.active { color:var(--c) !important; }
+.hero { position:relative; border:0; padding:92px 14px 118px; background:linear-gradient(180deg,transparent 62%,#04070f 99%),radial-gradient(ellipse 44% 34% at 50% 46%,rgba(4,7,15,.55),transparent),url(../img/neon_street.webp) center top/138% auto no-repeat; filter:none; }
+.hero h1 { animation:none; font-size:36px; line-height:1.3; font-style:italic; background:none; color:#fff; -webkit-text-fill-color:#fff; filter:none; text-shadow:-2px 0 10px var(--p),2px 0 12px var(--c),0 2px 4px #000; }
+.hero h1 br { display:inline; } .hero p { color:#fff; font-weight:700; text-shadow:0 0 6px #000,0 0 3px #000; }
+.last-updated { background:none; border:0; margin-top:-78px; position:relative; }
+.last-updated .lu-stamp { color:#fff; padding:8px 24px; border-radius:99px; border:2px solid transparent; background:linear-gradient(#070c18,#070c18) padding-box,linear-gradient(90deg,var(--p),var(--c)) border-box; box-shadow:-6px 0 14px rgba(255,47,180,.5),6px 0 14px rgba(25,230,255,.5); }
+.last-updated .lu-note { color:#c3d0e0; margin-top:10px; }
+.controls { background:none; border:0; padding:12px 14px 6px; gap:14px; }
+.search-wrap { max-width:none; padding:0; } .search-wrap::before, .search-wrap::after { display:none; }
+#searchInput { color:#fff; border-radius:99px; border:2.5px solid transparent; padding:16px 48px 16px 52px; background:linear-gradient(#070c18,#070c18) padding-box,linear-gradient(90deg,var(--p),var(--c) 55%,var(--g)) border-box; box-shadow:-5px 0 16px rgba(255,47,180,.5),5px 0 16px rgba(77,255,46,.4); } #searchInput::placeholder { color:#e3ecf6; }
+.artists-link { color:var(--c); }
+.filter-label { flex:0 0 100%; font-size:16px; font-weight:800; color:#fff; letter-spacing:1px; padding-left:34px; position:relative; }
+.filter-label::before { content:''; position:absolute; left:2px; top:2px; width:24px; height:18px; background:linear-gradient(115deg,transparent 0 20%,var(--p) 20% 38%,transparent 38% 52%,var(--c) 52% 70%,transparent 70%); }
+.filter-btn, .genre-group-toggle { background:#0a1a28; border:1.5px solid #3b7d9b; color:#fff; border-radius:9px; font-size:13px; font-weight:700; padding:9px 14px; box-shadow:none; backdrop-filter:none; } .filter-btn::before { display:none; }
+.gg-count { color:#b4c2d6; } .gg-arrow { color:var(--c); text-shadow:none; }
+.filter-btn.active, .genre-group:has(.filter-btn.active) > .genre-group-toggle { background:#d91391; border-color:#ff8ad6; color:#fff; text-shadow:none; box-shadow:var(--glP); }
+.filter-btn[data-status].active { background:#08636f; border-color:var(--c); box-shadow:var(--glC); }
+.filter-btn[data-region].active { background:#17690a; border-color:var(--g); box-shadow:var(--glG); }
+.filter-btn[data-status="soon"] { border-color:var(--g); box-shadow:var(--glG); } .filter-btn[data-status="urgent"] { border-color:var(--p); box-shadow:var(--glP); }
+/* 記事の枠＝帯の見出し＋光の写真 */
+body .pickup { border:0; border-radius:0; background:none; padding:0 14px 8px; margin-top:18px; }
+body .pickup .pk-label { display:block; font-size:18px; color:#fff; margin:0 -14px 10px; padding:10px 14px 10px 54px; background:linear-gradient(115deg,transparent 0 16px,var(--p) 16px 26px,transparent 26px 32px,var(--g) 32px 42px,transparent 42px),linear-gradient(115deg,#0b2233 0 62%,transparent 62.3%),linear-gradient(90deg,transparent 60%,var(--g)) left bottom/100% 2px no-repeat; border-top:1.5px solid rgba(25,230,255,.6); }
+body .pickup .pk-sub { color:var(--c); margin-bottom:6px; }
+body .pickup a.pk-item { position:relative; min-height:104px; padding:12px 26px 12px 142px; border-color:#1d3c52; }
+body .pickup a.pk-item::before { content:''; position:absolute; left:0; top:14px; width:128px; height:80px; border-radius:7px; border:1px solid #58a9c8; background:url(../img/neon_lights.webp) 0 0/200% auto; }
+body .pickup a.pk-item::after { content:''; position:absolute; right:6px; top:46px; width:11px; height:11px; border:solid var(--g); border-width:3px 3px 0 0; transform:rotate(45deg); }
+body .pickup a.pk-item:nth-of-type(3n+2)::before { background-position:100% 0; } body .pickup a.pk-item:nth-of-type(3n+2)::after { border-color:var(--c); }
+body .pickup a.pk-item:nth-of-type(3n)::before { background-position:0 100%; } body .pickup a.pk-item:nth-of-type(3n)::after { border-color:var(--p); }
+body .pickup .pk-i-name { color:#fff; text-decoration:none; } body .pickup .pk-i-line { text-decoration:none; font-size:13px; color:#dbe6f2; } body .pickup .pk-i-line b { color:var(--g); }
+body .pickup .pk-more { color:#fff; border:2px solid var(--c); border-radius:99px; background:#08283a; box-shadow:var(--glC); }
+/* カード＝角を切った枠・上の帯・光の写真 */
+main { padding:20px 12px; } .result-meta { color:#c3d0e0; } .event-list { gap:22px; }
+.event-card { --k1:var(--g); --k2:var(--c); border:0; border-radius:0; padding:16px 3px 12px; clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px));
+ background:linear-gradient(225deg,var(--k1) 0 16.5px,transparent 16.5px),linear-gradient(315deg,var(--k1) 0 16.5px,transparent 16.5px),linear-gradient(45deg,var(--k1) 0 16.5px,transparent 16.5px),linear-gradient(115deg,var(--p) 0 118px,transparent 118px) left top/100% 13px no-repeat,var(--bg2); box-shadow:inset 0 0 0 2.5px var(--k1),inset 0 0 20px color-mix(in srgb,var(--k1) 45%,transparent); }
+.event-card:nth-child(3n+2) { --k1:var(--p); } .event-card:nth-child(3n) { --k1:var(--c); }
+.event-card::before { display:none; }
+.card-body { position:relative; padding:14px 16px 0 140px; min-height:116px; }
+.card-body::before { content:''; position:absolute; left:16px; top:16px; width:110px; height:96px; border-radius:7px; border:1px solid #58a9c8; background:url(../img/neon_lights.webp) 0 0/200% auto; }
+/* 絵＝音楽は照明4種・スポーツは競技場・お笑い/怪談/トークはマイク・おでかけは観覧車・それ以外（舞台ほか）は幕 */
+.card-body::before { background-image:url(../img/neon_scenes.webp); }
+.event-card:is([data-genre="sports"],[data-genre="baseball"],[data-genre="soccer"],[data-genre="basketball"],[data-genre="volleyball"]) .card-body::before { background-position:100% 0; }
+.event-card:is([data-genre="owarai"],[data-genre="kaidan"],[data-genre="talkshow"]) .card-body::before { background-position:0 100%; }
+.event-card:is([data-genre="kids"],[data-genre="art"],[data-genre="hanabi"],[data-genre="gourmet"],[data-genre="gakusai"],[data-genre="event"],[data-genre="parking"],[data-genre="game"]) .card-body::before { background-position:100% 100%; }
+.event-card:is([data-genre="jpop"],[data-genre="rock"],[data-genre="classic"],[data-genre="jazz"],[data-genre="enka"],[data-genre="yougaku"],[data-genre="chanson"],[data-genre="anime"],[data-genre="idol"],[data-genre="utaite"],[data-genre="vocaloid"],[data-genre="kpop"],[data-genre="hiphop"],[data-genre="club"],[data-genre="hougaku"],[data-genre="musicfes"],[data-genre="musicetc"],[data-genre="douyou"],[data-genre="fes"],[data-genre="dinnershow"],[data-genre="youtuber"],[data-genre="vtuber"],[data-genre="tiktoker"],[data-genre="fanevent"]) .card-body::before { background-image:url(../img/neon_lights.webp); background-position:0 0; }
+.event-card:is([data-genre="jpop"],[data-genre="rock"],[data-genre="classic"],[data-genre="jazz"],[data-genre="enka"],[data-genre="yougaku"],[data-genre="chanson"],[data-genre="anime"],[data-genre="idol"],[data-genre="utaite"],[data-genre="vocaloid"],[data-genre="kpop"],[data-genre="hiphop"],[data-genre="club"],[data-genre="hougaku"],[data-genre="musicfes"],[data-genre="musicetc"],[data-genre="douyou"],[data-genre="fes"],[data-genre="dinnershow"],[data-genre="youtuber"],[data-genre="vtuber"],[data-genre="tiktoker"],[data-genre="fanevent"]):nth-child(4n+2) .card-body::before { background-position:100% 0; }
+.event-card:is([data-genre="jpop"],[data-genre="rock"],[data-genre="classic"],[data-genre="jazz"],[data-genre="enka"],[data-genre="yougaku"],[data-genre="chanson"],[data-genre="anime"],[data-genre="idol"],[data-genre="utaite"],[data-genre="vocaloid"],[data-genre="kpop"],[data-genre="hiphop"],[data-genre="club"],[data-genre="hougaku"],[data-genre="musicfes"],[data-genre="musicetc"],[data-genre="douyou"],[data-genre="fes"],[data-genre="dinnershow"],[data-genre="youtuber"],[data-genre="vtuber"],[data-genre="tiktoker"],[data-genre="fanevent"]):nth-child(4n+3) .card-body::before { background-position:0 100%; }
+.event-card:is([data-genre="jpop"],[data-genre="rock"],[data-genre="classic"],[data-genre="jazz"],[data-genre="enka"],[data-genre="yougaku"],[data-genre="chanson"],[data-genre="anime"],[data-genre="idol"],[data-genre="utaite"],[data-genre="vocaloid"],[data-genre="kpop"],[data-genre="hiphop"],[data-genre="club"],[data-genre="hougaku"],[data-genre="musicfes"],[data-genre="musicetc"],[data-genre="douyou"],[data-genre="fes"],[data-genre="dinnershow"],[data-genre="youtuber"],[data-genre="vtuber"],[data-genre="tiktoker"],[data-genre="fanevent"]):nth-child(4n) .card-body::before { background-position:100% 100%; }
+
+.genre-tag { border-radius:3px; } .event-artist { color:#ff8ad6; }
+.event-concert-date { background:none; border:0; color:#fff; padding:0; font-size:14.5px; line-height:1.55; }
+.ticket-section { border-top:0; margin-top:6px; padding:10px 16px 12px; } .card-footer { padding:4px 16px 12px; }
+.ticket-item { border-radius:9px; border-width:1.5px; }
+.ticket-item.status-urgent { border-color:var(--p); } .ticket-item.status-soon { border-color:var(--orange); } .ticket-item.status-normal { border-color:var(--c); } .ticket-item.status-selling { border-color:var(--g); }
+/* 売り場のボタン＝大きな横長・場所はいちばん下のまま（1つなら横いっぱい・2つ以上は並ぶ）・押すと沈む */
+.ticket-links { width:100%; }
+.ticket-link-btn.neon-go { flex:1 1 45%; max-width:560px; justify-content:center; padding:13px 12px; border-radius:99px; font-size:17px; font-weight:900; letter-spacing:1px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.5); background:linear-gradient(90deg,#d91391,#8a45c4 50%,#067f98); border:1.5px solid #dff; box-shadow:-3px 0 12px rgba(255,47,180,.55),3px 0 12px rgba(25,230,255,.55); transition:transform .06s ease; -webkit-tap-highlight-color:transparent; }
+.ticket-link-btn.neon-go:hover { opacity:1; transform:none; } .ticket-link-btn.neon-go:active { transform:translateY(3px); }
+.event-concert-date { display:block; } #searchInput:placeholder-shown { padding-right:12px; }
+@media (max-width:440px) { .hero h1 { font-size:32px; } #searchInput { padding-left:46px; } #searchInput::placeholder { font-size:14.5px; } .card-body { padding-left:122px; } .card-body::before { width:94px; height:84px; }
+  body .pickup a.pk-item { padding-left:102px; padding-right:20px; } body .pickup a.pk-item::before { width:90px; height:64px; } .ticket-link-btn.neon-go { font-size:15.5px; } }
+@media (min-width:701px) { .hero { padding:120px 24px 130px; background-size:auto,auto,cover; background-position:0 0,0 0,center 12%; } .hero h1 { font-size:46px; } .hero h1 br { display:none; } .controls { max-width:1000px; margin:0 auto; } .pickup { max-width:1000px; }
+  .event-info { min-width:0; } .card-body { padding-left:170px; min-height:132px; } .card-body::before { width:138px; height:112px; } }

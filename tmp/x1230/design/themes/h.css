@@ -1,0 +1,5 @@
+:root { --accent:#7dffea; --accent2:#8fe9ff; --bg2:#06327a; --bg3:#0a43a0; --text:#fff; --text-muted:#bcd9ff; --border:#2f74d6;
+ --logo:#fff; --head:#0428a0; --navink:#d6e8ff; --line:#7df3ff; --heroink:#fff; --glow:0 0 12px #7df3ff; --pageink:#eaf6ff; --pageaccent:#fff;
+ --btn:#ff3d8b; --onbtn:#fff; --chip:#0a43a0; --chipline:#7df3ff; --chipink:#fff; --arrow:#7dffea; --side:#ff3d8b; --datebg:#7df3ff; --dateink:#042a6e; --dateline:#ff3d8b; --sglow:0 0 14px rgba(125,243,255,.8); --bglow:0 0 14px rgba(255,61,139,.9); }
+body { background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/100% 26px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/26px 100%,linear-gradient(180deg,#0b5cff,#0a8cff 1200px,#1f6bff); }
+.hero { padding:50px 14px 46px; position:relative; background:radial-gradient(circle at 50% 50%,transparent 0 118px,rgba(125,243,255,.75) 119px 121px,transparent 122px 138px,rgba(125,243,255,.45) 139px 144px,transparent 145px); }

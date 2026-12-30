@@ -1,0 +1,7 @@
+/* 2 青空と黄色＝昼間のフェス */
+:root { --accent:#0a6fd6; --accent2:#0757a8; --bg:#fff; --bg2:#fff; --bg3:#f6fbff; --text:#10263d; --text-muted:#4d6478; --border:#bfdcf5;
+ --logo:#0757a8; --herobg:linear-gradient(180deg,#2f9bf0,#8fd0ff); --heroink:#062c57; --btn:#ffd21f; --onbtn:#10263d; --chip:#fff; --chipline:#9cc7ec; --datebg:#fff3b8; --r:12px; --rc:20px; }
+body { background:linear-gradient(180deg,#8fd0ff 0,#e4f4ff 700px,#e4f4ff 100%); }
+header { border-bottom:4px solid #ffd21f; }
+.event-card::before { width:6px; background:#ffd21f; }
+.event-concert-date { border-left-color:#ffd21f; }

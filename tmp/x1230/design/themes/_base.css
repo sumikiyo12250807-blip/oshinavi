@@ -1,0 +1,33 @@
+/* 4案に共通＝黒前提で直に書いてある色を、明るい地で読める色に置きかえる。案ごとの色は :root の変数で決める */
+:root { --red:#cf1f3f; --orange:#a85200; --green:#0a7440; --show:#c24a00; }
+.logo { background:none; -webkit-text-fill-color:var(--logo); color:var(--logo); }
+.logo::before { display:none; }
+.hero { background:var(--herobg); border-bottom:0; padding:38px 14px 34px; }
+.hero h1 { background:none; -webkit-text-fill-color:var(--heroink); color:var(--heroink); animation:none; filter:none; font-size:27px; }
+.hero p { color:var(--heroink); opacity:.92; }
+.last-updated, .controls { background:transparent; border-bottom:0; }
+.pickup { border:1px solid var(--border); border-radius:var(--r); }
+.pickup .pk-i-name { color:var(--text); text-decoration-color:var(--accent); }
+.pickup .pk-i-line { text-decoration:none; }
+.pickup .pk-more { color:var(--onbtn); background:var(--btn); border-color:var(--btn); border-radius:var(--r); }
+.search-wrap::before, .search-wrap::after { display:none; }
+.search-icon, #searchClear { color:var(--accent2); }
+#searchInput { background:#fff; border:2px solid var(--accent2); border-radius:var(--r); box-shadow:none; }
+#searchInput::placeholder { color:#5f6470; }
+.filter-btn, .genre-group-toggle { background:var(--chip); border:1px solid var(--chipline); color:var(--text); box-shadow:none; backdrop-filter:none; border-radius:var(--rc); }
+.filter-btn::before { display:none; }
+.filter-btn.active, .genre-group:has(.filter-btn.active) > .genre-group-toggle { background:var(--btn); border-color:var(--btn); color:var(--onbtn); text-shadow:none; box-shadow:none; }
+.gg-arrow { color:var(--accent); text-shadow:none; }
+.event-card { border-radius:var(--r); }
+.event-card::before { background:var(--accent); }
+.event-concert-date { background:var(--datebg); color:var(--accent2); border-left-color:var(--accent2); }
+.genre-tag { filter:brightness(.55) saturate(1.7); background:transparent; }
+.show-date { color:var(--show); }
+.ticket-item { border-width:1.5px; border-radius:calc(var(--r) * .7); }
+.ticket-item.status-urgent { border-color:var(--red); } .ticket-item.status-soon { border-color:#e39a4a; }
+.ticket-item.status-normal { border-color:var(--accent2); } .ticket-item.status-selling { border-color:#4fb583; }
+.ticket-dot { box-shadow:none !important; }
+.ticket-half .half-dl { color:var(--text-muted); } .ticket-half.pia { color:#d0114f; } .ticket-half.fany { color:#8a6400; } .ticket-half.eplus { color:#0a6a9c; }
+/* 見本を撮る時だけ＝色の切りかわりの途中が写らないように */
+*, *::before, *::after { transition:none !important; animation:none !important; }
+.search-wrap { max-width:none; }
