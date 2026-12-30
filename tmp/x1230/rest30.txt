@@ -1,0 +1,22 @@
+00:30:22 開始 sweep
+00:31:20 === build rc 0
+00:31:23 === tools/heal_stale_deadlines.py --apply --ids 523,3834,36105,52355,55976,61411,64953,69488,6 rc 0
+00:31:23 sweep 止まった 7：['523', '3676', '3834', '5181', '36105', '55976', '59966']
+00:31:25 === tools/heal_union_stale.py --ids-src --apply rc 0
+00:31:28 === tmp/heal_head_compare_1805.py rc 0
+00:31:28 sweep HEAD比べ 枠が消えたエントリ 1件（全 19425件中）
+00:31:31 === tools/compact_events.py --apply rc 0
+00:31:31 🚨 sweep 枠が消えた or 画面の番人＝commit しない（あたしが見る）
+00:32:08 === tools/reconcile_pia.py --ids 523,3834,36105,52355,55976,61411,64953,69488,69940,42561,7296 rc 1
+00:32:08 照合 === 集計: OK 11 / 🚨MISSING 2 / ⚠️DROP 3 / 💤STALE 6 / ❌FETCH 0 / ❌QC 1 ===
+00:32:08 おわり
+03:03:58 開始 all
+04:33:58 === build rc 0
+04:34:00 === tools/heal_stale_deadlines.py --apply rc 0
+04:34:00 all 止まった 45：['21', '1308', '1334', '1401', '2121', '2342', '2496', '2990', '3481', '3533', '3879', '4500', '4634', '4690', '4898', '5043', '5044', '5436', '5458', '7845']
+04:34:04 === tools/heal_union_stale.py --full-src --apply rc 0
+04:34:07 === tmp/heal_head_compare_1805.py rc 0
+04:34:07 all HEAD比べ 枠が消えたエントリ 0件（全 19398件中）
+04:34:09 === tools/compact_events.py --apply rc 0
+04:34:25 === tools/gate_badge_render.js rc 0
+04:34:25 画面の番人 all 描画失敗0
