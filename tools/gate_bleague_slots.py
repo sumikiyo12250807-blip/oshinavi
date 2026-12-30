@@ -211,10 +211,11 @@ def check_entry(e, html, stock, clubnames, today, now):
         want = '%s／%s' % tuple(full)
         if all(a in clubnames for a in ha) and e.get('artist') != want:
             ng.append('対戦カードが違う: 登録「%s」／ページ「%s」' % (e.get('artist'), want))
-        if not (e.get('name') or '').startswith('%s対%s（%s）' % (full[0], full[1], vn)) and all(a in clubnames for a in ha):
+        sp = lambda x: re.sub(r'\s+', ' ', x or '').strip()   # 2026-12-31 カード名は空白を1つに詰めて作る＝比べる側も詰める（アースフレンズ東京Z 5試合・長崎ヴェルカ EASL が毎晩はじかれていた）
+        if not sp(e.get('name')).startswith(sp('%s対%s（%s）' % (full[0], full[1], vn))) and all(a in clubnames for a in ha):
             ng.append('カード名の頭が「ホーム対アウェイ（会場）」でない: %s' % e.get('name'))
         grp = (evd.get('eventGroupSummary') or {}).get('name') or ''
-        if grp and not (e.get('name') or '').endswith(grp):
+        if grp and not sp(e.get('name')).endswith(sp(grp)):
             ng.append('大会名がカード名に無い: %s' % grp)
     ng = [x for x in ng if not x.startswith('ℹ️')]
     return ng

@@ -135,8 +135,10 @@ def build(ev, today, now, notes=None):
         artist = name
     name = re.sub(r'\s+', ' ', name).strip()
     # 2026-11-24 抜き打ち 57757：シーズンシート・席パック＝販売用の器（器の日付に試合は無い）＝試合として出さない
-    SEASON = bool(re.search(r'シーズンシート|シーズンチケット|シーズンパス|年間シート|パック|プラン', name)) or (home and away and home == away)
-    if SEASON:
+    SEASON = bool(re.search(r'シーズンシート|シーズンチケット|パッケージ|シーズンパス|年間シート|パック|プラン', name)) or bool(home and away and home == away and d.get('displayFormat') == 'MATCH_EVENT')
+    # 2026-12-31 ホーム＝アウェイでも試合の形でない催し（オールスター・ライブビューイング）は1日の公演として出す
+    SOLO = not SEASON and bool(home and away and home == away)
+    if SEASON or SOLO:
         artist = home or artist.split('／')[0]
         name = name.replace('%s対%s（%s） ' % (home, away, venue or '会場未定'), '').strip() or name
         if artist not in name:
@@ -199,7 +201,7 @@ def build(ev, today, now, notes=None):
         'artist': artist,
         'name': name,
         'date': date,
-        'dateLabel': ('ホームゲームの席のセット販売（%s）' % (pref or venue or '')) if SEASON else (jp(date) + (' %s試合開始' % stime if stime else '')),
+        'dateLabel': ('ホームゲームの席のセット販売（%s）' % (pref or venue or '')) if SEASON else (jp(date) + ((' %s開始' if SOLO else ' %s試合開始') % stime if stime else '')),
         'venue': venue or '（会場未定）',
         'prefecture': pref,
         'genre': 'new',
