@@ -131,7 +131,7 @@ def top_section(live):
     .pickup a.pk-more::after {{ content: ' →'; }}
 {ITEM_CSS}
   </style>
-  <span class="pk-label">📖 ピックアップ記事</span>
+  <span class="pk-label">ピックアップ記事</span>
   <p class="pk-sub">公演が終わるまで載せている記事よ（新しい順）</p>
 {items}
   <a class="pk-more" href="pickup/index.html" target="_blank" rel="noopener">記事の一覧（{len(live)}本）</a>
