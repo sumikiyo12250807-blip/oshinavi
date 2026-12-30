@@ -73,9 +73,6 @@ W('待つ')
 while time.strftime('%H:%M') < '13:02' or not os.path.exists(D + 'am_seq30.done'):
     time.sleep(10)
 W('開始')
-ALL_OK = os.path.exists(D + 'heal_all30.ok')            # 全体の控えは、先に回した --build が終わってから（ぴあは同時に1本）
-while not ALL_OK:
-    time.sleep(5); ALL_OK = os.path.exists(D + 'heal_all30.ok')
 OK1, OK2 = [True], [True]
 # 1) e+ 今日発売
 lock('noon30_eplus')
@@ -91,9 +88,6 @@ pia = sorted(set(by.get('pia', [])))
 ids = ','.join(map(str, pia))
 lock('noon30_heal')
 try:
-    ta = run(['tools/heal_stale_deadlines.py', '--apply'], 'noon30_all_apply.txt')
-    union_if_blocked(ta, 'all')
-    ha = run(['tmp/heal_head_compare_1805.py'], 'noon30_all_hc.txt'); W('全体 HEAD比べ %s' % (ha.strip().splitlines()[-1] if ha.strip() else '?'))
     run(['tools/heal_stale_deadlines.py', '--ids', ids, '--build'], 'noon30_build.txt')
     t = run(['tools/heal_stale_deadlines.py', '--apply', '--ids', ids], 'noon30_apply.txt')
     union_if_blocked(t, 'today')
@@ -124,7 +118,7 @@ W('今日発売の番人 %s' % (gt.strip().splitlines()[0] if gt.strip() else '?
 if '🚨' in gt:
     W('🚨 発売時刻を過ぎたのに締切の無い枠がある＝noon30_gate_today.txt を見て、売り場のページで直す（あたしが見る）')
 OK1[0] = OK1[0] and render('today')
-msg('msg_noon30.txt', '全体の締切の取り直し・12/30 昼（commit だけ）：e+ heal_eplus_started --apply／今日発売のぴあ %d件を heal --ids（鍵の中で build → apply・止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids／check_unknown_end' % len(pia))
+msg('msg_noon30.txt', '12/30 昼（commit だけ）：e+ heal_eplus_started --apply／今日発売のぴあ %d件を heal --ids（鍵の中で build → apply・止まった分は足し算・HEAD比べ・compact）→ reconcile_pia --ids／check_unknown_end' % len(pia))
 if OK1[0]:
     run(['tmp/x1112/commit.py', D + 'msg_noon30.txt', D + 'noon30.py', D + 'noon30.txt'], 'noon30_commit.txt')
 else:
@@ -134,7 +128,7 @@ else:
 def push_noon():
     while time.strftime('%H:%M') < '13:31':
         time.sleep(30)
-    while not os.path.exists(D + 'fixes30.done') and time.strftime('%H:%M') < '13:45':
+    while not os.path.exists(D + 'fixes30.done') and time.strftime('%H:%M') < '13:52':
         time.sleep(10)
     W('push の窓に入った')
     r = subprocess.run([sys.executable, 'tmp/x1121/prepush.py', '--no-rec'], capture_output=True, text=True, encoding='utf-8', errors='replace', env=env)
