@@ -65,17 +65,19 @@ main { padding:14px 12px; } .event-list { gap:26px; }
 a.ticket-item-link:hover { box-shadow:none; background:rgba(25,230,255,.07); }
 /* ボタン＝全部ネオン。ホテルがいちばん上で大きい・売り場はいちばん下・押すと沈む */
 .hotel-wide { margin:8px 12px 2px; } .card-footer { display:block; padding:6px 12px 6px; } .ticket-price { display:none; } .ticket-links { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; } .ticket-links > span { grid-column:1/-1; }
-.nb, .ticket-link-btn.nb { display:flex; align-items:center; justify-content:center; gap:8px; max-width:none; border-radius:99px; padding:12px 8px; font-size:14px; line-height:1.25; letter-spacing:0; font-weight:900; text-align:center; text-decoration:none; white-space:normal; color:#fff; background:rgba(8,24,38,.9); border:1.8px solid var(--c); box-shadow:0 0 10px rgba(25,230,255,.45),inset 0 0 10px rgba(25,230,255,.18); transition:transform .06s ease; -webkit-tap-highlight-color:transparent; }
-.nb .ni { width:21px; height:21px; } .nb.nb-full { grid-column:1/-1; }
-.nb.nb-cd, .ticket-link-btn.nb.nb-cd { border-color:var(--p); box-shadow:0 0 10px rgba(255,47,180,.55),inset 0 0 10px rgba(255,47,180,.2); }
-.nb.nb-hot, .ticket-link-btn.nb.nb-hot { grid-column:1/-1; padding:10px 14px; font-size:16.5px; color:#031006; background:linear-gradient(180deg,#8dff6a,#38f01e); border-color:#c8ffb8; box-shadow:0 0 16px rgba(77,255,46,.75),inset 0 1px 0 rgba(255,255,255,.7); } .nb-hot .ni { width:26px; height:26px; } .nb-hot .hw-1, .nb-hot .hw-2 { display:block; } .nb-hot .hw-1 { font-size:11.5px; font-weight:800; }
+/* 12/30 夜 すちこ「うちわのボタンがしょぼくて浮いてる・チケット売り場より大事・CD や Amazon Music も目立たせないと」＝お金になるボタンは全部ホテルと同じ大きさ・同じ塗り（色だけ違う）、売り場は線だけ */
+.nb, .ticket-link-btn.nb { --t:#ff7fd3; --b:#ff1f9c; --s:255,47,180; display:flex; align-items:center; justify-content:center; gap:9px; max-width:none; min-height:56px; box-sizing:border-box; border-radius:99px; padding:9px 12px; font-size:16.5px; line-height:1.3; letter-spacing:0; font-weight:900; text-align:center; text-decoration:none; white-space:normal; color:#1a0210; background:linear-gradient(180deg,var(--t),var(--b)); border:2px solid rgba(255,255,255,.75); box-shadow:0 0 18px rgba(var(--s),.8),inset 0 1.5px 0 rgba(255,255,255,.75); transition:transform .06s ease; -webkit-tap-highlight-color:transparent; }
+.nb .ni { width:28px; height:28px; } .nb.nb-full { grid-column:1/-1; }
+.nb.nb-cd, .ticket-link-btn.nb.nb-cd { --t:#8ff5ff; --b:#14cdf0; --s:25,230,255; color:#00161c; }
+.nb.nb-mu, .ticket-link-btn.nb.nb-mu { --t:#ffe98a; --b:#ffbe1a; --s:255,196,40; color:#1c1200; } .nb-mu span { word-break:keep-all; } @media (min-width:441px) { .nb.nb-mu, .ticket-link-btn.nb.nb-mu { font-size:15px; white-space:nowrap; } }
+.nb.nb-hot, .ticket-link-btn.nb.nb-hot { --t:#8dff6a; --b:#38f01e; --s:77,255,46; color:#031006; grid-column:1/-1; } .nb-hot .hw-1, .nb-hot .hw-2 { display:block; } .nb-hot .hw-1 { font-size:11.5px; font-weight:800; }
 .nb:hover, .ticket-link-btn.nb:hover { opacity:1; transform:none; } .nb:active, .ticket-link-btn.nb:active { transform:translateY(3px); }
-.ticket-link-btn.neon-go { grid-column:1/-1; max-width:none; padding:13px; font-size:18px; background:linear-gradient(90deg,#ff2fa8,#c04be0 48%,#12b9dc); border:1.5px solid #ffd6f2; box-shadow:-5px 0 18px rgba(255,47,180,.75),5px 0 18px rgba(25,230,255,.7); }
+.ticket-link-btn.neon-go { grid-column:1/-1; max-width:none; padding:10px; font-size:15px; text-shadow:none; color:#d9f6ff; background:linear-gradient(#071420,#071420) padding-box,linear-gradient(90deg,var(--p),var(--c)) border-box; border:1.8px solid transparent; box-shadow:none; }
 footer a { color:#7df1ff; }
 /* 下の固定バナー＝白い帯をやめて黒＋ネオンの線（12/30 すちこ「白いところ どうにかならない？」）。バナーの絵そのものは売り手の物なので変えない */
 .fixed-banner { background:rgba(3,5,11,.92); border-top:2px solid transparent; border-image:linear-gradient(90deg,var(--p),var(--c) 50%,var(--g)) 1; box-shadow:0 -4px 16px rgba(25,230,255,.3); } .fixed-banner-close { background:#08283a; border:1px solid var(--c); }
 @media (max-width:440px) { body::before { background-position:0 0,0 0,52% -40px; } .hero h1 { font-size:33px; } .hero p { font-size:13px; } .filter-btn, .genre-group-toggle { font-size:12px; gap:3px; }
-  .card-body { padding:10px 8px 0 118px; } .card-body::before { left:8px; width:98px; height:84px; } .event-name, .event-name.solo { font-size:16.5px; } .ticket-section { padding-left:8px; padding-right:8px; } .ticket-date { font-size:15px; } .hotel-wide { margin-left:8px; margin-right:8px; } .card-footer { padding-left:8px; padding-right:8px; } .nb, .ticket-link-btn.nb { font-size:13px; } .nb.nb-hot, .ticket-link-btn.nb.nb-hot { font-size:15px; } .ticket-link-btn.neon-go { font-size:16.5px; }
+  .card-body { padding:10px 8px 0 118px; } .card-body::before { left:8px; width:98px; height:84px; } .event-name, .event-name.solo { font-size:16.5px; } .ticket-section { padding-left:8px; padding-right:8px; } .ticket-date { font-size:15px; } .hotel-wide { margin-left:8px; margin-right:8px; } .card-footer { padding-left:8px; padding-right:8px; } .nb, .ticket-link-btn.nb { font-size:14.5px; padding:8px 9px; gap:7px; } .nb .ni { width:24px; height:24px; } .ticket-link-btn.neon-go { font-size:14.5px; }
   body .pickup a.pk-item { padding-left:108px; } body .pickup a.pk-item::before { width:96px; height:84px; background-position:0 6%; } body .pickup a.pk-item:nth-of-type(3n+2)::before { background-position:100% 6%; } body .pickup a.pk-item:nth-of-type(3n)::before { background-position:0 100%; } body .pickup a.pk-item::after { top:46px; } body .pickup .pk-i-line:last-child { white-space:normal; } body .pickup .pk-i-line:last-child b { display:block; } }
 @media (min-width:701px) { body::before { background-size:auto,auto,cover; background-position:0 0,0 0,center 7%; } .hero { padding:96px 24px 20px; } .hero h1 { font-size:44px; } .last-updated .lu-note { font-size:12px; } .filter-row { grid-template-columns:repeat(8,minmax(0,1fr)); }
   .card-body { padding-left:176px; min-height:138px; } .card-body::before { width:150px; height:112px; } .event-name, .event-name.solo { font-size:21px; } .ticket-links, .hotel-wide { max-width:600px; margin-left:auto; margin-right:auto; } }
@@ -98,7 +100,7 @@ while True:
 try:
     s = io.open('index.html', encoding='utf-8', newline='').read(); E = C.load(s)
     if 'neon_v2.css' in s:
-        out = re.sub(r'neon_v2\.css\?v=\w+', 'neon_v2.css?v=' + VER, s)
+        out = re.sub(r'neon_v2\.css\?v=\w+', 'neon_v2.css?v=' + VER, s); q = '/CD|セブンネット/.test(label) ? " nb-cd" : "")'; out = out.replace(q, q[:-3] + '/Music/.test(label) ? " nb-mu" : "")')
     else:
         s0, end, _ = C.locate(s); A, B = s[:s0], s[end:]; NL = '\r\n'
         def r(where, a, b):
@@ -123,7 +125,7 @@ try:
             '    const nbIcon = (l) => /ホテル/.test(l) ? "bed" : /Music/.test(l) ? "head" : /CD|セブンネット|DVD/.test(l) ? "cd" : /耳栓/.test(l) ? "head" : /オペラグラス/.test(l) ? "opera" : /ぬりえ/.test(l) ? "pen" : /書籍|絵本|著書/.test(l) ? "book" : /うちわ/.test(l) ? "fan" : "bag";',
             '    const nbSvg = (k) => `<svg class="ni" aria-hidden="true"><use href="#ni-${k}"/></svg>`;',
             '    const btnInner = (icon, label) => `${nbSvg(nbIcon(label))}<span>${label}</span>`;',
-            '    const btnImgCls = (label) => " nb" + (/ホテル/.test(label) ? " nb-hot" : /CD|セブンネット/.test(label) ? " nb-cd" : "") + (BTN_WIDE[label] ? " nb-w" : "");', '']))
+            '    const btnImgCls = (label) => " nb" + (/ホテル/.test(label) ? " nb-hot" : /CD|セブンネット/.test(label) ? " nb-cd" : /Music/.test(label) ? " nb-mu" : "") + (BTN_WIDE[label] ? " nb-w" : "");', '']))
         a = B.index('<a class="hotel-wide-btn hw-txt"'); b = B.index('</a></div>`', a); h = B[a:b]
         nh = h.replace('class="hotel-wide-btn hw-txt"', 'class="nb nb-hot"'); nh = re.sub(r'<img src="img/btn_hotel_wide_blank\.png"[^>]*><span class="hw-t">', '${nbSvg("bed")}<span>', nh); assert nh.count('nbSvg') == 1
         r('B', h, nh)

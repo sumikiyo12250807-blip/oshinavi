@@ -42,7 +42,7 @@ if p.returncode == 0:
             w('ERR %s' % e)
         time.sleep(60)
     # 新しい見た目のファイルが本番で開くか
-    for f in ('css/neon.css', 'css/neon_v2.css', 'css/neon_sub.css', 'img/neon_street2.webp', 'img/neon_lights2.webp', 'img/neon_scenes.webp', 'pickup/index.html', 'contact.html'):
+    for f in ('css/neon.css', 'css/neon_v2.css', 'css/neon_sub.css', 'css/neon_genres.css', 'img/neon_genres.webp', 'img/neon_street2.webp', 'img/neon_lights2.webp', 'img/neon_scenes.webp', 'pickup/index.html', 'contact.html'):
         try:
             q = urllib.request.urlopen(urllib.request.Request('https://oshinavi.jp/%s?n=%d' % (f, time.time()), headers={'User-Agent': 'Mozilla/5.0'}), timeout=30)
             b = q.read(); w('本番 %s %d %d字 手元 %d字' % (f, q.status, len(b), os.path.getsize(f)))
