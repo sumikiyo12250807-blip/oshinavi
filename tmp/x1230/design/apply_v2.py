@@ -62,7 +62,17 @@ main { padding:14px 12px; } .event-list { gap:26px; }
 .ticket-item > * { grid-column:2; justify-self:end; } .ticket-item > .ticket-type { grid-column:1; grid-row:1/span 3; justify-self:start; font-size:12.5px; }
 .ticket-date { font-size:17px; margin:0; text-align:right; } .ticket-date-soldout-note { font-size:12px; } .ticket-countdown { font-size:10.5px; } .ticket-countdown.today { font-size:12px; padding:3px 9px; } .show-date { font-size:1.08em; color:#fff; }
 .ticket-item > .ticket-halves { grid-column:1/-1; grid-row:4; justify-self:stretch; margin:6px 0 0; border:1px solid #2f6a86; border-radius:8px; } .ticket-half { padding:7px 4px; font-size:15px; }
-a.ticket-item-link:hover { box-shadow:none; background:rgba(25,230,255,.07); }
+/* 箱＝12/30 21時 すちこ「どこをポチれば飛べるか分かりにくい・囲った方がいい」。色は発売の状態・押して飛べる箱だけ右に ＞ ・押すと沈む */
+.ticket-section { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+.ticket-item, .ticket-item[class*="status-"], .ticket-section .ticket-item:first-child { --q:#3b5566; border:1.5px solid var(--q); border-radius:11px; padding:10px 12px; }
+.ticket-item.status-urgent[class] { --q:var(--p); } .ticket-item.status-soon[class] { --q:var(--orange); } .ticket-item.status-normal[class] { --q:var(--c); } .ticket-item.status-selling[class] { --q:var(--g); }
+.ticket-section a.ticket-item-link[class] { padding-right:30px; background:#0a1b2a; transition:transform .06s ease; -webkit-tap-highlight-color:transparent; } a.ticket-item-link:not(.soldout) { box-shadow:0 0 10px -2px var(--q),inset 0 1px 0 rgba(255,255,255,.12); }
+a.ticket-item-link::after { content:""; position:absolute; right:13px; top:50%; width:8px; height:8px; margin-top:-5px; border:solid var(--q); border-width:3px 3px 0 0; transform:rotate(45deg); }
+.ticket-section a.ticket-item-link[class]:hover { background:#10293d; } a.ticket-item-link:active, .ticket-half:active { transform:translateY(3px); }
+.ticket-item > .ticket-halves { border:0; gap:8px; margin-top:8px; } .ticket-half, .ticket-half + .ticket-half { border:1.5px solid currentColor; border-radius:9px; background:#0a1b2a; }
+@media (max-width:440px) { .ticket-section .ticket-item[class] { display:flex; flex-flow:row wrap; align-items:center; gap:5px 10px; } .ticket-section .ticket-item > .ticket-type, .ticket-section .ticket-item > .ticket-halves { flex:1 1 100%; margin-left:0; margin-right:0; } .ticket-section .ticket-item > .ticket-date { padding-left:12px; text-align:left; font-size:17px; } }
+@media (max-width:374px) { .ticket-section .ticket-item[class] { gap:5px 7px; } .ticket-section .ticket-countdown { font-size:9.5px; letter-spacing:0; padding-left:5px; padding-right:5px; } }
+/* 箱おわり */
 /* ボタン＝全部ネオン。ホテルがいちばん上で大きい・売り場はいちばん下・押すと沈む */
 .hotel-wide { margin:8px 12px 2px; } .card-footer { display:block; padding:6px 12px 6px; } .ticket-price { display:none; } .ticket-links { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; } .ticket-links > span { grid-column:1/-1; }
 /* 12/30 夜 すちこ「うちわのボタンがしょぼくて浮いてる・チケット売り場より大事・CD や Amazon Music も目立たせないと」＝お金になるボタンは全部ホテルと同じ大きさ・同じ塗り（色だけ違う）、売り場は線だけ */

@@ -14,6 +14,7 @@ def add(f, n):
 T = lambda e: e.get('tickets') or []
 add(lambda e: '大川興業のインデペンデンス' in e['name'], 1)
 add(lambda e: e['id'] == 71665, 1)
+add(lambda e: any('一般発売' in t['type'] and 'fany' in (t.get('url') or '') and not t.get('soldout') for t in T(e)) and any('pia.jp' in (t.get('url') or '') and '一般発売' in t['type'] and not t.get('soldout') for t in T(e)) and len(T(e)) < 5, 2)  # SPLIT
 add(lambda e: (e.get('vcBanner') or {}).get('kind') == 'prods' and (e.get('links') or {}).get('amazon'), 1)
 add(lambda e: any(t.get('soldout') for t in T(e)) and any(t.get('saleUntilSoldOut') for t in T(e)), 1)
 add(lambda e: e.get('showSalePeriod') and e.get('date', '') > '2027-02', 1)
