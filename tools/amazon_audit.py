@@ -74,7 +74,7 @@ def probe(kw, with_cd=True):
     🚨data-asinの数で判定してはいけない＝Amazonは0件でも「関連商品」を24枚並べる。
     「くらら開館10周年記念事業…」が3件で当たり判定になり、由紀さおり・安田祥子が
     0件で捨てられかけた（2026-07-30）。**商品名に検索語が入っているか**で数える。"""
-    req = urllib.request.Request(amazon_url(kw, with_cd), headers=HEADERS)
+    req = urllib.request.Request(re.sub(r'&tag=[^&]*', '', amazon_url(kw, with_cd)), headers=HEADERS)  # 12/30 紹介の印を外して開く＝自分たちの調べを客のクリックに数えさせない
     try:
         h = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace')
     except Exception as ex:
