@@ -2,6 +2,7 @@
 #   python cd_fill.py copy          … 同じ歌手・同じジャンルのほかのカードで確かめ済みの CD 検索を写す
 #   python cd_fill.py probe [件数] [分] … Amazon で1組ずつ見る（8秒おき・紹介の印なし）→ tmp/amazon_cd_probe.json に貯める
 #   python cd_fill.py apply         … 貯めた分のうち CD があった名前をカードに足す
+# apply は台帳で ok:true の名前だけ（12/30「ダウト」に「ノー・ダウト」が当たった＝商品名を読んで本人のCDと確かめてから ok を付ける）
 import collections, datetime, html, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 os.chdir('C:/Users/user/oshinavi'); sys.path.insert(0, 'tools'); sys.stdout.reconfigure(encoding='utf-8')
 import compact_events as C
@@ -44,7 +45,7 @@ elif mode == 'apply':
         d = []
         for e in E:
             r = J.get(K(e.get('artist')))
-            if r and r['n'] >= 1 and lacks(e) and not SP.search(e['artist']): put(e, amazon_url(r['name'], True)); d.append((e['id'], e['artist'], r['n'], r['ex'][:30]))
+            if r and r['n'] >= 1 and r.get('ok') and lacks(e) and not SP.search(e['artist']): put(e, amazon_url(r['name'], True)); d.append((e['id'], e['artist'], r['n'], r['ex'][:30]))
         return d
     d = write(fn); print('足した', len(d)); [print(x) for x in d]
 else:
