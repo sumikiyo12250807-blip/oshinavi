@@ -61,7 +61,7 @@ def union_if_blocked(t, tag):
         if b:
             io.open('tmp/heal_blocked_hold_1805.txt', 'w', encoding='utf-8').write(','.join(b))
             W('%s 止まった %d：%s' % (tag, len(b), b[:20]))
-            run(['tools/heal_union_stale.py', '--ids-src', '--apply'], 'noon29_%s_union.txt' % tag)
+            run(['tools/heal_union_stale.py', '--full-src' if tag == 'all' else '--ids-src', '--apply'], 'noon29_%s_union.txt' % tag)   # 🆕12/30 全体の取り直し（all）の控えは heal_stale.json
 def render(tag):
     t = run(['tools/gate_badge_render.js'], 'noon29_render_%s.txt' % tag)
     ok = '描画失敗0' in t
