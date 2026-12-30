@@ -62,6 +62,12 @@ main { padding:14px 12px; } .event-list { gap:26px; }
 .ticket-item > * { grid-column:2; justify-self:end; } .ticket-item > .ticket-type { grid-column:1; grid-row:1/span 3; justify-self:start; font-size:12.5px; }
 .ticket-date { font-size:17px; margin:0; text-align:right; } .ticket-date-soldout-note { font-size:12px; } .ticket-countdown { font-size:10.5px; } .ticket-countdown.today { font-size:12px; padding:3px 9px; } .show-date { font-size:1.08em; color:#fff; }
 .ticket-item > .ticket-halves { grid-column:1/-1; grid-row:4; justify-self:stretch; margin:6px 0 0; border:1px solid #2f6a86; border-radius:8px; } .ticket-half { padding:7px 4px; font-size:15px; }
+/* 並び＝12/30 すちこ「ピンクの文字が絵の横・白い文字は絵の下に統一」。携帯だけ。長い出演者は絵の下まで回りこむ・出演者と公演名が同じカードはその名前をピンクで横に */
+@media (max-width:440px) { .event-info > .event-name, .event-info > .event-name.solo ~ .event-concert-date, .event-info > .event-name.solo ~ .article-btn { clear:both; }
+  .event-info > .event-artist, .event-info > .event-name.solo { clear:none; color:#ff8ad6; font-size:14px; line-height:1.4; font-weight:800; margin-bottom:0; } .event-info > .event-name.solo { font-size:16.5px; }
+  .event-info > .event-artist:not(.ev-long), .event-info > .event-name.solo:not(.ev-long) { display:flex; align-items:center; min-height:88px; } .longrun-badge + .event-artist:not(.ev-long), .longrun-badge + .event-name.solo:not(.ev-long) { min-height:58px; }
+  .event-info > .event-artist.ev-long { font-size:12.5px; } .event-info > .event-name:not(.solo) { padding-top:6px; } .event-info > .article-btn { display:table; } }
+/* 並びおわり */
 /* 箱＝12/30 21時 すちこ「どこをポチれば飛べるか分かりにくい・囲った方がいい」。色は発売の状態・押して飛べる箱だけ右に ＞ ・押すと沈む */
 .ticket-section { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
 .ticket-item, .ticket-item[class*="status-"], .ticket-section .ticket-item:first-child { --q:#3b5566; border:1.5px solid var(--q); border-radius:11px; padding:10px 12px; }

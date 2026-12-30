@@ -15,6 +15,8 @@ T = lambda e: e.get('tickets') or []
 add(lambda e: '大川興業のインデペンデンス' in e['name'], 1)
 add(lambda e: e['id'] == 71665, 1)
 add(lambda e: any('一般発売' in t['type'] and 'fany' in (t.get('url') or '') and not t.get('soldout') for t in T(e)) and any('pia.jp' in (t.get('url') or '') and '一般発売' in t['type'] and not t.get('soldout') for t in T(e)) and len(T(e)) < 5, 2)  # SPLIT
+add(lambda e: e['artist'].strip()==e['name'].strip() and len(T(e))==1 and e['date']>'2027-01-03', 1)  # SOLO
+add(lambda e: len(e['artist'])>150 and len(T(e))==1, 1)
 add(lambda e: (e.get('vcBanner') or {}).get('kind') == 'prods' and (e.get('links') or {}).get('amazon'), 1)
 add(lambda e: any(t.get('soldout') for t in T(e)) and any(t.get('saleUntilSoldOut') for t in T(e)), 1)
 add(lambda e: e.get('showSalePeriod') and e.get('date', '') > '2027-02', 1)
@@ -38,11 +40,12 @@ def shot(a):
     if w < 500: im = im.crop((0, 0, round(w * 1.5), im.height))
     im.save(D + f'v3_{n}.png'); return n, im.size
 
+ids=[54161,pick[-1]["id"]]  # ONLY
 sc = '<script>setTimeout(function(){document.querySelector(".event-card").scrollIntoView();scrollBy(0,-70);var w=innerWidth,o=[].filter.call(document.querySelectorAll(".event-card *"),function(x){return x.getBoundingClientRect().right>w+1}).length;document.title="x";},1500)</script>'
 j = h.rindex('</body>'); io.open(D + 'wrap.html', 'w', encoding='utf-8', newline='').write(h[:j] + sc + h[j:])
 with ThreadPoolExecutor(2) as ex:
-    for x in ex.map(shot, [('w320', 'wrap.html', 320, 2400), ('w390', 'wrap.html', 390, 2400)]): print(x)
+    for x in ex.map(shot, [('w320', 'wrap.html', 320, 4200), ('w390', 'wrap.html', 390, 4200)]): print(x)
 a = Image.open(D + 'v3_w320.png'); b = Image.open(D + 'v3_w390.png'); H = 1800
-for k in range(2):
+for k in range(3):
     c = Image.new('RGB', (a.width + b.width + 20, H), '#666'); c.paste(a.crop((0, k * H, a.width, (k + 1) * H)), (0, 0)); c.paste(b.crop((0, k * H, b.width, (k + 1) * H)), (a.width + 20, 0)); c.save(D + f'wrap_s{k}.png')
 print([e['id'] for e in pick])

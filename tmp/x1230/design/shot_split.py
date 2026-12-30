@@ -15,6 +15,8 @@ T = lambda e: e.get('tickets') or []
 add(lambda e: '大川興業のインデペンデンス' in e['name'], 1)
 add(lambda e: e['id'] == 71665, 1)
 add(lambda e: any('一般発売' in t['type'] and 'fany' in (t.get('url') or '') and not t.get('soldout') for t in T(e)) and any('pia.jp' in (t.get('url') or '') and '一般発売' in t['type'] and not t.get('soldout') for t in T(e)) and len(T(e)) < 5, 2)  # SPLIT
+add(lambda e: e['artist'].strip()==e['name'].strip() and len(T(e))==1 and e['date']>'2027-01-03', 1)  # SOLO
+add(lambda e: len(e['artist'])>150 and len(T(e))==1, 1)
 add(lambda e: (e.get('vcBanner') or {}).get('kind') == 'prods' and (e.get('links') or {}).get('amazon'), 1)
 add(lambda e: any(t.get('soldout') for t in T(e)) and any(t.get('saleUntilSoldOut') for t in T(e)), 1)
 add(lambda e: e.get('showSalePeriod') and e.get('date', '') > '2027-02', 1)
@@ -38,13 +40,14 @@ def shot(a):
     if w < 500: im = im.crop((0, 0, round(w * 1.5), im.height))
     im.save(D + f'v3_{n}.png'); return n, im.size
 
-pick2=[e for e in pick if e["id"] in (32578,43422,36750)]
+pick2=[e for e in pick if e["id"] in (1233,29498)]
 h=h.replace(C.dump(pick,True,"\r\n"),C.dump(pick2,True,"\r\n"))
+ids=[54161,pick[-1]["id"]]  # ONLY
 sc = '<script>setTimeout(function(){document.querySelector(".event-card").scrollIntoView();scrollBy(0,-70);var w=innerWidth,o=[].filter.call(document.querySelectorAll(".event-card *"),function(x){return x.getBoundingClientRect().right>w+1}).length;document.title="x";},1500)</script>'
 j = h.rindex('</body>'); io.open(D + 'split.html', 'w', encoding='utf-8', newline='').write(h[:j] + sc + h[j:])
 with ThreadPoolExecutor(2) as ex:
-    for x in ex.map(shot, [('p320', 'split.html', 320, 2400), ('p390', 'split.html', 390, 2400), ('p1280', 'split.html', 1280, 1700)]): print(x)
-a = Image.open(D + 'v3_p320.png'); b = Image.open(D + 'v3_p390.png'); H = 1800
-for k in range(2):
+    for x in ex.map(shot, [('p320', 'split.html', 320, 1600), ('p390', 'split.html', 390, 1600)]): print(x)
+a = Image.open(D + 'v3_p320.png'); b = Image.open(D + 'v3_p390.png'); H = 2400
+for k in range(1):
     c = Image.new('RGB', (a.width + b.width + 20, H), '#666'); c.paste(a.crop((0, k * H, a.width, (k + 1) * H)), (0, 0)); c.paste(b.crop((0, k * H, b.width, (k + 1) * H)), (a.width + 20, 0)); c.save(D + f'split_s{k}.png')
 print([e['id'] for e in pick])
