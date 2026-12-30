@@ -59,7 +59,7 @@ i = s.index('if not OW:                          '); j = s.index("rows.sort(key=
 s = s[:i] + r'''def more(gen, ids):                                     # ほかのジャンルにも入っている公演（歌に出る組）を足す
     n = [r for r in rows_of(gen, '') if set(r['ids']) & ids]; assert {i for r in n for i in r['ids']} & ids == ids, (gen, ids); return n
 if OW: rows += more('event', {69814, 71767, 71769})
-else: rows += more('owarai', {71544}) + more('jazz', {73189, 73195})
+else: rows += more('owarai', {71544}) + more('jazz', {73189, 73195}) + more('new', {68613, 68974, 70730, 73392, 73972})   # まだ新着の音楽のライブ
 for r in rows:
     r['name'] = r['name'].replace('\u262a\ufe0e ', '').replace('\u262a', '')
     if 71769 in r['ids']: r['name'] = 'ミライビト／' + r['name']
