@@ -1,0 +1,9 @@
+12/31 01:14:30 待つ：12/31 0:30
+12/31 01:15:21 === tools/add_eplus_tour_shows.py --apply --report tmp/x1230/day/tour_report30.txt rc 0
+12/31 01:15:21 === add_eplus_tour_shows (today=2026-12-31) 報告 5件・公演ページ 26 === / 足す 5件 26枠 / 足さない公演 0
+12/31 01:16:20 === tools/reconcile_eplus.py --ids 37683,52899,53967,54207,55584 rc 1
+12/31 01:16:20 === tools/fix_eplus_fails.py tmp/x1230/day/tour_add30_rec.txt --apply rc 0
+12/31 01:16:21 === tools/fill_span_from_slots.py --apply rc 0
+12/31 01:16:24 === tools/compact_events.py --apply rc 0
+12/31 01:16:40 === tools/gate_badge_render.js rc 0
+12/31 01:16:40 画面の番人 描画失敗0
