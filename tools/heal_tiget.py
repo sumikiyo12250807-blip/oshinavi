@@ -21,7 +21,8 @@ TIGETにはこれが要る。
 
 - 🚨**作り直しが空（出す側の申込・公演が過去・読めない）なら触らない**＝消さない。件数を報告に出す
 - TIGET以外の売り場の枠（ぴあ・楽天等）は残す＝TIGETの枠だけ差し替える
-- id・ジャンル・名前・会場は触らない
+- id・ジャンル・名前は触らない
+- 🆕2027-01-01 会場は、TIGET の1ページだけのカードで売り場の会場が変わっていたら差し替える（22695 野崎藍・64059 カフネ）
 - 🆕2026-11-04 出演者の欄は「公演名のまま（手直ししていない）」時だけ、作り直しで読めた出演者に差し替える（28996）
 """
 import argparse
@@ -49,6 +50,7 @@ def _load(path, name):
 
 TH = _load('tools/tiget_harvest.py', 'th')
 BT = _load('tools/build_tiget_entries.py', 'bt')
+GT = _load('tools/gate_tiget_slots.py', 'gt')
 REPORT = 'tmp/heal_tiget_report.txt'
 
 
@@ -63,7 +65,7 @@ def main():
     if a.ids:
         want = {int(x) for x in re.findall(r'\d+', a.ids)}
     else:
-        want = {int(x) for x in re.findall(r'(?:🚨|🔒) id=(\d+)', io.open('tmp/gate_tiget_report.txt', encoding='utf-8').read())}
+        want = {int(x) for x in re.findall(r'(?:🚨|🔒|📍) id=(\d+)', io.open('tmp/gate_tiget_report.txt', encoding='utf-8').read())}
 
     src = io.open('index.html', encoding='utf-8', newline='').read()
     m = re.search(r'(  const EVENTS = )(\[.*?\])(;)', src, re.S)
@@ -74,6 +76,7 @@ def main():
     artist_fixed, name_changed, date_fixed = [], [], []
     gone_past = []
     private_marked = []
+    venue_fixed = []
     for e in events:
         if e['id'] not in want:
             continue
@@ -82,6 +85,7 @@ def main():
                        for x in re.findall(r'tiget\.net/events/(\d+)', t.get('url') or '')})
         rebuilt, bad, arts, names, spans = [], False, [], [], []
         has_perf = False
+        places = []
         page_dates = []   # 🆕11/23 売り場の公演日（作り直しが空の時に「日付が前にずれてもう終わった」を見分ける）
         for eid in urls:
             try:
@@ -129,6 +133,7 @@ def main():
                         has_perf = True
                 names.append(built.get('name') or '')
                 spans.append((built.get('date'), built.get('dateLabel')))
+                places.append((d.get('venue'), built.get('prefecture')))
             time.sleep(a.sleep)
         if bad:
             continue
@@ -177,6 +182,15 @@ def main():
                 e['date'] = nd
                 e['dateLabel'] = nl_
                 date_fixed.append(e['id'])
+        if len(urls) == 1 and len(places) == 1 and not others and GT.venue_moved(e.get('venue'), places[0][0]):
+            rep.write('    📍会場: %s（%s）→ %s（%s）\n' % (e.get('venue'), e.get('prefecture'), places[0][0], places[0][1]))
+            _op = e.get('prefecture') or ''
+            e['venue'] = places[0][0]
+            if places[0][1] and places[0][1] != _op:
+                e['prefecture'] = places[0][1]
+                if _op:
+                    e['dateLabel'] = (e.get('dateLabel') or '').replace(' ' + _op, ' ' + places[0][1])
+            venue_fixed.append(e['id'])
         import fold_parts as FP   # 🆕9/30 1部・2部を畳んだカードは部の印を付け直す
         FP.relabel(e)
         # 🆕2026-11-04 抜き打ち 28996 MCあんにゅ（tmp/x1104/spot/rootcause.md C）＝登録のあとで TIGET が出演者を足したのに、
@@ -214,6 +228,7 @@ def main():
     rep.write('\n--- 売り場の公演名が変わった（触っていない・手で見る）---\n')
     for i, old, new in name_changed:
         rep.write('  id=%s %s → %s\n' % (i, (old or '')[:40], (new or '')[:60]))
+    rep.write('\n=== 📍会場を直した %d %s ===\n' % (len(venue_fixed), venue_fixed))
     rep.write('\n=== 差し替え %d / 空で触らず %d（うち🚨公演日が過ぎた %d）/ 読めず %d / 出演者を足した %d / 公演名が変わった %d / カードの日付を直した %d ===\n'
               % (done, len(empty), len(gone_past), len(err), len(artist_fixed), len(name_changed), len(date_fixed)))
     rep.close()

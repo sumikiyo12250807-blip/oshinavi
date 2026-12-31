@@ -36,6 +36,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -156,6 +157,33 @@ def detail_bits(detail, venues):
     return lines[:20], words
 
 
+def fix_stage_date(ed):
+    """🆕2027-01-01 真昼の月 夜の太陽の12枚（58835 1月5日(火)「えびすのほほえみ」が 1/7 の公演になっていた）＝
+    配信の見返しが残る間も売るために、売り場の公演日の欄が「見返しの最後の日」になっている（公演名・説明・会場の公式は 1/5）。
+    公演が1つだけ・公演名の頭が「M月D日(曜)」・曜日がその年の暦と合う・欄の日付がその1〜3日あと の時だけ、公演日を公演名の日に戻す。"""
+    st = (ed.get('stages') or []) + (ed.get('multiDaysStages') or [])
+    if len(st) != 1 or not st[0].get('startStage'):
+        return ed
+    n = re.sub(r'[\u200b-\u200f\ufeff\s]', '', unicodedata.normalize('NFKC', (ed.get('event') or {}).get('name') or ''))
+    m = re.match(r'(\d{1,2})月(\d{1,2})日\(([月火水木金土日])', n)
+    if not m:
+        return ed
+    p = lambda s: datetime.datetime.strptime(s[:19], '%Y-%m-%dT%H:%M:%S')
+    ds = (p(st[0]['startStage']) + datetime.timedelta(hours=9)).date()
+    for y in (ds.year, ds.year - 1):
+        try:
+            td = datetime.date(y, int(m.group(1)), int(m.group(2)))
+        except ValueError:
+            continue
+        k = (ds - td).days
+        if 1 <= k <= 3 and '月火水木金土日'[td.weekday()] == m.group(3):
+            for f in ('startStage', 'openVenue'):
+                if st[0].get(f):
+                    st[0][f] = (p(st[0][f]) - datetime.timedelta(days=k)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            break
+    return ed
+
+
 def slim_event(ed, url):
     """eventDetail から使う欄だけ残す。紹介文は住所の行と札の語だけ（detail_bits）。"""
     ev = ed.get('event') or {}
@@ -232,7 +260,7 @@ class Site:
         ed = j.get('eventDetail')
         if not ed:
             raise ValueError('eventDetail が無い')
-        return slim_event(ed, url)
+        return slim_event(fix_stage_date(ed), url)
 
 
 def known_urls(index_path):
@@ -343,6 +371,10 @@ def harvest(site, a, today, log=print):
 
 
 def _selftest():
+    x = lambda n, d: fix_stage_date({'event': {'name': n}, 'stages': [{'startStage': d + 'T14:55:00.000Z'}]})['stages'][0]['startStage'][:10]
+    assert x('\u200b1月5日(火)「えびす」', '2027-01-07') == '2027-01-05'
+    assert x('1月5日(水)「曜日が違う」', '2027-01-07') == '2027-01-07' and x('1月5日(火)A', '2027-01-20') == '2027-01-20'
+    assert x('池袋mono 1/25 一部制', '2027-01-22') == '2027-01-22'
     assert to_jst('2026-11-26T10:30:00.000Z') == ('2026-11-26', '19:30')
     assert to_jst('2026-10-29T14:59:59.999Z') == ('2026-10-29', '23:59')
     assert to_jst('2026-12-31T15:00:00.000Z') == ('2027-01-01', '0:00')     # 年をまたぐ

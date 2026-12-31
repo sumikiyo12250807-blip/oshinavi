@@ -174,10 +174,14 @@ def check_entry(e, ed, today, now, part=False):
     fut = sorted({st.date().isoformat() for _, st, _, _ in stages if st.date().isoformat() >= today})
     if fut and (e.get('date') or '') < fut[-1] or fut and not part and e.get('date') != fut[-1]:
         ng.append('カードの日付 %s ≠ 最後の公演日 %s' % (e.get('date'), fut[-1]))
+    # 🆕2027-01-01 58949 √REAL＝主催者が公演日を 2027/12/8 → 2026/12/9 に直して終わったのに、カードは 2027 年のまま「買える」で出ていた
+    if stages and not fut and not wins and (e.get('date') or '') >= today:
+        ng.append('売り場の公演日はもう過ぎた: カード %s ／ 売り場 %s' % (e.get('date'), max(st.date() for _, st, _, _ in stages).isoformat()))
+    _vk = lambda s: re.sub(r'[\s　]', '', unicodedata.normalize('NFKC', s or ''))   # 🆕2027-01-01 「真昼の月･夜の太陽」の全角半角・「A / B」の空白だけの違いは同じ会場
     for _, st, venue, addr in stages:
         if venue and (e.get('venue') or '') and any(w in venue for w in ('未定', '未発表', '調整中')):
             continue   # 12/27 67601 ツインテールフェス＝公式で会場が決まっているのに売り場だけ「会場未定」
-        if st.date().isoformat() >= today and venue and venue.strip() not in (e.get('venue') or ''):
+        if st.date().isoformat() >= today and venue and _vk(venue) not in _vk(e.get('venue')):
             ng.append('会場「%s」がカードに無い' % venue)
         ap = [p for p in PREFS if p + ('' if p == '北海道' else ('都' if p == '東京' else '府' if p in ('大阪', '京都') else '県')) in addr]
         if st.date().isoformat() >= today and len(ap) == 1 and ap[0] not in (e.get('prefecture') or ''):
@@ -217,7 +221,7 @@ def load_page(url_key, sleep):
     ed = TD.sj(nd['props']).get('eventDetail')
     if not ed:
         raise ValueError('eventDetail が無い（公開が終わった疑い）')
-    return ed
+    return TD.fix_stage_date(ed)
 
 
 def _selftest():
@@ -263,6 +267,9 @@ def _selftest():
     ed3['stages'][0]['artists'] = [{'name': 'あ'}, {'name': 'い'}]
     assert check_entry(dict(good, artist='あ'), ed3, today, now)[0] == ['出演者がカードに無い: い']
     assert not check_entry(dict(good, artist='い／あ'), ed3, today, now)[0]
+    ed4 = json.loads(json.dumps(ed))
+    ed4['stages'][0]['startStage'] = '2026-11-01T10:00:00.000Z'
+    assert any('もう過ぎた' in m for m in check_entry(good, ed4, today, now)[0]), check_entry(good, ed4, today, now)
     pe = dict(good, name='テスト（部まとめ）', _parts={'https://ticketdive.com/event/x': '1部', 'https://ticketdive.com/event/y': '2部'},
               tickets=[dict(t, type='【1部】' + t['type']) for t in good['tickets']] + [{'type': '【2部】別', 'date': '2026-12-03', 'url': 'https://ticketdive.com/event/y'}])
     assert not check_entry(part_entry(pe, 'x'), ed, today, now, part=True)[0]

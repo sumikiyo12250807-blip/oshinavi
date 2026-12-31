@@ -132,6 +132,16 @@ def _selftest():
     return 0
 
 
+def venue_moved(card, page):
+    """🆕2027-01-01 22695 野崎藍（大塚Welcome back → ライブ&カフェ ファイト!）・64059 カフネ（都内某所 → 下北沢 DY CUBE）＝
+    会場が変わったのにどこも見ていなかった。片方がもう片方を含む・カッコの読みだけ違う・売り場が未定 は同じとみなす。"""
+    n = lambda s: re.sub(r'[\s　・･.\-‐ー~〜\'’]', '', re.sub(r'[（(][^（）()]*[)）]', '', unicodedata.normalize('NFKC', s or ''))).lower()
+    c, p = n(card), n(page)
+    if not p or re.search('未定|未発表|調整中|某所|非公開', p):
+        return False
+    return not (c and (c in p or p in c))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ids', default='')
@@ -157,7 +167,7 @@ def main():
             continue
         targets.append((e, urls))
 
-    ng, ok, fetcherr, rawng, private, renamed = [], 0, [], [], [], []
+    ng, ok, fetcherr, rawng, private, renamed, moved = [], 0, [], [], [], [], []
     rep = io.open(REPORT, 'w', encoding='utf-8')
     rep.write('=== gate_tiget_slots (today=%s) 対象%d件 ===\n' % (a.today, len(targets)))
     for e, urls in targets:
@@ -218,6 +228,8 @@ def main():
         #   （heal_tiget は名前を触らない決まり＝報告を見て手で直す。直すまで毎日鳴る）
         if names and len(urls) == 1 and names[0] and _na(names[0]) != _na(e.get('name')):
             renamed.append((e, names[0]))
+        if len(urls) == 1 and raws and names and venue_moved(e.get('venue'), raws[0].get('venue')):
+            moved.append((e, raws[0].get('venue')))
         # 🆕2026-11-28 抜き打ち 25248 浜端ヨウヘイ（東京・大阪・宮城の3ページ）＝東京のページに共演4人が足されたのに、2ページ以上のカードは比べていなかった
         #   ＝2ページ以上は「売り場の出演者（全ページの和）が今の欄を全部含み、さらに多い」時だけ鳴らす（足された分だけ・入れ替わりは見ない）
         _cur = {_na(x) for x in (e.get('artist') or '').split('／') if x}
@@ -250,6 +262,9 @@ def main():
         rep.write('🔒 id=%s events/%s 主催者が非公開設定＝載せない（新着なら外して tools/tiget_watch.json へ）\n' % (i, eid))
     for e, nn in renamed:
         rep.write('📝 id=%s 売り場の公演名が変わった（手で直す）: 登録「%s」／売り場「%s」\n' % (e['id'], (e.get('name') or '')[:60], nn[:80]))
+    for e, nv in moved:
+        rep.write('📍 id=%s 売り場の会場が変わった: 登録「%s」／売り場「%s」\n' % (e['id'], e.get('venue'), nv))
+    rep.write('\n=== 📍会場が変わった %d ===\n' % len(moved))
     rep.write('\n=== 集計: 一致 %d / 🚨食い違い %d / 🚨生データ突合 %d / ❌読めなかった %d / 🔒非公開 %d / 📝公演名が変わった %d ===\n'
               % (ok, len(ng), len(rawng), len(fetcherr), len(private), len(renamed)))
     rep.close()
@@ -257,9 +272,9 @@ def main():
     _t = io.open(REPORT, encoding='utf-8').read()
     io.open(REPORT, 'w', encoding='utf-8').write(re.sub(r'[\w.+-]+[@＠][\w-]+(?:\.[\w-]+)+', '（メールアドレスは伏せた）', _t))
     # コンソールは文字化けするのでASCIIの要約だけ。中身は REPORT を読む
-    sys.stderr.write('gate_tiget_slots: match=%d ng=%d rawng=%d fetcherr=%d private=%d renamed=%d -> %s\n'
-                     % (ok, len(ng), len(rawng), len(fetcherr), len(private), len(renamed), REPORT))
-    sys.exit(2 if (ng or fetcherr or rawng or private or renamed) else 0)
+    sys.stderr.write('gate_tiget_slots: match=%d ng=%d rawng=%d fetcherr=%d private=%d renamed=%d moved=%d -> %s\n'
+                     % (ok, len(ng), len(rawng), len(fetcherr), len(private), len(renamed), len(moved), REPORT))
+    sys.exit(2 if (ng or fetcherr or rawng or private or renamed or moved) else 0)
 
 
 if __name__ == '__main__':

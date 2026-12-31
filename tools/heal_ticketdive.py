@@ -106,7 +106,31 @@ def heal_venue(e, vens, prefs):
     return ['会場: %s（%s）→ %s（%s）%s' % (old, op, e['venue'], e.get('prefecture'), '' if prefs or not one else ' ⚠️県を確かめる')]
 
 
+def close_marks(e, ev, today):
+    """🆕2027-01-01 58913＝売り場が受付を閉じた（status=closed・残りはある）のに、作り直しが空＝触らないので「買える」のまま残っていた。
+    公演はこれから・同じ名前の受付が売り場で全部 closed の枠に「販売終了」の印を付ける（消さない）。
+    返り値＝(印を付けた枠, 売り場の最後の公演日)。公演日が過ぎた分は印を付けずに報告へ。"""
+    j = lambda s: datetime.datetime.strptime(s[:19], '%Y-%m-%dT%H:%M:%S') + datetime.timedelta(hours=9)
+    days = [j(s['start']).date().isoformat() for s in ev.get('stages') or [] if s.get('start')]
+    last = max(days) if days else ''
+    got = []
+    if last >= today:
+        for t in e.get('tickets') or []:
+            if 'ticketdive.com/event/' + str(ev.get('url')) not in (t.get('url') or '') or t.get('soldout') or (t.get('date') or '') < today:
+                continue
+            nm = re.sub(r'\s', '', (t.get('type') or ''))
+            hit = [i for i in ev.get('infos') or [] if i.get('name') and re.sub(r'\s', '', i['name']) + '（' in nm]
+            if hit and all(i.get('status') == 'closed' for i in hit):
+                t.update(soldout=True, saleEnded=True, saleEndedSince=today)
+                got.append(t.get('type'))
+    return got, last
+
+
 def _selftest():
+    c = {'date': '2027-01-30', 'tickets': [{'type': '一般（東京 R9年 1/30公演）〜1/29', 'date': '2027-01-29', 'url': 'https://ticketdive.com/event/a'}]}
+    v = {'url': 'a', 'stages': [{'start': '2027-01-30T07:00:00.000Z'}], 'infos': [{'name': '一般', 'status': 'closed'}]}
+    assert not close_marks(json.loads(json.dumps(c)), dict(v, infos=[{'name': '一般', 'status': 'applied'}]), '2027-01-01')[0]
+    assert close_marks(c, v, '2027-01-01')[0] and c['tickets'][0]['saleEnded']
     ev = {'venue': 'A', 'prefecture': '東京', 'dateLabel': '1/9 東京', 'tickets': [{'type': '一般（東京 1/9公演）〜1/9', 'url': 'https://ticketdive.com/event/a'}]}
     assert heal_venue(ev, ['B'], ['大阪']) and ev['venue'] == 'B' and ev['tickets'][0]['type'] == '一般（大阪 1/9公演）〜1/9' and ev['dateLabel'] == '1/9 大阪', ev
     ev = {'venue': 'A', 'prefecture': '', 'tickets': []}
@@ -148,7 +172,7 @@ def main():
     events = json.loads(m.group(2))
     site = TD.Site(a.sleep)
     rep = io.open(REPORT, 'w', encoding='utf-8')
-    done, empty, err = 0, [], []
+    done, empty, err, closed, gone = 0, [], [], [], []
     for e in events:
         if e['id'] not in want:
             continue
@@ -160,10 +184,12 @@ def main():
         if len(urls) != 1 and not multi:
             err.append((e['id'], urls, 'TicketDive の公演ページが1つでない'))
             continue
-        bs, why, bad, keep = [], '', None, []
+        bs, why, bad, keep, evs = [], '', None, [], []
         for u in urls:
             try:
-                b1, why = BD.build(site.event(u), a.today, place_table=a.place_table)
+                _ev = site.event(u)
+                evs.append(_ev)
+                b1, why = BD.build(_ev, a.today, place_table=a.place_table)
             except Exception as ex:
                 bad = str(ex)[:60]
                 break
@@ -191,6 +217,11 @@ def main():
                 if keep or len({b['date'] for b in bs}) > 1:
                     built['date'], built['dateLabel'] = e.get('date'), e.get('dateLabel')
         if not built:
+            for _ev in evs:
+                got, last = close_marks(e, _ev, a.today)
+                closed += [(e['id'], x) for x in got]
+                if last and last < a.today and (e.get('date') or '') >= a.today:
+                    gone.append((e['id'], e.get('name'), e.get('date'), last))
             empty.append((e, why))
             continue
         old = [t for t in e.get('tickets') or [] if 'ticketdive.com' in (t.get('url') or '')]
@@ -210,7 +241,11 @@ def main():
         rep.write('  id=%s %s … %s\n' % (e['id'], (e.get('name') or '')[:40], why))
     for i, u, why in err:
         rep.write('❌ id=%s %s 読めなかった: %s\n' % (i, u, why))
-    rep.write('\n=== 差し替え %d / 空で触らず %d / 読めず %d ===\n' % (done, len(empty), len(err)))
+    for i, ty in closed:
+        rep.write('🔒 id=%s 売り場が受付を閉じた＝「販売終了」の印: %s\n' % (i, ty))
+    for i, nm, cd, pd in gone:
+        rep.write('🚨 id=%s %s 売り場の公演日はもう過ぎた（カード %s ／ 売り場 %s）＝消す候補・売り場の生の文字を見てから\n' % (i, (nm or '')[:40], cd, pd))
+    rep.write('\n=== 差し替え %d / 空で触らず %d / 読めず %d / 販売終了の印 %d / 🚨公演日が過ぎた %d ===\n' % (done, len(empty), len(err), len(closed), len(gone)))
     rep.close()
     sys.stderr.write('heal_ticketdive: healed=%d empty=%d fetcherr=%d apply=%s -> %s\n'
                      % (done, len(empty), len(err), a.apply, REPORT))
