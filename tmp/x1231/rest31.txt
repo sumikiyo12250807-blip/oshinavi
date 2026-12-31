@@ -1,0 +1,10 @@
+00:30:26 開始 sweep
+00:30:51 === build rc 0
+00:30:53 === tools/heal_stale_deadlines.py --apply --ids 4349,43002,48621,52467,61028,61410,59908,5760, rc 0
+00:30:53 sweep 止まった 9：['4349', '5760', '43002', '48599', '48621', '52467', '59908', '61028', '61410']
+00:30:55 === tools/heal_union_stale.py --ids-src --apply rc 0
+00:30:58 === tmp/heal_head_compare_1805.py rc 0
+00:30:58 sweep HEAD比べ 枠が消えたエントリ 0件（全 19574件中）
+00:31:01 === tools/compact_events.py --apply rc 0
+00:31:17 === tools/gate_badge_render.js rc 0
+00:31:17 画面の番人 sweep 描画失敗0
