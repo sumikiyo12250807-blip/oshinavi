@@ -159,8 +159,8 @@ def badge_key(t):
             t.get('startDate') if m.group('sale') else None)
 
 
-def window_key(w, this_year):
-    return (w['show'], w['year'] if w['year'] > this_year else None, w['time'], w['sale'], w['end'],
+def window_key(w):   # 2027-01-01 組み立てと同じく「2027年から先は R9年」で読む（今年かどうかで見ていて、年が明けたら643件が全部鳴った）
+    return (w['show'], w['year'] if w['year'] >= 2027 else None, w['time'], w['sale'], w['end'],
             w['soldout'], w['ended'], w['end_date'], w['start_date'])
 
 
@@ -185,7 +185,7 @@ def check_entry(e, html, stock, clubnames, today, now):
         if (m.group('pref') or '') != (e.get('prefecture') or ''):
             ng.append('バッジの県「%s」≠ カードの県「%s」' % (m.group('pref'), e.get('prefecture')))
     w, why = expected(summ, evd, stock, now)
-    pk = [window_key(w, int(today[:4]))] if w else []
+    pk = [window_key(w)] if w else []
     for k in sorted(set(rk) - set(pk), key=str):
         ng.append('登録にだけある: %s' % (k,) + ('（ページは %s）' % why if why else ''))
     for k in sorted(set(pk) - set(rk), key=str):
