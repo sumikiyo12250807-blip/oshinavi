@@ -1,4 +1,5 @@
 # ✅ 12/28 23:1x 再起動の引き継ぎ（すちこ「後は寝るわ　引き継ぎして　再起動するから」）＝再開済み
+- ✅ 12/31 Gemini の日替わり（木曜 VTuber）＝74056 儒烏風亭らでん トークショー（1次先行は載っていた）に 2次先行 1/9 18:00〜1/17 23:59 と一般発売 1/31 10:00 を足した（出典 hololive 公式 2026-12-28 のお知らせ・申込 w.pia.jp/t/juufuuteiraden-talk）▶ vα-liv 3rdLIVE（72585）は載っている・SUPER EXPO 2027＝ローチケ、クインテ＝ZAIKO＝取り扱わない売り場
 - 🎬❓ 12/31 9:10 1/4 の2本＝絵は全部そろって組み立て済み・止め絵よし（お笑い 9場面・J-POP 8場面）。残り＝曲2つのダウンロードだけ（すちこの OK 待ち・お笑い a51ba30b-c3d5-4d04-be3f-010ae2f1bd32・J-POP 9d6b2f1e-2458-4636-a32b-a971404f7bea）→ OK なら落として tmp/video/matome0104o・p/song_full.mp3 に入れ（いまは音のない仮の曲・SONG_IS_SILENT_KARI.txt も消す）→ trial0104.py o・p → asr0104.py で字幕の秒 → SendUserFile＋PushNotification。5分おきの目覚まし c11e9769 は消した
 - ✅ 12/31 9:01 TicketDive の2回目＝229枚を振り分け（札は係2人の検索・commit f0144b5a5ac8）＝今朝の合計 644枚・新着の残り 631 ▶ 番人に出た13枚と、札がまだ分からない分 337枚は新着のまま
 - ✅ 12/31 8:45 朝の振り分け 415枚（CoRich 189・TIGET 128・TicketDive 42・FANY 25・Bリーグ 12 ほか）・新着の残り 860 → TicketDive の2回目 242枚が番人の中（nassign31b/log.txt）▶ 番人に出た＝CoRich 11（会期が終わった・ページが消えた ほか）・チケットボード 6・TIGET 3・FANY 1・e+ 7・ぴあ 2
