@@ -155,7 +155,7 @@ def main():
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--report', default='tmp/inject_corich_report.txt')
     ap.add_argument('--buttons', default='tmp/corich_button_cands.json')
-    ap.add_argument('--same-name-ok', action='store_true')
+    ap.add_argument('--same-name-ok', action='store_true', default=True)   # 12/31 既定に＝付け忘れで別の日の公演を外していた（TicketDive 1晩166件・TIGET 110件）
     a = ap.parse_args()
     src = json.load(io.open(a.src, encoding='utf-8'))
     built = src['entries'] if isinstance(src, dict) else src

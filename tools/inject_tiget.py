@@ -49,7 +49,7 @@ def main():
     #   既存も vol. ごとに別エントリで登録している＝止めると**別の日の公演を丸ごと落とす**。
     #   実測 2026-09-23 夜＝要確認96件のうち88件がこれだった（[[feedback_harvest_name_dedup_blindspot]]
     #   ＝名前で重複を判定すると巻き添えが出る、と同じ型）。
-    ap.add_argument('--same-name-ok', action='store_true')
+    ap.add_argument('--same-name-ok', action='store_true', default=True)   # 12/31 既定に＝付け忘れで別の日の公演を外していた（TicketDive 1晩166件・TIGET 110件）
     # 🆕2026-12-28 同じ日・同じ出演者でも別の回（1/18 池袋mono＝19:00 のライブ 548984 と 21:15 のトーク 548982）。
     #   売り場のページで時刻と公演名が違うのを**確かめた番号だけ**ここに渡す（TIGETのイベント番号・カンマ区切り）
     ap.add_argument('--checked', default='')

@@ -76,7 +76,7 @@ def main():
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--report', default='tmp/inject_takarazuka_report.txt')
     ap.add_argument('--buttons', default='tmp/takarazuka_button_cands.json', help='②ボタンを足す候補の出力先')
-    ap.add_argument('--same-name-ok', action='store_true')
+    ap.add_argument('--same-name-ok', action='store_true', default=True)   # 12/31 既定に＝付け忘れで別の日の公演を外していた（TicketDive 1晩166件・TIGET 110件）
     a = ap.parse_args()
 
     src = json.load(io.open(a.src, encoding='utf-8'))
