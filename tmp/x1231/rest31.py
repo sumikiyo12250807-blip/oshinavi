@@ -34,7 +34,7 @@ mode = sys.argv[1]
 W('開始 ' + mode)
 n = datetime.datetime.now()
 if mode == 'sweep':
-    ids = '4349,43002,48621,52467,61028,61410,59908,5760'   # 12/31 昼の見直しで見つけた足りない受付・締切ずれ
+    ids = '4349,43002,48621,52467,61028,61410,59908,5760,48599'   # 12/31 昼の見直しで見つけた足りない受付・締切ずれ
     ok = heal('sweep', ['--ids', ids], '1/1 夜中（commit だけ）：12/31 のぴあの見直しで見つけた足りない受付 %d枚を heal --ids' % len(ids.split(',')), 1800)
     t = run(['tools/reconcile_pia.py', '--ids', ids], 'rest31_rec.txt')
     W('照合 ' + ' '.join(l for l in t.splitlines() if '集計:' in l))
