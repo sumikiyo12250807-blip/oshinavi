@@ -144,7 +144,7 @@ CLOSED_CARD = ('受付終了', '販売終了')
 
 
 def era(y, today_year):
-    return 'R%d年 ' % (y - 2018) if y > today_year else ''
+    return 'R%d年 ' % (y - 2018) if y >= 2027 else ''
 
 
 def md(iso, today_year=None):

@@ -152,7 +152,7 @@ def check_entry(e, html, today, now):
     if not day:
         raise ValueError('試合日が読めない')
     ty = int(today[:4])
-    show = '%s%d/%d' % ('R%d年 ' % (int(day[:4]) - 2018) if int(day[:4]) > ty else '', int(day[5:7]), int(day[8:10]))
+    show = '%s%d/%d' % ('R%d年 ' % (int(day[:4]) - 2018) if int(day[:4]) >= 2027 else '', int(day[5:7]), int(day[8:10]))
     reg = []
     for t in e.get('tickets') or []:
         if 'ticketrugby.jp' not in (t.get('url') or ''):

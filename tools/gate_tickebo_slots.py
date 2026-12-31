@@ -151,7 +151,7 @@ def key_of_window(w, ty):
     d1, d2, tmv = w['show']
     def md(iso, with_era):
         y = int(iso[:4])
-        return ('R%d年 ' % (y - 2018) if with_era and y > ty else '') + slash(iso)
+        return ('R%d年 ' % (y - 2018) if with_era and y >= 2027 else '') + slash(iso)
     show = md(d1, True) + ('〜' + md(d2, d2[:4] != d1[:4]) if d2 else '')
     return (wname(w['name']), w['pref'], show, tmv, w['sale'], w['end'], w['soldout'], w['end_date'], w['start_date'])
 

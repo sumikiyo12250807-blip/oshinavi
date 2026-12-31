@@ -90,7 +90,7 @@ def strip_tags(s):
 
 def era(y):
     """2027年以降は令和略記を付ける（[[feedback_r9_year_notation]]）。"""
-    return 'R%d年 ' % (y - 2018) if y > datetime.date.today().year else ''
+    return 'R%d年 ' % (y - 2018) if y >= 2027 else ''
 
 
 def md(iso):

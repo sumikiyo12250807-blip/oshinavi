@@ -115,7 +115,7 @@ def md(iso):
     2027公演のバッジが「1/23公演」になって来年公演が今年に見えていた
     （2026-07-29 茉ひる id3102＝実際は2027-01-23）。[[feedback_r9_year_notation]]"""
     y = int(iso[:4])
-    e = f'R{y - 2018}年 ' if y > datetime.date.today().year else ''
+    e = f'R{y - 2018}年 ' if y >= 2027 else ''
     return f'{e}{int(iso[5:7])}/{int(iso[8:10])}'
 
 

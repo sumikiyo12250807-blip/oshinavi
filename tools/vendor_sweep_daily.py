@@ -94,7 +94,7 @@ def main():
         #   ＝その日か前の日に引いた FANY の一覧があれば、鍵の中で heal_fany --apply --artist（枠の作り直し＋増えた出演者）
         import glob
         # 🆕12/1 夜通しの一覧は fany_1130n.json（末尾に n）＝数字4つだけの形で探して「一覧が無い」と止まった（12/1 の回）
-        src = [p for p in sorted(glob.glob(os.path.join(R, 'tmp', 'fany_1[0-9][0-9][0-9]*.json')), key=os.path.getmtime)
+        src = [p for p in sorted(glob.glob(os.path.join(R, 'tmp', 'fany_[01][0-9][0-9][0-9]*.json')), key=os.path.getmtime)
                if time.time() - os.path.getmtime(p) < 36 * 3600]
         if src:
             fd = None

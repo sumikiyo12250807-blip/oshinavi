@@ -170,7 +170,7 @@ def md(iso): _, m, d = iso.split('-'); return f"{int(m)}/{int(d)}"
 def era(iso):
     """公演年が当年(today基準)より先なら令和略記「R{N}年 」(2027→R9年/2028→R10年)。当年以下は空。
     旧md()は年を捨てており2027公演のR9年表記が毎回抜けていた恒久対策(2026-06-28・feedback_r9_year_notation)。"""
-    y = int(iso[:4]); base = datetime.date.today().year
+    y = int(iso[:4]); base = 2026   # 1/1 年明けに R9年 が落ちて同じ枠が二重になった＝today 基準をやめた
     return f"R{y - 2018}年 " if y > base else ''
 def mdbadge(start, end):
     """公演日バッジ。単日=R{N}年付M/D。範囲=同年(同era)なら先頭だけ・異年は両端にera。

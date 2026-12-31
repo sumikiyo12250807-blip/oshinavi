@@ -58,7 +58,7 @@ GENRE_MAP = {'SPORTS_BASKETBALL': 'sports'}
 
 
 def era(y, ty):
-    return 'R%d年 ' % (y - 2018) if y > ty else ''
+    return 'R%d年 ' % (y - 2018) if y >= 2027 else ''
 
 
 def md(iso, ty):

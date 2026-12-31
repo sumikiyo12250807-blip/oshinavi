@@ -118,7 +118,7 @@ STREAM_RE = r'配信|視聴|アーカイブ'   # 公演の後も買える券種�
 
 
 def era(y):
-    return 'R%d年 ' % (y - 2018) if y > datetime.date.today().year else ''
+    return 'R%d年 ' % (y - 2018) if y >= 2027 else ''
 
 
 def md(iso):
