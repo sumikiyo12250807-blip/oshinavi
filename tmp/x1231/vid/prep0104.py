@@ -30,7 +30,7 @@ for s in SS:
         if (h, s) == ('o', 8): im = label(im, '大吉', 676, 121, 54, 0, RED); im = word(im, 672, 180, 292, 0, 0, RED)
         if (h, s) == ('p', 5):
             for t, x, y, f, a in json.load(open(X + 'cards_p.json', encoding='utf-8'))[i]: im = label(im, t, x, y, f, a, (30, 44, 110))
-        if (h, s) == ('p', 8): im = label(label(im, 'oshinavi', 735, 178, 52, 0, (28, 60, 130)), '.jp', 955, 178, 52, 0, (28, 60, 130))
+        if (h, s) == ('p', 8): im = label(im, 'oshinavi.jp', 1040, 178, 46, 0, (28, 60, 130))
         im.save(X + 'pics/%s_s%02d_%s.png' % (h, s, KS[i]))
 g = Image.new('RGB', (len(SS) * 208, 3 * 180))
 for s in SS:
