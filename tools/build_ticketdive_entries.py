@@ -209,6 +209,12 @@ def ev_detail(ev):
     return '\n'.join(ev.get('detail_lines') or []) + '\n' + ' '.join(ev.get('detail_words') or [])
 
 
+def is_extra(t):
+    """入場券でない券（差し入れ・投げ銭・応援チケット・記念写真）。12/31 65240 SORACAFE＝入場券は残り0なのに販売中と出ていた。"""
+    n = t.get('name') or ''
+    return bool(re.search(r'差し?入れ|投げ銭|投げチャイ|応援チケット|記念写真|撮影券', n)) and not re.search(r'入場|参加|観覧|前売|当日券|予約', n)
+
+
 def build(ev, today, now=None, place_table=False):
     """1公演 → (エントリ, None) か (None, 理由)。now は JST の datetime（既定＝いま）。"""
     now = now or datetime.datetime.now(JST)
@@ -278,6 +284,7 @@ def build(ev, today, now=None, place_table=False):
                 when = 'R%d年 %s' % (int(d[:4]) - 2018, when)
             head = f'{nm}（{s["_pref"]} {when}）' if s['_pref'] else f'{nm}（{when}）'
             end_s = f'{BT.md(end_d)} {end_t}'.rstrip()
+            ts = [t for t in ts if not is_extra(t)] or ts   # 入場券があれば入場券だけで売り切れを決める
             rates = [t.get('remainingRate') for t in ts]
             stats = {t.get('status') for t in ts} | {info.get('status')}
             if sa and now < sa:
@@ -382,6 +389,14 @@ def _selftest():
         x['remainingRate'] = 0
     t = build(b, today, now)[0]['tickets'][0]
     assert t.get('soldout') is True and t['type'] == '一般販売（東京 12/3公演）〜12/2 23:59', t
+    # 入場券は 0・残りは差し入れだけ＝売り切れ（入場券に残りがあれば販売中のまま）
+    b = json.loads(json.dumps(base))
+    b['infos'][0]['types'] = [{'name': '参加チケット', 'stageIds': ['S1'], 'remainingRate': 0, 'status': 'closed'},
+                              {'name': '1drink 差し入れ', 'stageIds': ['S1'], 'remainingRate': 1, 'status': 'applied'}]
+    assert build(b, today, now)[0]['tickets'][0].get('soldout') is True
+    b['infos'][0]['types'][0].update(remainingRate=1, status='applied')
+    assert not build(b, today, now)[0]['tickets'][0].get('soldout')
+    assert not is_extra({'name': '応援チケット（入場券付き）'})
     # 状態が分からない（受付期間の内・残りあり・status closed）＝載せない
     b = json.loads(json.dumps(base))
     b['infos'][0]['status'] = 'closed'
