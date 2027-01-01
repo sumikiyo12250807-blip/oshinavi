@@ -582,7 +582,7 @@ def page_html(name, items, today, stamp, total_rows, num=None):
         o.append(f'<div class="btns">{"".join(eb)}</div></div>')
     o.append(cta(q, name))
     o.append('<p class="note"><a href="../artists.html">ほかのアーティストを見る</a>｜<a href="../index.html">OSHINAVI トップ</a></p>')
-    o.append("</body></html>")
+    o.append('<script src="../js/oshi.js" defer></script></body></html>')   # 🆕2027-01-01 マイ推し・友だちに送る
     return "\n".join(o)
 
 
@@ -637,7 +637,7 @@ def rest_html(num, r, today, stamp):
         links.append(f'<a href="../index.html?genre={g}">{esc(A.GENRE_LABEL[g])}の発売を見る</a>')
     links.append('<a href="../index.html">OSHINAVI トップ</a>')
     o.append(f'<p class="note">{"｜".join(links)}</p>')
-    o.append("</body></html>")
+    o.append('<script src="../js/oshi.js" defer></script></body></html>')   # 🆕2027-01-01 マイ推し・友だちに送る
     return "\n".join(o)
 
 
