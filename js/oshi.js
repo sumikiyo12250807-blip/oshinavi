@@ -86,7 +86,7 @@
   /* トップのカード（2027-01-01 すちこ「本体には入ってないの？」）＝カードが画面に足されるたびに、ボタンを3つ足す */
   var evList = document.getElementById("eventList");
   if (evList && typeof EVENTS !== "undefined") {
-    document.head.appendChild(el("style", "", ".event-card .ticket-section{padding-bottom:4px}.os-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:8px 8px 10px}.event-card .os-my{display:block;width:calc(100% - 16px);margin:10px 8px 2px;min-height:48px;font-size:15px}.event-card .os-my[hidden]{display:none}@media (min-width:700px){.os-card,.event-card .os-my{max-width:600px;margin-left:auto;margin-right:auto}}" +
+    document.head.appendChild(el("style", "", ".event-card .ticket-section{padding-bottom:4px}.os-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 8px 10px}.event-card .os-my{display:block;width:calc(100% - 16px);margin:10px 8px 2px;min-height:48px;font-size:15px}.event-card .os-my[hidden]{display:none}@media (min-width:700px){.os-card,.event-card .os-my{max-width:600px;margin-left:auto;margin-right:auto}}" +
       ".os-card .os-b{white-space:pre-line;font-size:13px;min-height:44px;padding:4px 6px;border-width:1.5px;line-height:1.25}.os-card .os-b.g{background:#06c755;border-color:#5dffa0;color:#fff;box-shadow:0 0 10px rgba(6,199,85,.65)}.os-card .os-b.c{background:#0a6cff;border-color:#5cc8ff;color:#fff;box-shadow:0 0 12px rgba(30,140,255,.9)}.os-list{max-height:52vh;overflow:auto}.os-list .os-m{margin:10px 0 0}"));
     var byId = {}, map = null, wait = null;
     var evOf = function (id) { if (!byId[id]) byId[id] = EVENTS.find(function (e) { return String(e.id) === id; }); return byId[id]; };
