@@ -1,0 +1,95 @@
+19:45:39 始め 鍵=なし
+19:45:40 未push の commit:
+3b6b9dcc378f 1/1（commit だけ）：名前のページに マイ推し・友だちに送る（js/oshi.js・my.html・トップの入口・プライバシーの説明）
+3c7ffe08008b 1/1（commit だけ）：マイ推しの見本に ひとこと と「自分に送る」・できることの提案3つを計画に
+d7355d664969 1/1（commit だけ）：マイ推し・カレンダー・友だちに送る・時刻順の表の見本／X をその人のページへつなぐ決まりと道具／記事別の集計
+91cc1490a18f 1/1（commit だけ）：昼の見直しの残り（e+ の直し・ぴあの取りこぼし）を夜中の予定へ
+eba3a87ce168 1/1（commit だけ）：名前のページ＝先に来る締切を先頭と題に・「OSHINAVIで見る」を姐さんなしのボタンに・暗い画面の字を明るく・人の名前でない9ページを外した／今夜の X 3本を予約
+3a0d5944cf82 1/1（commit だけ）：名前のページの先頭に先の締切を出す見本（水谷豊・本物のページはそのまま・すちこの OK 待ち）
+424d0011ac64 1/1（commit だけ）：今夜の X 3本（1/2 発売）の文面と予約の道具・別の係の確かめのあと直した（すちこの OK 待ち）
+2da2fb408bba 1/1（commit だけ）：賢い Claude と ChatGPT Astra の話し合いの結果（伸ばし方・検索から外す件）・金曜の古い目覚ましの元を直した
+9641f31a692c 1/1（commit だけ）：検索のクリックが減ったわけの調べ（Google のコアアップデート 12/2〜12/18 と重なる）・1/5 動画の本番の道具
+59cd39ba808e 1/1 昼（commit だけ）：ぴあの全体の取り直し heal_stale_deadlines（--build → --apply・止まった分は足し算・HEAD比べ 消えた0・compact）
+c4e2810e0b58 1/1（commit だけ）：1/5 発売のまとめ動画2本の説明文・表紙の道具（別の係の確かめのあと2か所直した）・試し動画の道具
+df1d6ce74f6b 1/1（commit だけ）：数字の日報・検索のクリックが2週で減った分の下調べ
+e8d35ca5afc9 1/1 昼すぎ（commit だけ・夜の push で公開）：ファンクラブ先行7件（FTISLAND・DKB・ZARD・華MEN組2・また、会おう・FANTASTICS＝75004〜75010・公式の告知を2回読んで一致）／売り場の試しの催し2枚を外して集める道具にも止めを足した／県が空のカード119枚に県／画面の番人 A違反0・描画失敗0
+
+19:47:56 県を入れる枠 0（0件）
+=== tools/fill_entry_pref.py --apply rc 0
+当てた 0 / 0件
+=== tools/pref_from_city_word.py --apply --nolock rc 0
+
+=== tools/fill_label_pref.py --apply rc 0
+fill_label_pref: 直す 0件 / apply=True → C:/Users/user/oshinavi/tmp/fill_label_pref.txt
+=== tools/fill_venue_from_slots.py --apply rc 0
+fill_venue_from_slots: 直す 0 / 会場は本当に1つ 0 / ぴあ・e+ の受付が無く読めない 33 428,1554,2133,4088,5339,5459,5597,6539,7541,8287,17323,22712,29309,29888,34296,36750,40653,46036,50742,51699,51843,52355,52357,55371,55992,55994,56974,57001,59924,65915,68153,69735,70947
+書いた 0件・venue_ok 34件
+=== tools/fix_stale_rep_link.py --apply rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_stale_rep_link.py rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_halfwidth_kana.py --apply rc 0
+fix_halfwidth_kana: 半角カナの欄 0（0件）
+=== tools/fill_genre_keywords.py --apply --nolock rc 0
+fill_genre_keywords: 足した 1件 {'fanevent': 1}
+=== tools/merge_cross_vendor.py --apply --nolock rc 0
+merge_cross_vendor: まとめた 0組 ／ 迷うので残した 137組
+=== tools/gate_cross_vendor_dup.py rc 4
+gate_cross_vendor_dup: 同じ公演が別の売り場で2枚 137組 → tmp/gate_cross_vendor_dup.txt
+=== tools/fold_parts.py --check rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/gate_fields.py rc 0
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 10件（売り場を見て手で直すか venue_ok へ）: 502,1308,2397,8396,9400,27857,38721,40650,67013,69488
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 10） ===
+=== tools/gate_dup_cards.py rc 0
+二重登録 0組
+🟠 同じ公演の2枚かも（売り場で見る） 74321 ← 61364 ｜ 大西亜玖璃 ｜ 大西亜玖璃
+🟠 同じ公演の2枚かも 1組
+=== tools/gate_today_started.py rc 0
+今日 2027-01-01 19:46 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+=== tools/gate_sweep_missed.py rc 0
+ぴあの見直し 抜けた日なし
+=== tools/gate_badge_render.py --today 2027-01-01,2027-01-02 rc 0
+[現在の index.html] 今日=2027-01-01 00:00：カード19466件・枠34676（売切表示9121・時刻付き23672）・A違反0・B0・C0・描画失敗0（8.6秒）
+[現在の index.html] 今日=2027-01-01 23:59：カード19466件・枠34606（売切表示9121・時刻付き23564）・A違反0・B0・C0・描画失敗0（7.6秒）
+[現在の index.html] 今日=2027-01-02 00:00：カード19466件・枠34377（売切表示8963・時刻付き23492）・A違反0・B0・C0・描画失敗0（7.3秒）
+[現在の index.html] 今日=2027-01-02 23:59：カード19466件・枠34284（売切表示8963・時刻付き23368）・A違反0・B0・C0・描画失敗0（7.3秒）
+=== tools/check_order.js rc 1
+     - OKAMOTO’S | 抽選プレオーダー受付（東京 11/19 19:00公演）11/19 0:00発売
+     - JUBEE 3rd ALBUM TOUR 2026-2027 “SUPER RAP ROCKERS” | 先着当日券受付（東京 11/25 19:30公演）11/25 0:00発売
+     - Sable Hills Homura Japan Tour 2027 | 先着一般発売（東京 11/24 19:00公演）11/24 0:00発売
+     - Adult family | 先着当日券受付（千葉 10/31 18:00公演）10/31 0:00発売
+=== tools/check_zero_badge.js rc 2
+  あと  4日 id55353 公演2027-01-05  神田松鯉／桂竹丸
+  あと  5日 id29298 公演2027-01-06  宮本浩次
+  … ほか107件
+=== tools/build_ai_page.py rc 0
+wrote 355 pages + sitemap.xml + index.html本体SSR埋込 (17728 tickets, today=2027-01-01)
+files 119 / 公式の名前 1479 -> C:\Users\user\oshinavi\tools\artist_official_x.json
+artist pages 12137 + 受付中なし 22271 + artists.html + sitemap (today=2027-01-01)
+=== tools/gate_artist_pages.py rc 0
+=== gate_artist_pages (today=2027-01-01) 一覧 12137組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+=== tools/compact_events.py --apply rc 0
+index.html：19466件  26.36MB → 26.36MB（-0.00MB）
+
+19:47:58 === gate_artist_pages (today=2027-01-01) 一覧 12137組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+
+19:47:58 止める行: []
+19:52:41 commit rc=0  
+19:52:41 手元の最終更新 最終更新：2027年1月1日 19:47
+19:53:33 push rc=0  To https://github.com/***/oshinavi.git
+   0dca851822d5..ab7941e2ba5f  main -> main
+
+19:56:04 公開の最終更新 最終更新：2027年1月1日 13:34
+19:57:05 公開の最終更新 最終更新：2027年1月1日 19:47
+19:57:06 本番 my.html 200 4694字 手元 4720字
+19:57:07 本番 js/oshi.js 200 7879字 手元 7879字
+19:57:08 本番 artist/36386.html 200 9116字 手元 9186字
+19:57:08 本番 artist/50.html 200 27017字 手元 27149字
+19:57:09 本番 img/btn_oshinavi_see.png 200 278815字 手元 278815字
+19:57:10 本番 privacy.html 200 9051字 手元 9090字
+19:57:11 本番 css/neon.css 200 12369字 手元 12369字
+19:57:12 本番 pickup/index.html 200 62824字 手元 63510字
