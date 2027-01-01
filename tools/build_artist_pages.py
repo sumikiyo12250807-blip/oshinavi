@@ -705,6 +705,21 @@ def build(today):
             f.write(page_html(g["name"], items, today, stamp, total_rows, reg[k]))
         made.append((g["name"], reg[k], total_rows))
     json.dump(reg, open(REG, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    # 🆕2027-01-01 トップのカードの「マイ推し」（js/oshi.js）が使う表＝カードの番号→名前のページの番号。新着のカードは、もうページのある名前だけ
+    em, nm_of = defaultdict(list), {}
+    for k, g in ranked:
+        nm_of[reg[k]] = g["name"]
+        for _, ev, _ in g["items"]:
+            if reg[k] not in em[ev["id"]]:
+                em[ev["id"]].append(reg[k])
+    on = dict(ranked)
+    for ev in A.extract_events_array("index.html"):
+        if ev.get("genre") == "new" and cast_ok(ev):
+            for nm in artist_names(ev):
+                k = norm(nm)
+                if k in on and reg[k] not in em[ev["id"]]:
+                    em[ev["id"]].append(reg[k])
+    json.dump({"n": nm_of, "e": {k: v for k, v in em.items() if v}}, open("js/ev_artists.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # 🆕10/31 今回作らなかった（これから買える枠が無くなった）組のページは消さず「いま受付中なし」で残す（すちこOK）
     #   台帳 artist_rest.json＝作った組の名前・公演を毎回覚える。名前の番人に当たる組・台帳に無い組のページは今までどおり消す

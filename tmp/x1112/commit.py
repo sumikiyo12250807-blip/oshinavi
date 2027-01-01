@@ -10,7 +10,15 @@ while True:   # 🆕11/23 鍵は O_CREAT|O_EXCL で取る（exists を見てか�
     except FileExistsError:
         time.sleep(10)
 try:
-    files = ['index.html', 'artists.html', 'sitemap.xml', 'artist', 'ai.html', 'logs', 'plan.md',
+    # 🆕11/30 鍵の中で EVENTS を1件1行に詰めてから add（ヒール・fix_eplus_fails・inject_built・eplus_genre が広げて書く＝11/29 の commit 4本が 73万行の差分だった）
+    sys.path.insert(0, 'tools')
+    import compact_events as _C
+    _h = io.open('index.html', encoding='utf-8', newline='').read()
+    _n = _C.compact_text(_h)
+    if _n != _h:
+        assert len(_C.load(_n)) == len(_C.load(_h)), '詰めたら件数が変わった＝書かない'
+        io.open('index.html', 'w', encoding='utf-8', newline='').write(_n)
+    files = ['index.html', 'artists.html', 'sitemap.xml', 'artist', 'js', 'ai.html', 'logs', 'plan.md',
              'tools/artist_pages.json', 'tools/artist_rest.json'] + glob.glob('ai_*.html') + sys.argv[2:]
     a = subprocess.run(['git', 'add', '--'] + [f for f in files if os.path.exists(f)], capture_output=True, text=True, encoding='utf-8', errors='replace')
     c = subprocess.run(['git', 'commit', '-F', sys.argv[1]], capture_output=True, text=True, encoding='utf-8', errors='replace')
