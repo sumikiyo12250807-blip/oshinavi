@@ -77,7 +77,7 @@ def index_keys(EVENTS):
         if len(ct) >= 4:
             for d in days:
                 namedate.setdefault((ct, d), []).append(e['id'])
-        for n in {norm(e.get('artist')), norm(e.get('name'))}:
+        for n in {norm(e.get('artist')), norm(e.get('name'))} - {norm('なし')}:   # 🆕1/1 出演者「なし」どうしは同じ公演ではない（稲門会が保育士展と重なりと読まれた）
             if not n:
                 continue
             by_name.setdefault(n, []).append(e['id'])

@@ -25,7 +25,8 @@ run(['tools/build_ticketdive_entries.py', D + 'harvest2.json', '--out', D + 'bui
 g = run(['tools/gate_ticketdive_slots.py', '--built', D + 'built.json'])
 # 🆕12/4 深夜：売り場で 404（消えた公演）の1件だけで 385件まるごと止まった → 食い違い0で、読めないのが全部 404 なら、その分だけ外して番人をもう一度
 # 12/31：公演名が1件変わっただけで 247件が止まった → 食い違いのカードだけ外し（全体の1割まで）、番人をもう一度
-if g.returncode != 0 and not re.search(r'ng=0 ', g.stdout):
+# 🆕1/1 集計の行は stderr に出る＝stdout だけ見ていて 404 の決まりが効かなかった
+if g.returncode != 0 and not re.search(r'ng=0 ', g.stdout + g.stderr):
     _rep = io.open('tmp/gate_ticketdive_report.txt', encoding='utf-8').read()
     _u = re.findall(r'🚨 id=\d+ [^\n]*\n\s+(https://ticketdive\.com/event/\S+)', _rep)
     _J = json.load(io.open(D + 'built.json', encoding='utf-8')); _n = len(_J['entries'])
@@ -34,7 +35,7 @@ if g.returncode != 0 and not re.search(r'ng=0 ', g.stdout):
         json.dump(_J, io.open(D + 'built.json', 'w', encoding='utf-8'), ensure_ascii=False)
         W('食い違いの %d件を外して番人をもう一度 %s' % (len(_u), _u))
         g = run(['tools/gate_ticketdive_slots.py', '--built', D + 'built.json'])
-if g.returncode != 0 and re.search(r'ng=0 ', g.stdout):
+if g.returncode != 0 and re.search(r'ng=0 ', g.stdout + g.stderr):
     _rep = io.open('tmp/gate_ticketdive_report.txt', encoding='utf-8').read()
     _bad = re.findall(r'❌ id=\d+ (event/\S+) 読めなかった: (.*)', _rep)
     if _bad and all('404' in m for _, m in _bad):
