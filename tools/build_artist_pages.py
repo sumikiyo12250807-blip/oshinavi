@@ -739,6 +739,8 @@ def kanji_readings(names):
                     one[w].add(y)
                 elif len(w) == 2 and kan.match(w[0]) and kan.match(w[1]):
                     pair.append((w, y))
+                elif len(w) == 2 and "ぁ" <= w[1] <= "ん" and y.endswith(f(w[1])) and 1 < len(y) <= 6:   # 取り→と・歌る→うた
+                    one[w[0]].add(y[:-1])
     cnt = defaultdict(int)
     for w, y in pair:
         for r in one[w[0]]:
@@ -827,6 +829,25 @@ def latin_yomi(nm):
     return " ".join(out)
 
 
+def find_js(events, names, em_ids):
+    """🆕2027-01-01 すちこ「いいと思う👍」＝トップの検索窓も アーティスト一覧と同じ探し方（読み・ローマ字・飾りの字）。js/find.js＝検索窓に触った時だけ読む。
+    探し方の部品（n・plain・roma・any）は PAD_JS から切り出す＝直す所は1か所"""
+    core = PAD_JS[PAD_JS.index("var big="):PAD_JS.index("var parts=")] + PAD_JS[PAD_JS.index("function any("):PAD_JS.index("function find()")]
+    ky = kanji_readings([norm((e.get("artist") or "") + (e.get("name") or "")) for e in events])
+    rows = [[nm, latin_yomi(nm), ids] for nm, ids in zip(names, em_ids) if re.search(r"[A-Za-zΛλЯ∀ØΣ]", unicodedata.normalize("NFKC", nm))]
+    d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    return ("(function(){var KY=" + d(ky) + ",RO=" + d(ROMA) + ",L=" + d(rows) + ";\n" + core + r"""
+var R=L.map(function(x){var a=x[1].split(' ');return a.map(function(_,i){return a.slice(i).join('').replace(/ー/g,'')})}),C=new Map();
+function seg(t){var r=C.get(t);if(r)return r;var a=t.split(/[\s・･「『【〔［（(\/／、，,&＆:：|｜]+/).map(n).filter(Boolean),k=a.join(''),p=0,o=[0];a.forEach(function(x){p+=x.length;o.push(p)});o.pop();r={a:a,k:k,p:plain(k),o:o};C.set(t,r);return r}
+/* q を入れると「この公演は当たるか」を返す関数をくれる。1文字・数字だけの時は何もしない（null） */
+window.oshiFind=function(q){var v=n(q),w=plain(v),b=v.replace(/ー/g,''),ro=/^[a-z]{3,}$/.test(v)?roma(v):'';if(v.length<2||!/[a-zぁ-ん一-鿿]/.test(v))return null;
+var ids=new Set(),nm=new Set();if(/^[ぁ-んー]+$/.test(v))L.forEach(function(x,i){if(b.length>2?R[i].some(function(t){return t.indexOf(b)===0}):R[i][0]===b){nm.add(x[0]);x[2].forEach(function(d){ids.add(d)})}});
+return function(text,id){if(id!==undefined?ids.has(id):nm.has(text))return true;var s=seg(text);if(s.a.indexOf(v)>=0)return true;if(v.length<3)return false;
+return s.k.indexOf(v)>=0||(w.length>2&&s.p.indexOf(w)>=0)||s.o.some(function(p){return any(s.k,p,v)||(ro.length>1&&any(s.k,p,ro))})}};
+})();
+""")
+
+
 def build(today):
     # 🆕12/7 すちこ「最初からこう表示できるように仕組み変えれる？」＝作るたびに公式 X の表を作り直す（手で回さなくてよい）
     global _OX
@@ -905,6 +926,12 @@ def build(today):
                 k = norm(nm)
                 if k in on and reg[k] not in em[ev["id"]]:
                     em[ev["id"]].append(reg[k])
+    back = defaultdict(list)
+    for eid, ns in em.items():
+        for x in ns:
+            back[x].append(eid)
+    open("js/find.js", "w", encoding="utf-8", newline="\n").write(find_js([e for e in A.extract_events_array("index.html") if e.get("verified") is True],
+                                                                         list(nm_of.values()), [back[x] for x in nm_of]))
     json.dump({"n": nm_of, "e": {k: v for k, v in em.items() if v}}, open("js/ev_artists.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # 🆕10/31 今回作らなかった（これから買える枠が無くなった）組のページは消さず「いま受付中なし」で残す（すちこOK）
