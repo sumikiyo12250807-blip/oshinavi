@@ -1,0 +1,107 @@
+[
+ {
+  "at": "2027-01-01 23:43:00",
+  "cron": "43 23 1 1 *",
+  "prompt": "【1/1 23:43 見回り・commit だけ・push しない】① TicketDive の残り2枚に締切＝74980（22:30 発売）・74964（23:00 発売）：python -X utf8 tools/heal_ticketdive.py --ids 74964,74980（--apply は付けない）→ python -X utf8 tmp/x0101/td_n01.py で下見 → --apply → gate_ticketdive_slots.py --ids 74964,74980 ② TIGET 73763（23:01）・73774（23:11）は締切が入っているか売り場で見る ③ python -X utf8 tmp/x0101/eve_list.py が「締切なし」0 か見る → gate_badge_render → tmp/x1112/commit.py（3万枚あるので約5分＝裏で回す）④ 夜通しの鎖は 0:31 の目覚まし（5db381aa）で起こす＝ここでは起こさない。plan.md に記録。"
+ },
+ {
+  "at": "2027-01-02 00:31:00",
+  "cron": "31 0 2 1 *",
+  "prompt": "【0:31 夜通しの収集を起こす】1/1 21時台にメモリ不足で待ち番（night_chain01.py）が止められたので、この目覚ましで起こす。①tmp/x1112/index.lock が無いこと・night_chain01.py がもう動いていないことを確かめる ②python -X utf8 tmp/x0101/night_chain01.py を裏で1本だけ起こす（0:30 を過ぎていればすぐ始まる・済んだ段は .cdone で飛ばす）③tmp/x0101/night_chain01.txt に「night_0101.py 開始」が出たのを見る。二重に起こさない。push しない。"
+ },
+ {
+  "at": "2027-01-02 02:37:00",
+  "cron": "37 2 2 1 *",
+  "prompt": "【1/2 2:37 見回り・commit だけ・push しない】tmp/x0101/night_chain01.txt と rest01.txt を見る。①止まっていないか（メモリで止められたら memory feedback_bg_jobs_memory_limit の手順で鍵と index.html を確かめ、鎖を裏で1本だけ起こし直す・.cdone の段は飛ぶ）②集めの段（ぴあ・楽天・こくちーず）に入って新着が何件増えたか（はじめ カード19466・新着632）③rest01 sweep と epfix の HEAD比べ・画面の番人。plan.md の予定表に記録。変わりがなければ短く終える。"
+ },
+ {
+  "at": "2027-01-02 05:17:00",
+  "cron": "17 5 2 1 *",
+  "prompt": "【1/2 5:17 見回り・commit だけ・push しない】tmp/x0101/night_chain01.txt を見る。止まっていないか・新着が何件増えたか（はじめ カード19466・新着632）・6:00 を過ぎてぴあの段が残りそうなら朝の便に渡す。土曜なので朝のうちに終わらない e+ の集めをどうするか見る（土日の昼は売り場を見ない）。plan.md の予定表に記録。"
+ },
+ {
+  "at": "2027-01-02 05:23:00",
+  "cron": "23 5 2 1 *",
+  "prompt": "【1/2 5:23 歌詞】1/6 発売のまとめ動画2本（お笑いと J-POP）の歌詞を 6:30 までに出す。先に memory feedback_lyrics_poetic_not_describing・feedback_lyrics_copy_page_and_japanese_only・feedback_matome_song_genre_rotate・feedback_songs_i_make_all を全文読む。風流に・記事の1行を入れる。読みは出典で確かめ、チャットに全文＋ジャンルの候補。ファイルは tmp/x0102/vid/suno_*_0106.txt。plan.md の「いまの歌詞」に書き、PushNotification。1/2 の目覚ましが入っているかも最初に見る。"
+ },
+ {
+  "at": "2027-01-02 07:37:00",
+  "cron": "37 7 2 1 *",
+  "prompt": "【1/2 7:37 朝の便・commit だけ・push しない】day の手順書と memory feedback_morning_routine・project_daily_operation を読む。plan.md を見て、期限切れの削除（DELETE_GATE.md）→ 前夜の新着の確かめ → 振り分け → commit。夜通しの鎖が動いていれば同じ売り場を同時に見ない。朝「おはよう」で集めた件数（はじめ カード19466・新着632 → おわり）を報告。目覚ましは .claude/state/alarms_20270102.txt に全部入っている＝二重に入れない。土曜なので昼の集めの鎖は回さない。"
+ },
+ {
+  "at": "2027-01-02 09:13:00",
+  "cron": "13 9 2 1 *",
+  "prompt": "【1/2 9:13 Gemini の日替わり】memory reference_gemini_free_images・feedback_video_plan_ok_first を読む。1/6 発売のまとめ動画の絵は、お話とキャラクターに すちこの OK が出ている時だけ見本1枚から頼む。OK がまだなら頼み文の用意だけ。"
+ },
+ {
+  "at": "2027-01-02 10:07:00",
+  "cron": "7 10 2 1 *",
+  "prompt": "【1/2 10:07 記事3本】memory project_weekly_pickup_article・feedback_article_factcheck_before_publish・feedback_article_recheck_after_rewrite・feedback_article_drink_fee・feedback_article_no_biography・feedback_long_text_phone_page を読む。plan.md の「夜に聞くリスト」⑧（記事を1日1本にする案）に すちこの返事が出ていればその本数で。本文はチャットに全文・公開は すちこの OK のあと。"
+ },
+ {
+  "at": "2027-01-02 11:47:00",
+  "cron": "47 11 2 1 *",
+  "prompt": "【1/2 11:47 仙台89ERS】memory project_89ers_watch を読んで、公式ニュースのトピックスに新しいお知らせがないか見る。あればすちこに知らせる。次に知らせる日は 1/6（1/7 12:00 名古屋戦 3/10）。明日の 11:47 の目覚ましも入れる。"
+ },
+ {
+  "at": "2027-01-02 13:07:00",
+  "cron": "7 13 2 1 *",
+  "prompt": "【1/2 13:07 抜き打ち30件】memory feedback_idle_time_spot_check を読む。30件を売り場の実物と比べて直す・commit だけ（13:37 の昼の push に乗せる）。ぴあは1本ずつ。"
+ },
+ {
+  "at": "2027-01-02 13:37:00",
+  "cron": "37 13 2 1 *",
+  "prompt": "【1/2 13:37 昼の便＋昼の push（今日1回目）】memory feedback_push・feedback_noon_heal_missed_twice を読む。1/2 の昼までの発売の締切を売り場から入れる → 点検 → build_ai_page → commit → push だけを単独で → 公開の最終更新を開いて確かめる → おっちゃんに時刻を送る（memory project_ochan_spot_check_daily）。1/1 夜の直し（浜田雅功展の売り切れ・黒夢 e+ 〜1/3・Miiakiis・上森祥平）もここで公開。e+ の照合は15時までに始められなければ夜中へ。"
+ },
+ {
+  "at": "2027-01-02 14:37:00",
+  "cron": "37 14 2 1 *",
+  "prompt": "【1/2 14:37 数字の日報】memory project_daily_numbers_report を読む。X・TikTok・検索・GA の数字を取って報告。GA でマイ推し（my_oshi_add・my_oshi_send・share_open）が何回押されたかも見る。"
+ },
+ {
+  "at": "2027-01-02 15:17:00",
+  "cron": "17 15 2 1 *",
+  "prompt": "【1/2 15:17 SNS の文と表紙】memory feedback_sns_text_thumb_by_19 を読む。できている動画の TikTok・YouTube の文（# の行に #oshinavi）と表紙を17時までに作って渡す。インスタはお休み。"
+ },
+ {
+  "at": "2027-01-02 16:07:00",
+  "cron": "7 16 2 1 *",
+  "prompt": "【1/2 16:07 X 準備】X_SCRIPT.md と memory index_x_sns.md の該当行を全文読む。1/3 発売の文面を作り、「URLの形」の新しい決まり（いちばん上の1組にその人のページ1本＋最後に oshinavi.jp・tools/x_artist_link.py --check）で。別の係の確かめ → 文面を全文チャットに出して すちこの OK を待つ（OK の前に予約しない）。"
+ },
+ {
+  "at": "2027-01-02 18:47:00",
+  "cron": "47 18 2 1 *",
+  "prompt": "【1/2 18:47 X の予約】すちこの OK が出た X の文面だけを予約し、予約の一覧で時刻と動画を確かめる。もう予約済みなら一覧を見るだけ（二重に予約しない）。"
+ },
+ {
+  "at": "2027-01-02 19:45:00",
+  "cron": "45 19 2 1 *",
+  "prompt": "【1/2 19:45 夜の push（今日2回目＝最後）】memory feedback_push を読む。18:00・19:00 発売の締切を入れて点検 → build_ai_page → push（写し元 tmp/x0101/push_n01.py）→ 公開を開いて確かめる。昼の push が済んでいるかも見る。plan.md に記録。"
+ },
+ {
+  "at": "2027-01-02 20:03:00",
+  "cron": "3 20 2 1 *",
+  "prompt": "【1/2 20:03 Gmail の見回りとおっちゃん】memory project_gmail_patrol_nightly と project_ochan_spot_check_daily を全文読む。お問い合わせ・売り場の返事を見て、要る時は返事の案をすちこに見せる（送るのは「送って」のあと）。おっちゃんの抜き打ちの報告は売り場で裏を取ってから直し、commit だけ（ChatGPT は 1/3 に無料プランへ＝続けられるかも見る）。plan.md に記録。"
+ },
+ {
+  "at": "2027-01-02 20:17:00",
+  "cron": "17 20 2 1 *",
+  "prompt": "【1/2 20:17 夜通しの支度】memory project_overnight_harvest を全文読む。python -X utf8 tools/mk_night_auto.py で今夜の道具を写す（1/1 の rest01.py・鎖の順番は今夜用に作り直す・ぴあ全体の締切 heal は 1/2 の昼にやっていなければ鎖に入れる）→ tmp/x0102/night_chain02.py を裏で1本だけ起こす（もう動いていれば起こさない・20:30 まで）。1/3 2:37・5:17 の見回りと 1/3 のほかの目覚ましを CronCreate で入れ、.claude/state/alarms_20270102.txt と alarms_20270103.txt に書く。plan.md に予定表を記録。"
+ },
+ {
+  "at": "2027-01-02 22:07:00",
+  "cron": "7 22 2 1 *",
+  "prompt": "【1/2 22:07 夜の便・commit だけ・push しない】今日 20:00〜22:00 発売の締切を売り場から入れる（きのホ。京都 21:00 など）→ 画面の番人 → commit。plan.md に記録。夜通しの鎖が起きているかも見る。"
+ },
+ {
+  "at": "2027-01-02 23:43:00",
+  "cron": "43 23 2 1 *",
+  "prompt": "【1/2 23:43 見回り・commit だけ・push しない】22時すぎ〜23時台発売の締切を売り場から入れる・夜通しの鎖が待っているか見る。plan.md に記録。"
+ },
+ {
+  "at": "2027-01-03 05:23:00",
+  "cron": "23 5 3 1 *",
+  "prompt": "【1/3 5:23 歌詞】1/7 発売のまとめ動画の歌詞を 6:30 までに作る。memory feedback_lyrics_poetic_not_describing・feedback_lyrics_link_instant・feedback_matome_song_genre_rotate・feedback_video_plan_ok_first を全文読む。動画を1日1本にする試しに すちこの OK が出ていればその本数で。"
+ }
+]

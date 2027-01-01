@@ -9,6 +9,7 @@ for e in E:
         if t.get('startDate') != T or t.get('soldout') or not m: continue
         h = int(m[1]); u = t.get('url') or str(e.get('links')); v = next((k for k in ('pia.jp', 'eplus', 'tiget', 'fany', 'ticketdive', 'livepocket', 'zaiko', 'rakuten') if k in u), u[:40])
         need = (t.get('date') == T or t['type'].endswith('発売')) and not t.get('saleEndUnknown') and not t.get('saleUntilSoldOut') and '〜' not in re.sub(r'^.*[）)]', '', t['type'])
-        c[(h, v, '締切なし' if need else '締切あり')] += 1
+        if v == 'tiget': need = True   # 1/1 夜：TIGET は発売前に「発売〜公演日」と書いてあり、発売後に本当の締切（前日など）が出る＝「発売〜」が残っていれば取り直す
+        c[(h, v,'締切なし' if need else '締切あり')] += 1
         if need and 12 <= h: print(e['id'], e['name'][:28], '|', t['type'][:70], '|', v, '| 新着' if e.get('genre') == 'new' else '')
 print(sorted(c.items()))
