@@ -32,7 +32,7 @@ const now=new Date(); setv(sels[0],String(now.getMonth()+1)); setv(sels[1],Strin
 setv(sels[3],String(+HH)); setv(sels[4],String(+MM)); await sleep(700);
 const t=document.body.innerText; const m=t.match(/Will send on[^\n]*/)||t.match(/[0-9]{4}年[^\n]*送信されます/);
 const conf=[...document.querySelectorAll('button,[role=button]')].find(b=>['Confirm','確認する'].includes(b.innerText.trim()));
-const h12=((+HH)%%12)||12; const okT=m&&new RegExp('(^|[^0-9])'+h12+':'+MM.padStart(2,'0')+'([^0-9]|$)').test(m[0])&&(/PM|午後/.test(m[0]))&&new RegExp('(Dec|12月)\\s*'+now.getDate()+'([^0-9]|$)|'+now.getDate()+'日').test(m[0]);
+const h12=((+HH)%%12)||12; const okT=m&&new RegExp('(^|[^0-9])'+h12+':'+MM.padStart(2,'0')+'([^0-9]|$)').test(m[0])&&(/PM|午後/.test(m[0]))&&new RegExp('(Jan|1月)\\s*'+now.getDate()+'([^0-9]|$)|'+now.getDate()+'日').test(m[0]);
 if(!m||!conf||!okT){ R='NO_CONFIRM_OR_TIME '+(m?m[0]:'') } else { const when=m[0]; conf.click(); await sleep(2500);
 box=document.querySelector('[data-testid="tweetTextarea_0"][contenteditable="true"]');
 const bh2=box?await sha(box.innerText):'none';

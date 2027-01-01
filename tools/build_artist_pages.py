@@ -38,7 +38,7 @@ MAX_PAGES = 20000        # 人気の組から（これから買える・発売�
 MIN_ROWS = 1
 POP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artist_popularity.json")  # collect_followers.py
 # 名前として使わない（出演者の総称・告知文・催しや会場の名前が artist 欄に入っているもの）
-SKIP_NAME = re.compile(r"出演者多数|芸人多数|多数|ほか$|他$|^未定$|^TBA$|^ゲスト|^各|^\s*$|ご確認|公式HP|お知らせ"
+SKIP_NAME = re.compile(r"^(?i:and more|(?:special |opening )?guest|guest coming soon)[\s.…・!！]*$|^ほか、?(?:決まり次第|ゲスト)|出演者多数|芸人多数|多数|ほか$|他$|^未定$|^TBA$|^ゲスト|^各|^\s*$|ご確認|公式HP|お知らせ"
                        r"|TOUR|ツアー|公演|ライブ|LIVE|イベント|発売記念|展$|展覧|ミュージアム|CAFE|カフェ|寄席|繁昌亭|館$"
                        r"|劇場|巡業|フェス|FES|祭|コンサート|CONCERT|ミュージカル|『|「|〜|~|in |IN |\d{4}"
                        # 10/13 5000組に広げたら切れ端が名前になった（「16(Fri)】 …」「【…】…」「ADAM at」）
@@ -311,6 +311,15 @@ def state_text(state, t, today):
     return f"販売中（〜{fmt_md(d)}）"
 
 
+def soon_end(items, today, before):
+    """次の発売日（before）より先に締切が来る受付中の枠のうち、いちばん早いもの (締切, 券種)。
+    締切が今日の枠は使わない＝ページは1日2回しか出し直さないので、翌朝「いま受付中」が嘘になる。締切の日が言えない枠も使わない。"""
+    c = [(t["date"], re.sub(r"([）)])[^）)]*〜[^）)]*$", r"\1", t.get("type") or "").strip()) for _, _, rows in items for _, st, t in rows
+         if st == "販売中" and t.get("date") and not t.get("saleUntilSoldOut") and not t.get("saleEndUnknown")
+         and today.isoformat() < t["date"] < before]
+    return min(c, default=None)
+
+
 def vendor_of(url):
     u = url or ""
     for k, name in [("rakuten", "楽天チケット"), ("pia.jp", "チケットぴあ"), ("eplus", "e+"), ("l-tike", "ローチケ"),
@@ -322,9 +331,9 @@ def vendor_of(url):
 
 def cta(q, name, pic=False):
     """OSHINAVI へ戻るボタン（文言はそのまま・形は 10/28 すちこの絵の真ん中）
-    pic=True＝10/28 すちこのキャラ入りボタンの絵（img/btn_oshinavi_matsuko.png・白い背景は抜いた）"""
+    pic=True＝ボタンだけの絵（img/btn_oshinavi_see.png）。🆕2027-01-01 すちこ「姐さんを消して　ボタンだけにして」＝10/28 のキャラ入り（btn_oshinavi_matsuko.png）から作り直した"""
     if pic:
-        return (f'<a class="ctp" href="{q}"><img src="../img/btn_oshinavi_matsuko.png" width="360" height="183" '
+        return (f'<a class="ctp" href="{q}"><img src="../img/btn_oshinavi_see.png" width="360" height="108" '
                 f'alt="OSHINAVIで「{esc(name)}」を見る"></a>')
     return (f'<a class="cta" href="{q}"><span class="o"><span class="i"><span class="t"><b>OSHINAVI</b>で「{esc(name)}」を見る</span>'
             '<span class="c" aria-hidden="true">≫</span></span></span></a>')
@@ -361,7 +370,7 @@ CSS = ("body{font-family:sans-serif;max-width:860px;margin:0 auto;padding:16px;l
        ".hw-txt .hw-t{position:absolute;left:5%;right:24%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;line-height:1.15;"
        "color:#fff;font-weight:900;font-style:normal;text-shadow:0 0 2px #0a1232,0 0 2px #0a1232,0 2px 3px rgba(0,0,0,.8);white-space:nowrap}"
        ".hw-txt .hw-t span{overflow:hidden;text-overflow:ellipsis}.hw-txt .hw-1{font-size:4.1cqw;color:#ffe46a}.hw-txt .hw-2{font-size:4.0cqw}"
-       "@media (prefers-color-scheme: dark){body{background:#111;color:#eee}.ev{border-color:#444}.ev .v,.note{color:#bbb}a{color:#6af}}")
+       "@media (prefers-color-scheme: dark){body{background:#111;color:#eee}.ev{border-color:#444}.ev .v,.note{color:#bbb}a{color:#6af}.pre{color:#7fd8ff}}")
 
 
 GTAG = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-RM1EQ5M4HT"></script>'
@@ -508,10 +517,14 @@ def page_html(name, items, today, stamp, total_rows, num=None):
     nxt = min(((t.get("startDate"), t.get("type") or "") for _, _, rows in items for _, st, t in rows
                if st == "発売前" and t.get("startDate")), default=None)
     nxt_md = fmt_md(nxt[0]) if nxt else ""
-    title = (f"{name} チケット発売日・先行・一般発売まとめ（次は{nxt_md}発売）| OSHINAVI" if nxt_md
+    # 🆕2027-01-01 すちこ OK＝次の発売より先に来る締切があれば、それを先頭・題・説明に出す（申し込める先行が下に埋もれていた）
+    soon = soon_end(items, today, nxt[0]) if nxt else None
+    title = (f"{name} チケット発売日・先行・一般発売まとめ（{fmt_md(soon[0])}まで受付中）| OSHINAVI" if soon
+             else f"{name} チケット発売日・先行・一般発売まとめ（次は{nxt_md}発売）| OSHINAVI" if nxt_md
              else f"{name} チケット発売日・先行・一般発売まとめ | OSHINAVI")
     first = items[0][0] if items else None
     desc = (f"{name}のチケット情報（{today.month}/{today.day}更新）。"
+            + (f"いま受付中は{fmt_md(soon[0])}まで「{soon[1][:40]}」。" if soon else "")
             + (f"次の発売は{nxt_md}「{nxt[1][:40]}」。" if nxt_md else "")
             + f"これから発売・販売中の受付{total_rows}件を発売日順に。先行・一般発売の日付と売り場へのリンクをまとめています。")
     # 作品ページ（「ミュージカル『◯◯』」）は作品名だけで探す＝「第九」「『第九』」どちらの書き方の公演も出る
@@ -543,6 +556,7 @@ def page_html(name, items, today, stamp, total_rows, num=None):
          # 🆕10/24 リンクは相対に（すちこ「ファイルが出てこないわよ」＝file:// で開くと /artists.html が C:\ を探す）
          '<p class="note"><a href="../index.html">OSHINAVI</a> ＞ <a href="../artists.html">アーティスト一覧</a></p>',
          f"<h1>{esc(name)} のチケット発売日</h1>",
+         *([f'<p class="pre"><b>いま受付中：{esc(fmt_md(soon[0]))}まで</b> {esc(soon[1])}</p>'] if soon else []),
          *([f'<p class="pre"><b>次の発売：{esc(nxt_md)}</b> {esc(nxt[1])}</p>'] if nxt_md else []),
          f'<p class="note">最終更新：{esc(stamp)}／これから発売・販売中の受付 {total_rows}件（発売日・締切が近い順）。'
          f'日付は各売り場の掲載にもとづきます。買う前に売り場のページで必ず確かめてください。</p>',
