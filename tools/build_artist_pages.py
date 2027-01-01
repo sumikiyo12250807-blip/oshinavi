@@ -656,9 +656,10 @@ a{color:var(--c)}.note{color:#fff;font-weight:700;text-shadow:0 0 4px #000,0 0 8
 #pad button.f{font-size:13px;line-height:1.25;color:#03050b;text-shadow:none;background:var(--k);box-shadow:0 0 6px var(--k),0 0 16px -1px var(--k),inset 0 2px 0 rgba(255,255,255,.55)}#pad #bs,#pad #cl{--k:var(--p)}#pad #sw,#pad #nx{--k:var(--c)}#pad #dk,#pad #sp,#pad #go{--k:var(--g)}
 #pad button.dn{transform:translateY(3px);background:#fff;color:#03050b;text-shadow:none;box-shadow:0 0 12px #fff,0 0 28px var(--k)}
 #pop{position:absolute;z-index:3;width:66px;height:62px;margin:-68px 0 0 -33px;border-radius:8px;background:#03050b;border:2px solid #fff;box-sizing:border-box;color:#fff;font-size:34px;font-weight:900;line-height:58px;text-align:center;text-shadow:0 0 8px var(--p),0 0 18px var(--p);box-shadow:0 0 10px var(--p),0 0 26px var(--c);pointer-events:none}#pop[hidden]{display:none}
-#hit{max-width:440px;margin:10px auto;color:var(--g);font-weight:900;text-shadow:0 0 8px rgba(77,255,46,.7)}#list{max-width:440px;margin:0 auto}#list ul{list-style:none;padding:0}#list li{--k:var(--p);margin:10px 0;color:var(--k);font-size:13px;font-weight:bold;border:1.5px solid var(--k);border-radius:8px;background:#05070f;box-shadow:0 0 9px -1px var(--k);padding-right:12px;display:flex;align-items:center;justify-content:space-between}#list li:nth-child(3n+2){--k:var(--c)}#list li:nth-child(3n){--k:var(--g)}#list li[hidden]{display:none}
-#list li a{flex:1;padding:12px 14px;color:#fff;font-size:16px;font-weight:900;text-decoration:none}#list li:active{transform:translateY(3px)}#list h2{font-size:15px;color:#ff8ad6;border:0}#list.s h2{display:none}#list.s ul{margin:0}
+#hit{max-width:440px;margin:10px auto;color:var(--g);font-weight:900;text-shadow:0 0 8px rgba(77,255,46,.7)}#list{max-width:440px;margin:0 auto}#list ul{list-style:none;padding:0}#list li{--k:var(--p);margin:5px 0;color:var(--k);font-size:13px;font-weight:bold;border:1.5px solid var(--k);border-radius:8px;background:#05070f;box-shadow:0 0 9px -1px var(--k);padding-right:12px;display:flex;align-items:center;justify-content:space-between}#list li:nth-child(3n+2){--k:var(--c)}#list li:nth-child(3n){--k:var(--g)}#list li[hidden]{display:none}
+#list li a{flex:1;padding:12px 14px;color:#fff;font-size:16px;font-weight:900;text-decoration:none}#list li:active{transform:translateY(3px)}#list h2{font-size:15px;color:#ff8ad6;border:0}#list.s h2{display:none}#list.s{display:flex;flex-direction:column}#list.s section:not([hidden]),#list.s ul{display:contents}#kb{display:block;width:100%;max-width:440px;min-height:46px;margin:0 auto;border:2px solid var(--p);border-radius:8px;background:#03050b;color:#fff;font-size:15px;font-weight:900;text-shadow:0 0 8px var(--p);box-shadow:0 0 10px -1px var(--p)}#kb[hidden]{display:none}
 #up{position:fixed;right:14px;bottom:18px;width:50px;height:50px;border-radius:50%;border:2px solid var(--c);background:#03050b;color:#fff;font-size:20px;box-shadow:0 0 14px var(--c)}</style>
+<button type="button" id="kb" hidden>漢字・カタカナで打つ</button>
 <div id="pad" hidden><div class="pk"></div><div id="pop" hidden></div></div>
 <button type="button" id="up" aria-label="上にもどる" hidden>↑</button>"""
 PAD_JS = r"""<script>(function(){
@@ -666,12 +667,24 @@ var D=document,I=function(x){return D.getElementById(x)},q=I('q'),hit=I('hit'),A
 var big={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ'};
 function n(s){return s.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})
 .normalize('NFD').replace(/[\u3099\u309a]/g,'').normalize('NFC').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return big[c]}).replace(/[\s・･「」『』【】〔〕［］\[\]()"']/g,'')}
-var key=li.map(function(x){return n(x.querySelector('a').textContent)}),yo=li.map(function(x,i){var y=x.getAttribute('data-y');return y?n(y):key[i]});
+var LT={'!':'i','@':'a','$':'s','0':'o','1':'i','3':'e','4':'a','λ':'a','∀':'a','я':'r','ø':'o','σ':'e','¥':'y'};
+/* 飾りの字（m!lk）をふつうの字に・残った記号は外す */
+function plain(s){return s.replace(/[!@$0134λ∀яøσ¥]/g,function(c,i,t){var z=/[a-zλ]/;return /[λ∀яøσ]/.test(c)||(z.test(t.charAt(i-1))&&z.test(t.charAt(i+1)))?LT[c]:c}).replace(/[^a-z0-9ぁ-んー一-鿿㐀-䶿々]/g,'')}
+function roma(w){var o='',i=0,k,f;while(i<w.length){f=false;for(k=3;k&&!f;k--)if(RO[w.substr(i,k)]&&w.substr(i,k).length===k){o+=RO[w.substr(i,k)];i+=k;f=true}
+if(!f){if(w[i]==='n')o+='ん';else if(w[i]===w[i+1])o+='つ';else if(i>1&&i===w.length-1)return o;else return '';i++}}return o}
+var parts=li.map(function(x){return x.querySelector('a').textContent.split(/[\s・･「『【〔［（(\/、&＆]+/).map(n).filter(Boolean)}),key=parts.map(function(a){return a.join('')}),pl=key.map(plain),
+st=parts.map(function(a){var p=0,o=[];a.forEach(function(t){p+=t.length;o.push(p)});o.pop();return o}),
+rd=li.map(function(x){var r=x.getAttribute('data-r');if(!r)return null;r=r.split(' ');return r.map(function(_,i){return r.slice(i).join('').replace(/ー/g,'')})}),yo=li.map(function(x,i){var y=x.getAttribute('data-y');return y?n(y):key[i]});
+/* 名前の頭から、漢字は持っている読みのどれでも当てる（見＝み・けん…） */
+function any(k,i,v){if(!v)return true;if(i>=k.length)return false;var c=k.charAt(i),r=KY[c==='々'?k.charAt(i-1):c];if(c===v.charAt(0))return any(k,i+1,v.slice(1));if(!r)return false;if(typeof r==='string')r=KY[c==='々'?k.charAt(i-1):c]=r.split(',');
+return r.some(function(y){return y.indexOf(v)===0||(v.indexOf(y)===0&&any(k,i+1,v.slice(y.length)))})}
 function find(){var v=n(q.value),c=0;I('list').className=v?'s':'';
 if(!v){sec.forEach(function(s){s.hidden=true});hit.textContent='';return}
-li.forEach(function(x,i){var ok=pad?(yo[i].indexOf(v)===0||key[i].indexOf(v)===0):(key[i].indexOf(v)>=0||yo[i].indexOf(v)===0);x.hidden=!ok;if(ok)c++});
+var w=plain(v),b=v.replace(/ー/g,''),ro=/^[a-z]{2,}$/.test(v)?roma(v):'';
+li.forEach(function(x,i){var r=rd[i],o=key[i]===v||yo[i]===v||(w&&pl[i]===w)||(b&&r&&r[0]===b)?-1:yo[i].indexOf(v)===0||key[i].indexOf(v)===0||(w&&pl[i].indexOf(w)===0)||(b&&r&&r[0].indexOf(b)===0)?1:!pad&&(key[i].indexOf(v)>=0||(w.length>1&&pl[i].indexOf(w)>=0))?2:any(key[i],0,v)||(ro&&(yo[i].indexOf(ro)===0||any(key[i],0,ro)))?3:
+v.length>1&&(st[i].some(function(p){return any(key[i],p,v)})||(b&&r&&r.some(function(t){return t.indexOf(b)===0})))?4:0;x.hidden=!o;x.style.order=o;if(o)c++});
 sec.forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});
-hit.textContent=c?'「'+q.value+'」'+(pad?'で始まる名前：':'が入っている名前：')+c+'組':'「'+q.value+'」は見つかりませんでした。トップの検索も試してください。'}
+hit.textContent=c?'「'+q.value+'」'+(pad?'で始まる名前：':'で見つかった名前：')+c+'組':'「'+q.value+'」は見つかりませんでした。トップの検索も試してください。'}
 /* 携帯と同じ12個のボタン。[真ん中,左,上,右,下]＝フリックの向き */
 var K=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や ゆ よ','らりるれろ','わをんー '],E=['@','abc','def','ghi','jkl','mno','pqrs','tuv','wxyz','.-!'],M=['1','2','3','4','5','6','7','8','9','0'];
 var sets=[K,E,M],nm=['あいう','ABC','123'],mode=0,last=null,lt=0,idx=0,box=I('pad').firstChild,pop=I('pop');
@@ -697,10 +710,121 @@ box.addEventListener('pointerup',function(e){end(e,true)});box.addEventListener(
 box.addEventListener('contextmenu',function(e){e.preventDefault()});
 box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e.detail)return;var k=b.getAttribute('data-k');k===null?fn(b.id):tap(+k)});   /* キーボードで押した時 */
 draw();I('pad').hidden=false;
+/* 携帯の文字盤は「漢字・カタカナで打つ」を押した時だけ。ほかの所を触ったらしまう */
+var kb=I('kb');kb.hidden=false;
+kb.addEventListener('click',function(){var on=I('pad').hidden;q.blur();I('pad').hidden=!on;q.setAttribute('inputmode',on?'none':'text');kb.textContent=on?'漢字・カタカナで打つ':'光るボタンにもどす';last=null;if(!on)q.focus()});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)q.blur()});
+D.addEventListener('touchstart',function(e){if(e.target!==q&&D.activeElement===q)q.blur()},{passive:true});
 q.addEventListener('input',function(){pad=false;find()});
 var up=I('up');window.addEventListener('scroll',function(){up.hidden=window.scrollY<500});up.addEventListener('click',function(){window.scrollTo(0,0)});
 var h=(location.hash.match(/^#r-(.+)$/)||[])[1];if(q.value)find();else sec.forEach(function(s){s.hidden=s.getAttribute('data-r')!==h});
 })();</script>"""
+
+
+def kanji_readings(names):
+    """🆕2027-01-01 すちこ「みとりずって入れたらヒットしなかった」（見取り図の機械の読みが みとりりす）＝名前に出る漢字1字ごとに読みを全部持たせ、どの読みでも当たるようにする
+    もと＝pykakasi の辞書：1字の読み＋2字の言葉から引き算した読み（同じ形が3語以上）。濁点なし・小さい字は大きく"""
+    import pykakasi.kanji as K
+    big = str.maketrans("ぁぃぅぇぉっゃゅょゎ", "あいうえおつやゆよわ")
+    f = lambda y: unicodedata.normalize("NFD", y).replace("\u3099", "").replace("\u309a", "").translate(big)
+    kan = re.compile(r"[一-鿿㐀-䶿]")
+    kw, one, pair = K.Kanwa(), defaultdict(set), []
+    for code, t in kw._jisyo_table.items():
+        for w, ys in t.items():
+            for y, con in ys:
+                y = f(y)
+                if not re.fullmatch(r"[ぁ-んー]+", y):
+                    continue
+                if len(w) == 1 and len(y) <= 6:
+                    one[w].add(y)
+                elif len(w) == 2 and kan.match(w[0]) and kan.match(w[1]):
+                    pair.append((w, y))
+    cnt = defaultdict(int)
+    for w, y in pair:
+        for r in one[w[0]]:
+            if y.startswith(r) and 0 < len(y) - len(r) <= 4:
+                cnt[(w[1], y[len(r):])] += 1
+        for r in one[w[1]]:
+            if y.endswith(r) and 0 < len(y) - len(r) <= 4:
+                cnt[(w[0], y[:-len(r)])] += 1
+    for (c, r), n in cnt.items():
+        if n >= 3:
+            one[c].add(r)
+    it = K.Itaiji()
+    return {c: ",".join(sorted(one[it.convert(c) or c] | one[c])) for c in sorted(set(kan.findall("".join(names)))) if one[it.convert(c) or c] or one[c]}
+
+
+def _roma():
+    """ローマ字→ひらがな（濁点なし・小さい字は大きく＝検索の形）"""
+    V = "aiueo"
+    R = dict(zip(V, "あいうえお"))
+    for cs, row in (("k g c q", "かきくけこ"), ("s z", "さしすせそ"), ("t d", "たちつてと"), ("n", "なにぬねの"), ("h b p", "はひふへほ"), ("m", "まみむめも"), ("r l", "らりるれろ")):
+        for c in cs.split():
+            for v, k in zip(V, row):
+                R[c + v] = k
+            for v, k in zip("auo", "やゆよ"):
+                R[c + "y" + v] = row[1] + k
+    R.update({"ci": "し", "ce": "せ", "ya": "や", "yu": "ゆ", "yo": "よ", "wa": "わ", "wo": "お", "shi": "し", "chi": "ち", "tsu": "つ", "fu": "ふ", "ji": "し", "fa": "ふあ", "fi": "ふい", "fe": "ふえ", "fo": "ふお", "va": "うあ", "vi": "うい", "vu": "う", "ve": "うえ", "vo": "うお"})
+    for c, k in (("sh", "し"), ("ch", "ち"), ("j", "し")):
+        R.update({c + "a": k + "や", c + "u": k + "ゆ", c + "o": k + "よ", c + "e": k + "え"})
+    return R
+
+
+ROMA = _roma()
+LEET = str.maketrans({"!": "i", "@": "a", "$": "s", "0": "o", "1": "i", "3": "e", "4": "a", "λ": "a", "∀": "a", "я": "r", "ø": "o", "σ": "e", "¥": "y", "*": ""})
+_LET = dict(zip("abcdefghijklmnopqrstuvwxyz", "えい ひい しい ていい いい えふ しい えいち あい しえい けい える えむ えぬ おお ひい きゆう あある えす ていい ゆう ふい たふりゆう えつくす わい せつと".split()))
+_WORDS = None
+
+
+def roma_kana(w):
+    """ローマ字として全部読めた時だけ（osage→おさけ）。読めなければ None"""
+    o, i = "", 0
+    while i < len(w):
+        for n in (3, 2, 1):
+            if w[i:i + n] in ROMA:
+                o += ROMA[w[i:i + n]]
+                i += n
+                break
+        else:
+            if w[i] == "n":
+                o += "ん"
+            elif i + 1 < len(w) and w[i] == w[i + 1]:
+                o += "つ"
+            else:
+                return None
+            i += 1
+    return o
+
+
+def latin_yomi(nm):
+    """🆕2027-01-01 すちこ「みるく MILK milk m!lk どれでもヒットしなきゃダメよね」＝英字の名前の読み（単語ごとに空白で区切る・読めない単語は英字のまま）。単語の読みは tools/artist_words.txt"""
+    global _WORDS
+    f = lambda y: unicodedata.normalize("NFD", y).replace("\u3099", "").replace("\u309a", "").replace("ー", "").translate(str.maketrans("ぁぃぅぇぉっゃゅょゎ", "あいうえおつやゆよわ"))
+    if _WORDS is None:
+        t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "artist_words.txt"), encoding="utf-8").read()
+        _WORDS = {a: f(b) for a, b in re.findall(r"(?:^|\s)([a-z]+)=([ぁ-んー]+)", t)}
+    t = re.sub("['’`]", "", unicodedata.normalize("NFKC", nm).lower())
+    t = unicodedata.normalize("NFKD", t)
+    t = re.sub(r"(?<=[a-zλ])[!@$0134λ∀яøσ¥*](?=[a-zλ])|[λ∀яøσ]", lambda m: m[0].translate(LEET), "".join(c for c in t if not "\u0300" <= c <= "\u036f"))
+    out = []
+    for w in re.findall(r"[a-z]+|[^a-z\s]+", t):
+        if not re.match(r"[a-z]", w):
+            w = re.sub(r"[^\w]", "", w)
+            if w:
+                out.append(w)
+            continue
+        y = _WORDS.get(w)
+        if not y:   # つながった言葉を単語に分ける（bigmama→big mama）
+            best = {0: ""}
+            for i in range(len(w)):
+                if i in best:
+                    for j in range(i + 2, len(w) + 1):
+                        if w[i:j] in _WORDS and (j - i >= 3) and j not in best:
+                            best[j] = best[i] + _WORDS[w[i:j]]
+            y = best.get(len(w))
+        y = y or roma_kana(w) or ("".join(_LET[c] for c in w) if len(w) <= 3 else w)
+        out.append(y)
+    return " ".join(out)
 
 
 def build(today):
@@ -831,7 +955,7 @@ def build(today):
          '<p class="note"><a href="index.html">← OSHINAVI トップへ</a></p>', "<h1>アーティスト別 チケット発売日</h1>",
          f'<p class="note">最終更新：{esc(stamp)}／{len(made)}組（これから発売・販売中の受付がある組）。</p>',
          # 🆕2026-10-24 すちこ「検索窓あってもいいかもよ」＝1万組以上を探せるように名前の絞り込み（大文字小文字・全角半角・カタカナひらがなを区別しない）
-         '<input id="q" type="search" placeholder="アーティスト名で探す" autocomplete="off" '
+         '<input id="q" type="search" placeholder="アーティスト名で探す" autocomplete="off" inputmode="none" enterkeyhint="done" '
          'aria-label="アーティスト名で探す">',
          ]
     # 🆕2027-01-01 すちこ「白い50音が出て来て、消えないのね それがしんどい」「50音の押した字が検索窓に反映されるのかと思った」
@@ -845,12 +969,15 @@ def build(today):
         for nm, n, cnt in groups[r]:
             y = kana_key(nm)   # 読み（漢字の名前だけ持たせる＝軽くする）
             y = f' data-y="{esc(y)}"' if re.search(r"[一-鿿㐀-䶿々〆]", nm) else ""
+            if re.search(r"[A-Za-zΛλЯ∀ØΣ]", unicodedata.normalize("NFKC", nm)):
+                y += f' data-r="{esc(latin_yomi(nm))}"'
             o.append(f'<li{y}><a href="{OUT_DIR}/{n}.html">{esc(nm)}</a>（{cnt}件）</li>')
         o.append("</ul></section>")
     o.append("</div>")
     # 🆕10/27 すちこ「A」＝全部の名簿とは言わない（売り場に出演者が書いてある公演だけ・フェスの出演者を全部は拾えない）
     o.append('<p class="note">売り場に出演者の名前が書いてある公演から作った一覧です。フェスの出演者や、主催の名前だけの公演は'
              '入っていないことがあるので、見つからない時は <a href="index.html">OSHINAVI トップの検索</a> で探してね。</p>')
+    o.append("<script>var KY=" + json.dumps(kanji_readings([norm(x[0]) for x in made]), ensure_ascii=False, separators=(",", ":")) + ",RO=" + json.dumps(ROMA, ensure_ascii=False, separators=(",", ":")) + ";</script>")
     o.append(PAD_JS)
     o.append("</body></html>")
     with open("artists.html", "w", encoding="utf-8") as f:
