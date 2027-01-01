@@ -3,7 +3,7 @@ import sys, os, re, io, shutil, threading, subprocess, functools, http.server, h
 sys.path.insert(0, 'tools'); sys.stdout.reconfigure(encoding='utf-8')
 import build_artist_pages as B
 S = 'C:/Users/user/AppData/Local/Temp/claude/s/509749287579/scratchpad/site3/'
-shutil.rmtree(S, ignore_errors=True); os.makedirs(S)
+shutil.rmtree(S, ignore_errors=True); os.makedirs(S + 'img'); shutil.copy('img/neon_street2.webp', S + 'img/')
 io.open(S + 'artists.html', 'w', encoding='utf-8').write(io.open('artists.html', encoding='utf-8').read().replace(B.GTAG, ''))
 io.open(S + 't.html', 'w', encoding='utf-8').write('''<meta charset="utf-8"><pre id="o"></pre><iframe id="f" src="artists.html" style="width:390px;height:800px"></iframe><script>
 const o=document.getElementById('o'),f=document.getElementById('f'),P=s=>o.textContent+=s+'\\n',Q=s=>f.contentDocument.querySelector(s),N=()=>[...f.contentDocument.querySelectorAll('#list section:not([hidden]) li:not([hidden]) a')].map(a=>a.textContent),ev=(b,t,x,y)=>b.dispatchEvent(new f.contentWindow.PointerEvent(t,{bubbles:true,cancelable:true,pointerId:1,clientX:x,clientY:y})),press=(b,dx,dy)=>{ev(b,'pointerdown',100,100);ev(b,'pointermove',100+dx,100+dy);ev(b,'pointerup',100+dx,100+dy)},
