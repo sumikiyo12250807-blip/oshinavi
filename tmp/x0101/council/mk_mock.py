@@ -40,9 +40,9 @@ footer{color:#c3d0e0;font-size:14px;padding:18px 0 40px}[hidden]{display:none!im
 </style></head><body>
 <div class="top"><div class="w"><h1>マイ推しの見本</h1><p>OSHINAVI にはまだ出していない見本よ。チケットは 1/1 夜の本物の登録から。</p></div></div>
 <nav><div class="w"><button id="t1" aria-pressed="true">3つのボタン</button><button id="t2" aria-pressed="false">時刻順の表</button></div></nav>
-<main class="w"><section id="s1"><div class="my"><h2>♥ マイ推し</h2><div id="my"></div></div><div id="cards"></div></section>
+<main class="w"><section id="s1"><div class="my"><h2>♥ マイ推し</h2><div id="my"></div><p class="nt" style="margin-top:10px;color:#ffd3ee">会員登録なしで使えます。名前はこの携帯の中だけに残るので、しばらく来ないと消えることがあります。</p></div><div id="cards"></div></section>
 <section id="s2" hidden><h2>売り場ぜんぶを、時刻順に</h2><div class="pick" id="pn"></div><p class="more" id="cnt"></p><div class="pick" id="pk"></div><div id="tb"></div></section>
-<footer>マイ推しは、この携帯の中だけに残ります。発売日や締切は変わることがあるので、買う前に売り場で確かめてください。</footer></main>
+<footer>発売日や締切は変わることがあるので、買う前に売り場で確かめてください。</footer></main>
 <dialog id="dg"></dialog>
 <script>{
 const D=__DATA__,$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -55,7 +55,7 @@ const cal=(a,r)=>{const z=s=>s.replace(/-/g,''),q=new URLSearchParams({action:'T
  else{const [y,o,x]=r.d.split('-').map(Number),n=new Date(y,o-1,x+1);s=z(r.d);e=''+n.getFullYear()+String(n.getMonth()+1).padStart(2,0)+String(n.getDate()).padStart(2,0)}
  q.set('dates',s+'/'+e);return'https://calendar.google.com/calendar/render?'+q};
 const row=(a,i,t)=>{const r=a.r[i];return`<div class="r"><div class="d">${md(r.d)}<span>${E(r.t)}</span><i class="k ${r.k=='発売'?'s':''}" style="font-style:normal">${r.k=='発売'?'発売':'締切'}</i></div><div><div class="l">${E(r.l)}</div><div class="x">${E(r.n)}${r.p?'<br>'+E(r.p):''}${r.e?'<br>受付は '+md(r.e)+' '+E(r.et||'')+' まで':''}</div><div class="a"><a class="b go" href="${E(r.u)}" target="_blank" rel="noopener">${E(r.v)}</a><button class="b" data-cal="${E(a.n)}|${i}">カレンダーに追加</button></div></div></div>`};
-const draw=()=>{$('my').innerHTML=my.length?'<ul>'+D.filter(a=>my.includes(a.n)).sort((x,y)=>(x.r[0].d+x.r[0].t.padStart(5,0)).localeCompare(y.r[0].d+y.r[0].t.padStart(5,0))).map(a=>`<li><div><b>${E(a.n)}</b><small>次は ${E(when(a.r[0]))}</small></div><button class="fav" data-fav="${E(a.n)}" aria-pressed="false">はずす</button></li>`).join('')+'</ul>':'<p>下の「♡ マイ推し」を押すと、ここに名前と、次の発売や締切が並びます。</p>';
+const draw=()=>{$('my').innerHTML=my.length?'<ul>'+D.filter(a=>my.includes(a.n)).sort((x,y)=>(x.r[0].d+x.r[0].t.padStart(5,0)).localeCompare(y.r[0].d+y.r[0].t.padStart(5,0))).map(a=>`<li><div><b>${E(a.n)}</b><small>次は ${E(when(a.r[0]))}</small></div><button class="fav" data-fav="${E(a.n)}" aria-pressed="false">はずす</button></li>`).join('')+'</ul><button class="b send" data-self="1">マイ推しを自分に送る</button>':'<p>下の「♡ マイ推し」を押すと、ここに名前と、次の発売や締切が並びます。</p>';
  $('cards').innerHTML=D.map(a=>{const on=my.includes(a.n);return`<article class="card"><div class="hd"><h3>${E(a.n)}</h3><button class="fav" data-fav="${E(a.n)}" aria-pressed="${on}">${on?'♥ 入ってる':'♡ マイ推し'}</button></div>${a.r.slice(0,2).map((r,i)=>row(a,i)).join('')}${a.r.length>2?`<p class="more">ほかに ${a.r.length-2}件の受付</p>`:''}<button class="b send" data-send="${E(a.n)}">友だちに送る</button></article>`}).join('')};
 let who='桂文枝',vend='';
 const table=()=>{const a=D.find(x=>x.n==who),vs=[...new Set(a.r.map(r=>r.v))];$('pn').innerHTML=D.filter(x=>x.r.length>2).map(x=>`<button class="b" data-who="${E(x.n)}" aria-pressed="${x.n==who}">${E(x.n)}</button>`).join('');
@@ -67,6 +67,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(b.id=='t1'||b.id=='t2'){const o=b.id=='t1';$('s1').hidden=!o;$('s2').hidden=o;$('t1').setAttribute('aria-pressed',o);$('t2').setAttribute('aria-pressed',!o);scrollTo(0,0)}
  else if(d.cal){const [n,i]=d.cal.split('|'),a=D.find(x=>x.n==n),r=a.r[i];open(`<h3>カレンダーに追加</h3><p class="msg">${E(a.n)}\n${E(r.l)}\n${E(when(r))}</p><a class="b go" href="${E(cal(a,r))}" target="_blank" rel="noopener">Google カレンダーに入れる</a><p class="nt">発売日や締切があとで変わっても、カレンダーの予定は自動では直りません。iPhone のカレンダー用のボタンは、この見本では動かせないので付けていません。</p>`)}
  else if(d.send){const a=D.find(x=>x.n==d.send),r=a.r[0],m=a.n+'のチケット、'+when(r)+'だよ！\n'+r.l+'\n'+url(a);open(`<h3>友だちに送る</h3><p class="msg" id="mm">${E(m)}</p><a class="b go" href="https://line.me/R/share?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">LINE で送る</a><button class="b" data-copy="1">文とリンクをコピー</button>`)}
+ else if(d.self){const L=D.filter(a=>my.includes(a.n)),m='わたしのマイ推し（'+L.map(a=>a.n).join('、')+'）\nhttps://oshinavi.jp/?my='+L.map(a=>a.num).join('-');open(`<h3>マイ推しを自分に送る</h3><p>このリンクを取っておけば、消えた時も、別の携帯でも元に戻せます。</p><p class="msg" id="mm">${E(m)}</p><a class="b go" href="https://line.me/R/share?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">LINE で送る</a><button class="b" data-copy="1">文とリンクをコピー</button><button class="b" data-try="${L.map(a=>a.num).join('-')}">消えた時に戻すのを試す</button><p class="nt">見本なので、上のリンクはまだ働きません。戻る動きは「試す」で見られます。</p>`)}
+ else if(d.try){my=[];save();draw();b.textContent='消えたわ…リンクを開くと';b.disabled=true;setTimeout(()=>{my=D.filter(a=>d.try.split('-').includes(String(a.num))).map(a=>a.n);save();draw();$('dg').close();scrollTo(0,0)},1800)}
  else if(d.copy){try{await navigator.clipboard.writeText($('mm').textContent);b.textContent='コピーしたわ'}catch(e){getSelection().selectAllChildren($('mm'));b.textContent='上の文を長押しでコピーしてね'}}});
 draw();table();
 }</script></body></html>'''

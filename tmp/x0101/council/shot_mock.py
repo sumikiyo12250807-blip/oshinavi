@@ -5,7 +5,7 @@ from PIL import Image
 S = 'C:/Users/user/AppData/Local/Temp/claude/s/509749287579/scratchpad/'
 C = next(c for c in ('C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe') if os.path.exists(c))
 h = open('tmp/x0101/council/mock/index.html', encoding='utf-8').read()
-A = {'0': '', '1': "document.querySelectorAll('.card .fav')[0].click();document.querySelectorAll('.card .fav')[4].click();scrollTo(0,0)", '2': "document.getElementById('t2').click()", '3': "document.querySelector('[data-send]').click()", '4': "document.querySelector('[data-cal]').click()"}
+A = {'0': '', '1': "document.querySelectorAll('.card .fav')[0].click();document.querySelectorAll('.card .fav')[4].click();scrollTo(0,0)", '2': "document.getElementById('t2').click()", '3': "document.querySelector('[data-send]').click()", '4': "document.querySelectorAll('.card .fav')[0].click();document.querySelectorAll('.card .fav')[4].click();document.querySelector('[data-self]').click()"}
 def shot(k):
     chk = "document.title='w'+document.documentElement.scrollWidth;"
     open(f'{S}m{k}.html', 'w', encoding='utf-8').write(h.replace('</body>', f'<script>window.onerror=e=>document.body.prepend("ERR "+e);{A[k]};if(document.documentElement.scrollWidth>innerWidth)document.body.prepend("はみ出し "+document.documentElement.scrollWidth)</script></body>'))
