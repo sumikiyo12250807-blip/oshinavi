@@ -11,6 +11,11 @@ sys.path.insert(0, 'tools')
 from eplus_harvest import fetch, parse_ld, parse_windows  # noqa: E402
 import compact_events as C  # noqa: E402
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
+# 🆕1/2 5:2x：土日の昼は売り場を見ない約束。この段は集めだけで最低90分＋組み立て・番人＋TicketDive 2時間半＝土日に 5:00 を過ぎて始まったら入らず、次の夜通しへ回す
+_w = datetime.datetime.now()
+if _w.weekday() >= 5 and 5 <= _w.hour < 24:
+    io.open('tmp/x0101/overnight_skip.txt', 'a', encoding='utf-8').write(_w.strftime('%m/%d %H:%M ') + '土日の朝 5:00 を過ぎた＝e+ の総ざらいと TicketDive は次の夜通しへ\n')
+    sys.exit(0)
 D = 'tmp/x1112/'
 W = 'tmp/x0101/night_word49/'
 os.makedirs(W, exist_ok=True)
