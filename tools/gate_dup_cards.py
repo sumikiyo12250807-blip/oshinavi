@@ -7,7 +7,7 @@
 1つでも違えば出さない（ツアーと個別・公演日違いは別のカード）。
 
 🆕12/29：同じ公演が「まとめページ（eventBundleCd）」と「1公演のページ（eventCd）」の2枚に分かれている組も知らせる
-（28組見つかった。名前か出演者・日付・会場が同じ。枠が違ってもよい）。同じ公演かは売り場で見て1枚に＝知らせだけ・exit は変えない。
+（🆕1/2 新着も見る＝前の日に1枚にした大相撲すみだ場所・五嶋みどりが夜の集めで戻っていた。残すカードに _piaBundle を書く）（28組見つかった。名前か出演者・日付・会場が同じ。枠が違ってもよい）。同じ公演かは売り場で見て1枚に＝知らせだけ・exit は変えない。
 
 使い方： python tools/gate_dup_cards.py [--out ファイル]
 """
@@ -31,12 +31,12 @@ def groups(E):
 
 
 def split_pairs(E):
-    n = lambda z: re.sub(r'[\W_]', '', unicodedata.normalize('NFKC', z or '')).lower()
+    n = lambda z: re.sub(r'[\W_]', '', unicodedata.normalize('NFKC', z or '').replace('令和九年', '令和9年')).lower()
     day = lambda e: re.findall(r'\d+年\d+月\d+日', e.get('dateLabel') or '')
     g = defaultdict(list)
     for e in E:
         u = (e.get('links') or {}).get('pia') or ''
-        if e.get('genre') == 'new' or (e.get('date') or '') < time.strftime('%Y-%m-%d') or not day(e) or not e.get('venue') or 'pia.jp' not in u:
+        if (e.get('date') or '') < time.strftime('%Y-%m-%d') or not day(e) or not e.get('venue') or 'pia.jp' not in u:
             continue
         g[(tuple(day(e)), n(e['venue']))].append((e, 'eventBundleCd' in u))
     r = []
