@@ -41,7 +41,7 @@ def main():
         for nm in B.artist_names(ev):
             src[B.norm(nm)].append(ev)
     a = io.open('artists.html', encoding='utf-8').read()
-    listed = [html.unescape(x) for x in re.findall(r'<li><a href="[^"]+">([^<]+)</a>', a)]
+    listed = [html.unescape(x) for x in re.findall(r'<li(?: data-y="[^"]*")?><a href="[^"]+">([^<]+)</a>', a)]
     P, Q, R, S = [], [], [], []
     for nm in listed:
         if nm.startswith('『') or nm.startswith('ミュージカル『'):

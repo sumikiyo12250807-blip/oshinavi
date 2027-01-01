@@ -641,6 +641,63 @@ def rest_html(num, r, today, stamp):
     return "\n".join(o)
 
 
+# 一覧の文字盤（2027-01-01 すちこ「普通の携帯のボタンみたいに操作できないとだめよね」）＝12個のボタン・続けて押す／フリック。JS が無ければ出ない
+PAD_HTML = """<style>body{background:#05060d;color:#f2f6ff}a{color:#7fe9ff}.note{color:#b9c4dd}h1{font-size:22px;text-shadow:0 0 12px rgba(255,63,168,.9)}
+#q{display:block;width:100%;max-width:440px;margin:10px auto;box-sizing:border-box;font-size:19px;font-weight:bold;padding:13px 16px;border:2px solid #ff3fa8;border-radius:14px;background:#0c1022;color:#fff;box-shadow:0 0 14px rgba(255,63,168,.55);outline:none;-webkit-appearance:none}
+#q::placeholder{color:#a9b3d0;font-weight:normal;font-size:16px}#q:focus{border-color:#1ee3ff;box-shadow:0 0 16px rgba(30,227,255,.7)}
+#pad{position:relative;max-width:440px;margin:12px auto;padding:10px;box-sizing:border-box;border:1.5px solid #1ee3ff;border-radius:18px;background:linear-gradient(160deg,#101735,#090b18 60%,#1c0a22);box-shadow:0 0 16px rgba(30,227,255,.4)}
+#pad[hidden],#up[hidden]{display:none}.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pad button{position:relative;min-width:0;height:54px;padding:0;border:1.5px solid #27c8ea;border-radius:13px;background:linear-gradient(#1b2750,#0d1430);color:#fff;font-size:22px;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #06324a,0 0 8px rgba(30,227,255,.3)}
+#pad button.f{font-size:13px;line-height:1.25;border-color:#ff3fa8;background:linear-gradient(#4a1240,#260a24);box-shadow:0 3px 0 #4d0b35,0 0 8px rgba(255,63,168,.35)}
+#pad button.dn{transform:translateY(3px);background:#e4007f;border-color:#ffb0dc;box-shadow:0 0 18px rgba(255,63,168,.95)}
+#pop{position:absolute;z-index:3;width:64px;height:60px;margin:-66px 0 0 -32px;border-radius:14px;background:#39ff6a;color:#03140a;font-size:32px;font-weight:bold;line-height:60px;text-align:center;box-shadow:0 0 20px rgba(57,255,106,.9);pointer-events:none}#pop[hidden]{display:none}
+#hit{max-width:440px;margin:8px auto;color:#39ff6a;font-weight:bold}#list ul{list-style:none;padding:0}#list li{margin:8px 0;color:#b9c4dd;font-size:13px;border:1px solid #2a5f86;border-radius:12px;background:#0c1124;padding-right:10px;display:flex;align-items:center;justify-content:space-between}#list li[hidden]{display:none}
+#list li a{flex:1;padding:12px 14px;color:#fff;font-size:16px;font-weight:bold;text-decoration:none}#list h2{font-size:15px;color:#ff8fce;border:0}#list.s h2{display:none}#list.s ul{margin:0}
+#up{position:fixed;right:14px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1.5px solid #1ee3ff;background:#0b1020;color:#fff;font-size:20px}</style>
+<div id="pad" hidden><div class="pk"></div><div id="pop" hidden></div></div>
+<button type="button" id="up" aria-label="上にもどる" hidden>↑</button>"""
+PAD_JS = r"""<script>(function(){
+var D=document,I=function(x){return D.getElementById(x)},q=I('q'),hit=I('hit'),A=function(s){return [].slice.call(D.querySelectorAll(s))},sec=A('#list section'),li=A('#list li'),pad=false;
+var big={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ'};
+function n(s){return s.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})
+.normalize('NFD').replace(/[\u3099\u309a]/g,'').normalize('NFC').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return big[c]}).replace(/[\s・･「」『』【】〔〕［］\[\]()"']/g,'')}
+var key=li.map(function(x){return n(x.querySelector('a').textContent)}),yo=li.map(function(x,i){var y=x.getAttribute('data-y');return y?n(y):key[i]});
+function find(){var v=n(q.value),c=0;I('list').className=v?'s':'';
+if(!v){sec.forEach(function(s){s.hidden=true});hit.textContent='';return}
+li.forEach(function(x,i){var ok=pad?(yo[i].indexOf(v)===0||key[i].indexOf(v)===0):(key[i].indexOf(v)>=0||yo[i].indexOf(v)===0);x.hidden=!ok;if(ok)c++});
+sec.forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});
+hit.textContent=c?'「'+q.value+'」'+(pad?'で始まる名前：':'が入っている名前：')+c+'組':'「'+q.value+'」は見つかりませんでした。トップの検索も試してください。'}
+/* 携帯と同じ12個のボタン。[真ん中,左,上,右,下]＝フリックの向き */
+var K=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や ゆ よ','らりるれろ','わをんー '],E=['@','abc','def','ghi','jkl','mno','pqrs','tuv','wxyz','.-!'],M=['1','2','3','4','5','6','7','8','9','0'];
+var sets=[K,E,M],nm=['あいう','ABC','123'],mode=0,last=null,lt=0,idx=0,box=I('pad').firstChild,pop=I('pop');
+var V='かがかきぎきくぐくけげけこごこさざさしじしすずすせぜせそぞそただたちぢちつっづつてでてとどとはばぱはひびぴひふぶぷふへべぺへほぼぽほあぁあいぃいうぅうえぇえおぉおやゃやゆゅゆよょよわゎわ';
+function draw(){var k=sets[mode],h='',f=[['bs','1文字<br>消す'],['cl','全部<br>消す'],['sw',nm[(mode+1)%3]+'<br>に変える']];
+for(var r=0;r<3;r++){for(var c=0;c<3;c++){var t=k[r*3+c];h+='<button type="button" data-k="'+(r*3+c)+'"'+(mode===1?' style="font-size:16px"':'')+'>'+(mode===1?t.toUpperCase():t[0])+'</button>'}h+='<button type="button" class="f" id="'+f[r][0]+'">'+f[r][1]+'</button>'}
+h+=(mode===0?'<button type="button" class="f" id="dk" style="font-size:16px">゛゜小</button>':'<button type="button" class="f" id="sp">空白</button>')+'<button type="button" data-k="9">'+k[9].trim().slice(0,mode===1?3:1)+'</button><button type="button" class="f" id="nx">次の字<br>→</button><button type="button" class="f" id="go">名前を<br>見る ↓</button>';box.innerHTML=h}
+function put(v){pad=true;q.value=v;find()}
+function tap(i){var t=sets[mode][i].replace(/ /g,''),w=Date.now();   /* 続けて押すと あ→い→う */
+if(last===i&&w-lt<1200&&t.length>1){idx=(idx+1)%t.length;put(q.value.slice(0,-1)+t[idx])}else{idx=0;put(q.value+t[0])}last=i;lt=w}
+function fn(id){last=null;var v=q.value,c=v.slice(-1),p;
+if(id==='bs')put(v.slice(0,-1));else if(id==='cl')put('');else if(id==='sw'){mode=(mode+1)%3;draw()}else if(id==='sp')put(v+' ');
+else if(id==='dk'){p=c?V.indexOf(c):-1;if(p>=0)put(v.slice(0,-1)+V[p+1])}else if(id==='go'&&hit.textContent)hit.scrollIntoView()}
+var cur=null;
+function dir(e){var x=e.clientX-cur.x,y=e.clientY-cur.y;return Math.max(Math.abs(x),Math.abs(y))<18?0:Math.abs(x)>Math.abs(y)?(x<0?1:3):(y<0?2:4)}
+function chr(){var t=sets[mode][cur.k];return cur.d&&t[cur.d]&&t[cur.d]!==' '?t[cur.d]:t[0]}
+box.addEventListener('pointerdown',function(e){var b=e.target.closest('button');if(!b||cur)return;e.preventDefault();cur={b:b,x:e.clientX,y:e.clientY,k:b.getAttribute('data-k'),d:0,id:e.pointerId};b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}
+if(cur.k!==null){pop.style.left=b.offsetLeft+b.offsetWidth/2+'px';pop.style.top=b.offsetTop+'px';pop.textContent=chr();pop.hidden=false}});
+box.addEventListener('pointermove',function(e){if(!cur||cur.k===null||e.pointerId!==cur.id)return;cur.d=dir(e);pop.textContent=chr()});
+function end(e,ok){if(!cur||e.pointerId!==cur.id)return;var c=cur,h=c.k!==null?chr():'';c.b.classList.remove('dn');pop.hidden=true;cur=null;if(!ok)return;
+if(c.k===null)fn(c.b.id);else if(c.d&&h!==sets[mode][c.k][0]){last=null;put(q.value+h)}else tap(+c.k)}
+box.addEventListener('pointerup',function(e){end(e,true)});box.addEventListener('pointercancel',function(e){end(e,false)});
+box.addEventListener('contextmenu',function(e){e.preventDefault()});
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||e.detail)return;var k=b.getAttribute('data-k');k===null?fn(b.id):tap(+k)});   /* キーボードで押した時 */
+draw();I('pad').hidden=false;
+q.addEventListener('input',function(){pad=false;find()});
+var up=I('up');window.addEventListener('scroll',function(){up.hidden=window.scrollY<500});up.addEventListener('click',function(){window.scrollTo(0,0)});
+var h=(location.hash.match(/^#r-(.+)$/)||[])[1];if(q.value)find();else sec.forEach(function(s){s.hidden=s.getAttribute('data-r')!==h});
+})();</script>"""
+
+
 def build(today):
     # 🆕12/7 すちこ「最初からこう表示できるように仕組み変えれる？」＝作るたびに公式 X の表を作り直す（手で回さなくてよい）
     global _OX
@@ -766,57 +823,30 @@ def build(today):
          f'<meta name="description" content="OSHINAVIに載っているアーティスト{len(made)}組の、これから発売・販売中のチケット発売日ページの一覧。">',
          '<link rel="canonical" href="https://oshinavi.jp/artists.html">', GTAG,
          f"<style>{CSS}</style></head><body>",
-         '<p class="note"><a href="index.html">OSHINAVI</a></p>', "<h1>アーティスト別 チケット発売日</h1>",
+         '<p class="note"><a href="index.html">← OSHINAVI トップへ</a></p>', "<h1>アーティスト別 チケット発売日</h1>",
          f'<p class="note">最終更新：{esc(stamp)}／{len(made)}組（これから発売・販売中の受付がある組）。</p>',
-         # 🆕10/27 すちこ「A」＝全部の名簿とは言わない（売り場に出演者が書いてある公演だけ・フェスの出演者を全部は拾えない）
-         '<p class="note">売り場に出演者の名前が書いてある公演から作った一覧です。フェスの出演者や、主催の名前だけの公演は'
-         '入っていないことがあるので、見つからない時は <a href="index.html">OSHINAVI トップの検索</a> で探してね。</p>',
          # 🆕2026-10-24 すちこ「検索窓あってもいいかもよ」＝1万組以上を探せるように名前の絞り込み（大文字小文字・全角半角・カタカナひらがなを区別しない）
          '<input id="q" type="search" placeholder="アーティスト名で探す" autocomplete="off" '
-         'style="width:100%;max-width:420px;box-sizing:border-box;font-size:16px;padding:10px 12px;margin:4px 0 4px;'
-         'border:1px solid #888;border-radius:8px">',
-         '<p class="note" id="hit" aria-live="polite"></p>']
-    # 行へ飛ぶ帯（上に貼りつく）＝かなの行は1段目、A〜Z は2段目
-    def tab(r):
-        return f'<a href="#r-{ROW_ID[r]}" data-r="{ROW_ID[r]}">{ROW_LABEL.get(r, r)}</a>'
-    kana = [r for r in order if r in KANA_ROWS]
-    rest = [r for r in order if r not in KANA_ROWS]
-    # 🆕10/27 すちこ「トップページにとべるボタンも作って」＝帯の頭に置く（下に流しても消えない）
-    o.append('<nav id="jump" style="position:sticky;top:0;z-index:5;background:#fff;padding:6px 0 4px;border-bottom:1px solid #ddd">'
-             '<a class="home" href="index.html">← OSHINAVI トップへ</a>'
-             '<div class="jr">' + "".join(tab(r) for r in kana) + "</div>"
-             '<div class="jr">' + "".join(tab(r) for r in rest) + "</div></nav>")
-    o.append("<style>.jr{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.jr a{min-width:30px;text-align:center;padding:5px 6px;"
-             "border:1px solid #ccc;border-radius:6px;text-decoration:none;color:#1a1a1a;font-size:14px}"
-             ".jr a.on{background:#e4007f;color:#fff;border-color:#e4007f}"
-             ".home{display:inline-block;margin:0 0 4px;padding:6px 12px;background:#e4007f;color:#fff;border-radius:6px;"
-             "text-decoration:none;font-weight:bold;font-size:14px}#list h2{scroll-margin-top:96px}</style>")
+         'aria-label="アーティスト名で探す">',
+         ]
+    # 🆕2027-01-01 すちこ「白い50音が出て来て、消えないのね それがしんどい」「50音の押した字が検索窓に反映されるのかと思った」
+    #   ＝上に貼りつけない・押した字が検索窓に入り、その字で始まる名前（読み）だけ出る。携帯の文字盤は検索窓を押した時だけ
+    o.append(PAD_HTML)
+    o.append('<p class="note" id="hit" aria-live="polite"></p>')
     o.append('<div id="list">')
     for r in order:
         o.append(f'<section data-r="{ROW_ID[r]}"><h2 id="r-{ROW_ID[r]}">{ROW_LABEL.get(r, r)}{"行" if r in KANA_ROWS else ""}'
                  f'（{len(groups[r])}組）</h2><ul>')
         for nm, n, cnt in groups[r]:
-            o.append(f'<li><a href="{OUT_DIR}/{n}.html">{esc(nm)}</a>（{cnt}件）</li>')
+            y = kana_key(nm)   # 読み（漢字の名前だけ持たせる＝軽くする）
+            y = f' data-y="{esc(y)}"' if re.search(r"[一-鿿㐀-䶿々〆]", nm) else ""
+            o.append(f'<li{y}><a href="{OUT_DIR}/{n}.html">{esc(nm)}</a>（{cnt}件）</li>')
         o.append("</ul></section>")
     o.append("</div>")
-    # JS が動けば＝選んだ行だけ出す（1万5千組を一度に描かない）・探す欄に入れたら全部の行から探す。JS が無ければ全部出る
-    o.append("<script>(function(){var q=document.getElementById('q'),hit=document.getElementById('hit'),"
-             "sec=[].slice.call(document.querySelectorAll('#list section')),tabs=[].slice.call(document.querySelectorAll('#jump .jr a')),"
-             "li=[].slice.call(document.querySelectorAll('#list li'));"
-             "function n(s){return s.normalize('NFKC').toLowerCase().replace(/[\\u30a1-\\u30f6]/g,function(c){"
-             "return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/[\\s・･]/g,'')}"
-             "var key=li.map(function(x){return n(x.firstChild.textContent)});"
-             "function show(r){sec.forEach(function(s){s.hidden=s.getAttribute('data-r')!==r});"
-             "tabs.forEach(function(t){t.classList.toggle('on',t.getAttribute('data-r')===r)})}"
-             "tabs.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();q.value='';hit.textContent='';"
-             "li.forEach(function(x){x.hidden=false});show(t.getAttribute('data-r'));"
-             "try{history.replaceState(null,'','#r-'+t.getAttribute('data-r'))}catch(_){}window.scrollTo(0,0)})});"
-             "var h=(location.hash.match(/^#r-(.+)$/)||[])[1];show(h&&sec.some(function(s){return s.getAttribute('data-r')===h})?h:sec[0].getAttribute('data-r'));"
-             "q.addEventListener('input',function(){var v=n(q.value),c=0;if(!v){show((document.querySelector('#jump .jr a.on')||tabs[0]).getAttribute('data-r'));"
-             "li.forEach(function(x){x.hidden=false});hit.textContent='';return}"
-             "sec.forEach(function(s){s.hidden=false});li.forEach(function(x,i){var ok=key[i].indexOf(v)>=0;x.hidden=!ok;if(ok)c++});"
-             "sec.forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});"
-             "hit.textContent=c?c+'組が見つかったわ':'見つからなかったわ。トップの検索も試してね'});})();</script>")
+    # 🆕10/27 すちこ「A」＝全部の名簿とは言わない（売り場に出演者が書いてある公演だけ・フェスの出演者を全部は拾えない）
+    o.append('<p class="note">売り場に出演者の名前が書いてある公演から作った一覧です。フェスの出演者や、主催の名前だけの公演は'
+             '入っていないことがあるので、見つからない時は <a href="index.html">OSHINAVI トップの検索</a> で探してね。</p>')
+    o.append(PAD_JS)
     o.append("</body></html>")
     with open("artists.html", "w", encoding="utf-8") as f:
         f.write("\n".join(o))
