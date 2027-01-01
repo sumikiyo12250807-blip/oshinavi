@@ -1,0 +1,13 @@
+06:13:32 開始
+06:31:12 === tools/corich_harvest.py --pages -1 --start-pages -1 --out tmp/x0101/corich_n/corich_harvest_full.jso rc 0
+06:31:12 === tools/build_corich_entries.py tmp/x0101/corich_n/corich_harvest_full.json --out tmp/x0101/corich_n/c rc 0
+06:31:12 組み上がり 36件
+06:31:13 クリック計測 そのまま
+06:31:19 === tools/inject_corich.py tmp/x0101/corich_n/corich_built_full.json --apply --same-name-ok --report tmp rc 0
+06:31:19 既存カードに CoRich のボタン 0件
+06:31:22 === tools/compact_events.py --apply rc 0
+06:31:23 新しく入った 3件（id [75093]〜[75095]）・CRCRLF 0
+06:31:24 === tools/gate_fields.py rc 0
+06:31:26 === tools/check_order.js rc 1
+06:31:42 === tools/gate_badge_render.js rc 0
+06:31:42 番人 1：gate_fields rc 0／check_order rc 1／画面 描画失敗0／新しい分で鳴った 0 []
