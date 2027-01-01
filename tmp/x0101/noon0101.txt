@@ -1,0 +1,17 @@
+12:39:22 待つ
+12:59:47 開始
+12:59:52 === tools/heal_eplus_started.py --apply rc 0
+12:59:53 今日発売のまま: {'pia': 17, 'other': 16}
+13:00:33 === tools/heal_stale_deadlines.py --ids 7075,23588,23591,23593,61431,61826,65944,66568,66592,6 rc 0
+13:00:35 === tools/heal_stale_deadlines.py --apply --ids 7075,23588,23591,23593,61431,61826,65944,66568 rc 0
+13:00:38 === tmp/heal_head_compare_1805.py rc 0
+13:00:38 HEAD比べ 枠が消えたエントリ 0件（全 19464件中）
+13:00:41 === tools/compact_events.py --apply rc 0
+13:00:59 === tools/reconcile_pia.py --ids 7075,23588,23591,23593,61431,61826,65944,66568,66592,68535,69 rc 0
+13:00:59 今日発売 照合 OK 17 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 0 / ❌FETCH 0 / ❌QC 0
+13:01:00 === tools/check_unknown_end.py rc 0
+13:01:01 今日発売のまま残り: {'other': 16}
+13:01:01 === tools/gate_today_started.py rc 0
+13:01:01 今日発売の番人 今日 2027-01-01 13:01 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+13:01:18 === tools/gate_badge_render.js rc 0
+13:01:18 画面の番人 today 描画失敗0
