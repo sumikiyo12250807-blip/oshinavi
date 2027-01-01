@@ -1,0 +1,96 @@
+21:45:55 始め 鍵=なし
+21:45:56 未push の commit:
+577ddac671eb 1/1 夜（commit だけ・公開は 1/2 昼の push）：トップの検索窓も 読み・ローマ字・飾りの字（みるく＝M!LK・みとりず＝見取り図）で当たるように
+da184400760d 1/1 夜（commit だけ・公開は 1/2 昼の push）：アーティスト一覧＝携帯の文字盤は切り替えボタンで・漢字は何通りもの読み・英語の名前はみるく／MILK／m!lk のどれでも
+ce784c89818f 1/1 夜（commit だけ・公開は 1/2 昼の push）：アーティスト一覧の色をトップと同じトリプルネオンに
+b5f961c747b0 1/1 夜（commit だけ・公開は 1/2 昼の push）：アーティスト一覧を携帯と同じ文字盤（続けて押す・フリック）とネオンの見た目に
+529e24a71d13 1/1 夜（commit だけ・公開は 1/2 昼の push）：カードのボタンの色＝友だちに送るは LINE の緑・カレンダーは青い蛍光色
+81670782555c 1/1 夜（commit だけ・公開は 1/2 昼の push）：カードのボタンの並び＝マイ推しは券の上に長く・友だちに送る／カレンダーに予定を入れる はホテルの上
+f17306bf5400 1/1 夜（commit だけ・公開は 1/2 昼の push）：トップのカードに マイ推し・友だちに送る・カレンダー を付けた
+b7ce1539f4f2 1/1 夜（commit だけ）：夜通しの支度（今夜の道具・予定表・1/2 の目覚まし）
+4335ee62b4d2 1/1 夜（commit だけ・公開は 1/2 昼の push）：おっちゃんの抜き打ち30件＝売り場で裏を取って直した（浜田雅功展の売り切れ2回・e+ の受付3件・出演者3枚）
+2f9f21637031 1/1（commit だけ）：夜の push の記録・本番でマイ推しを確かめた
+
+21:48:26 l_slot_pref: 県を入れる枠 0（0件）
+=== tools/fill_entry_pref.py --apply rc 0
+当てた 0 / 0件
+=== tools/pref_from_city_word.py --apply --nolock rc 0
+
+=== tools/fill_label_pref.py --apply rc 0
+fill_label_pref: 直す 0件 / apply=True → C:/Users/user/oshinavi/tmp/fill_label_pref.txt
+=== tools/fill_venue_from_slots.py --apply rc 0
+fill_venue_from_slots: 直す 0 / 会場は本当に1つ 0 / ぴあ・e+ の受付が無く読めない 33 428,1554,2133,4088,5339,5459,5597,6539,7541,8287,17323,22712,29309,29888,34296,36750,40653,46036,50742,51699,51843,52355,52357,55371,55992,55994,56974,57001,59924,65915,68153,69735,70947
+書いた 0件・venue_ok 34件
+=== tools/fix_stale_rep_link.py --apply rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_stale_rep_link.py rc 0
+fix_stale_rep_link: 付け替え 0
+=== tools/fix_halfwidth_kana.py --apply rc 0
+fix_halfwidth_kana: 半角カナの欄 0（0件）
+=== tools/fill_genre_keywords.py --apply --nolock rc 0
+fill_genre_keywords: 足した 0件 {}
+=== tools/merge_cross_vendor.py --apply --nolock rc 0
+merge_cross_vendor: まとめた 0組 ／ 迷うので残した 137組
+=== tools/gate_cross_vendor_dup.py rc 4
+gate_cross_vendor_dup: 同じ公演が別の売り場で2枚 137組 → tmp/gate_cross_vendor_dup.txt
+=== tools/fold_parts.py --check rc 0
+組 0（畳まない 0）
+印の付け直しが要る枠 0（ヒールで外れた分）
+=== tools/gate_fields.py rc 0
+  V- 会場の欄に売っている県の会場が無い・ぴあ/e+ の受付が無く道具で読めない 10件（売り場を見て手で直すか venue_ok へ）: 502,1308,2397,8396,9400,27857,38721,40650,67013,69488
+=== 🆕11/28: V 会場の欄に売っている県の会場が無い 0（道具で読めない 10） ===
+=== tools/gate_dup_cards.py rc 0
+二重登録 0組
+🟠 同じ公演の2枚かも（売り場で見る） 74321 ← 61364 ｜ 大西亜玖璃 ｜ 大西亜玖璃
+🟠 同じ公演の2枚かも 1組
+=== tools/gate_today_started.py rc 0
+今日 2027-01-01 21:46 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
+=== tools/gate_sweep_missed.py rc 0
+ぴあの見直し 抜けた日なし
+=== tools/gate_badge_render.py --today 2027-01-01,2027-01-02 rc 0
+[現在の index.html] 今日=2027-01-01 00:00：カード19466件・枠34679（売切表示9123・時刻付き23673）・A違反0・B0・C0・描画失敗0（7.8秒）
+[現在の index.html] 今日=2027-01-01 23:59：カード19466件・枠34609（売切表示9123・時刻付き23565）・A違反0・B0・C0・描画失敗0（8.1秒）
+[現在の index.html] 今日=2027-01-02 00:00：カード19466件・枠34380（売切表示8965・時刻付き23493）・A違反0・B0・C0・描画失敗0（7.8秒）
+[現在の index.html] 今日=2027-01-02 23:59：カード19466件・枠34287（売切表示8965・時刻付き23369）・A違反0・B0・C0・描画失敗0（7.3秒）
+=== tools/check_order.js rc 1
+     - OKAMOTO’S | 抽選プレオーダー受付（東京 11/19 19:00公演）11/19 0:00発売
+     - JUBEE 3rd ALBUM TOUR 2026-2027 “SUPER RAP ROCKERS” | 先着当日券受付（東京 11/25 19:30公演）11/25 0:00発売
+     - Sable Hills Homura Japan Tour 2027 | 先着一般発売（東京 11/24 19:00公演）11/24 0:00発売
+     - Adult family | 先着当日券受付（千葉 10/31 18:00公演）10/31 0:00発売
+=== tools/check_zero_badge.js rc 2
+  あと  4日 id55353 公演2027-01-05  神田松鯉／桂竹丸
+  あと  5日 id29298 公演2027-01-06  宮本浩次
+  … ほか107件
+=== tools/build_ai_page.py rc 0
+wrote 355 pages + sitemap.xml + index.html本体SSR埋込 (17728 tickets, today=2027-01-01)
+files 119 / 公式の名前 1479 -> C:\Users\user\oshinavi\tools\artist_official_x.json
+artist pages 12137 + 受付中なし 22271 + artists.html + sitemap (today=2027-01-01)
+=== tools/gate_artist_pages.py rc 0
+=== gate_artist_pages (today=2027-01-01) 一覧 12137組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+=== tools/compact_events.py --apply rc 0
+index.html：19466件  26.36MB → 26.36MB（-0.00MB）
+
+21:48:27 === gate_artist_pages (today=2027-01-01) 一覧 12137組 ===
+=== 集計: P 0 / Q 0 / R 0 / S 0 ===
+
+21:48:27 止める行: []
+21:52:34 commit rc=0  
+21:52:38 今日の push 2 回・許可 3 回
+21:52:38 手元の最終更新 最終更新：2027年1月1日 21:47
+21:57:06 push rc=0  To https://github.com/***/oshinavi.git
+   ab7941e2ba5f..dee154237b70  main -> main
+
+21:59:38 公開の最終更新 最終更新：2027年1月1日 19:47
+22:00:52 公開の最終更新 最終更新：2027年1月1日 21:47
+22:00:53 本番 js/find.js 200 265521字 手元 265521字
+22:00:55 本番 js/ev_artists.json 200 572296字 手元 572296字
+22:01:06 本番 artists.html 200 1210120字 手元 1270993字
+22:01:07 本番 my.html 200 4771字 手元 4806字
+22:01:09 本番 js/oshi.js 200 17325字 手元 17325字
+22:01:09 本番 artist/36386.html 200 9116字 手元 9186字
+22:01:10 本番 artist/50.html 200 27017字 手元 27149字
+22:01:12 本番 img/btn_oshinavi_see.png 200 278815字 手元 278815字
+22:01:13 本番 privacy.html 200 9051字 手元 9090字
+22:01:14 本番 css/neon.css 200 12369字 手元 12369字
+22:01:15 本番 pickup/index.html 200 62824字 手元 63510字
