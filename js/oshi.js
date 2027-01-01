@@ -83,11 +83,11 @@
     return;
   }
 
-  /* トップのカード（2027-01-01 すちこ「本体には入ってないの？」）＝カードが画面に足されるたびに、券の下へボタンを3つ足す */
+  /* トップのカード（2027-01-01 すちこ「本体には入ってないの？」）＝カードが画面に足されるたびに、ボタンを3つ足す */
   var evList = document.getElementById("eventList");
   if (evList && typeof EVENTS !== "undefined") {
-    document.head.appendChild(el("style", "", ".os-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;margin:12px 10px 8px}.os-card [hidden]{display:none}" +
-      ".os-card .os-b{font-size:13px;min-height:44px;padding:4px 6px;border-width:1.5px;line-height:1.25}.os-list{max-height:52vh;overflow:auto}.os-list .os-m{margin:10px 0 0}"));
+    document.head.appendChild(el("style", "", ".event-card .ticket-section{padding-bottom:4px}.os-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:8px 8px 10px}.event-card .os-my{display:block;width:calc(100% - 16px);margin:10px 8px 2px;min-height:48px;font-size:15px}.event-card .os-my[hidden]{display:none}@media (min-width:700px){.os-card,.event-card .os-my{max-width:600px;margin-left:auto;margin-right:auto}}" +
+      ".os-card .os-b{white-space:pre-line;font-size:13px;min-height:44px;padding:4px 6px;border-width:1.5px;line-height:1.25}.os-list{max-height:52vh;overflow:auto}.os-list .os-m{margin:10px 0 0}"));
     var byId = {}, map = null, wait = null;
     var evOf = function (id) { if (!byId[id]) byId[id] = EVENTS.find(function (e) { return String(e.id) === id; }); return byId[id]; };
     /* カード→名前のページの番号の表（build_artist_pages.py が作る）。押した時か、マイ推しがある人だけ読む */
@@ -147,10 +147,10 @@
       });
     };
     var mark = function (card) {
-      var b = card.querySelector(".os-card .os-b"); if (!b || !map) return;
+      var b = card.querySelector(".os-my"); if (!b || !map) return;
       var ps = people(card.dataset.id), on = ps.some(function (x) { return has(x.n); });
       b.hidden = !ps.length;   /* 名前のページがない公演には出さない */
-      b.setAttribute("aria-pressed", on); b.textContent = on ? "♥ マイ推し" : "♡ マイ推し";
+      b.setAttribute("aria-pressed", on); b.textContent = on ? "♥ マイ推しに入っています" : "♡ マイ推しに入れる";
     };
     var markAll = function () { [].forEach.call(evList.querySelectorAll(".event-card"), mark); };
     var flip = function (x) { var on = has(x.n), a = load(); save(on ? a.filter(function (y) { return y.n !== x.n; }) : a.concat([x])); ga(on ? "my_oshi_remove" : "my_oshi_add"); markAll(); return !on; };
@@ -175,12 +175,12 @@
     };
     var dress = function (card) {
       if (card.querySelector(".os-card")) return;
-      var ev = evOf(card.dataset.id), foot = card.querySelector(".card-footer"); if (!ev || !foot) return;
-      var bar = el("div", "os-card"), m = el("button", "os-b", "♡ マイ推し"), s = el("button", "os-b g", "友だちに送る"), c = el("button", "os-b c", "カレンダー");
+      var ev = evOf(card.dataset.id), sec = card.querySelector(".ticket-section"); if (!ev || !sec) return;
+      var bar = el("div", "os-card"), m = el("button", "os-b os-my", "♡ マイ推しに入れる"), s = el("button", "os-b g", "友だちに送る"), c = el("button", "os-b c", "カレンダーに\n予定を入れる");
       m.type = s.type = c.type = "button"; m.setAttribute("aria-pressed", "false");
       m.onclick = function () { favorite(ev, m); }; s.onclick = function () { share(ev); }; c.onclick = function () { ga("cal_open"); calendar(ev); };
-      bar.appendChild(m); bar.appendChild(s); if (dates(ev).length) bar.appendChild(c);
-      card.insertBefore(bar, foot); mark(card);
+      bar.appendChild(s); if (dates(ev).length) bar.appendChild(c);
+      card.insertBefore(m, sec); card.insertBefore(bar, sec.nextSibling); mark(card);   /* すちこ：マイ推しは券の上に長く・ほかの2つはホテルの上 */
     };
     var all = function () { [].forEach.call(evList.querySelectorAll(".event-card"), dress); };
     new MutationObserver(all).observe(evList, { childList: true }); all();
