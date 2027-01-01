@@ -98,6 +98,8 @@ def classify(built, EVENTS, have_urls, same_name_ok):
     namedate, by_name = index_keys(EVENTS)
     put, dup, btn, maybe = [], [], [], []
     for e in sorted(built, key=lambda x: (x.get('date') or '', x.get('name') or '')):
+        if re.search(r'テストイベント|テスト会場|検証用|動作確認用', '%s %s' % (e.get('name') or '', e.get('venue') or '')):      # 🆕2027-01-01 売り場の試しの催しは公演ではない
+            dup.append((e, '売り場のテスト用の催し')); continue
         u = re.findall(URL_RE, e['links'].get('ticketdive') or '')
         if set(u) & have_urls:
             dup.append((e, 'TicketDive の URL が既に登録にある'))

@@ -77,6 +77,8 @@ def main():
 
     put, dup, maybe = [], [], []
     for e in sorted(built, key=lambda x: (x.get('date') or '', x.get('name') or '')):
+        if re.search(r'テストイベント|テスト会場|検証用|動作確認用', '%s %s' % (e.get('name') or '', e.get('venue') or '')):      # 🆕2027-01-01 売り場の試しの催しは公演ではない
+            dup.append((e, '売り場のテスト用の催し')); continue
         ids = {x for u in [e['links'].get('tiget')] + (e.get('_merged_from') or [])
                for x in re.findall(r'/events/(\d+)', u or '')}
         if ids & have_urls:
