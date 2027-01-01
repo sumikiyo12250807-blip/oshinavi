@@ -1,0 +1,19 @@
+00:32:13 開始 sweep
+00:32:46 === build rc 0
+00:32:48 === tools/heal_stale_deadlines.py --apply --ids 9434,61048,66442,66579,52359,26959,69233 rc 0
+00:32:48 sweep 止まった 2：['26959', '52359']
+00:32:51 === tools/heal_union_stale.py --ids-src --apply rc 0
+00:32:54 === tmp/heal_head_compare_1805.py rc 0
+00:32:54 sweep HEAD比べ 枠が消えたエントリ 1件（全 19466件中）
+00:32:57 === tools/compact_events.py --apply rc 0
+00:32:57 🚨 sweep 枠が消えた or 画面の番人＝commit しない（あたしが見る）
+00:33:22 === tools/reconcile_pia.py --ids 9434,61048,66442,66579,52359,26959,69233 rc 0
+00:33:22 照合 === 集計: OK 5 / 🚨MISSING 0 / ⚠️DROP 0 / 💤STALE 1 / ❌FETCH 0 / ❌QC 0 ===
+00:33:22 おわり
+02:37:15 開始 epfix
+02:37:41 === tools/fix_eplus_fails.py tmp/x0101/noon0101_rec_eplus.txt --apply rc 0
+02:37:44 === tools/compact_events.py --apply rc 0
+02:37:47 === tmp/heal_head_compare_1805.py rc 0
+02:37:47 e+ HEAD比べ 枠が消えたエントリ 0件（全 19504件中）
+02:38:06 === tools/gate_badge_render.js rc 0
+02:38:06 画面の番人 epfix 描画失敗0
