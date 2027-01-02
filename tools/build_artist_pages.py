@@ -166,6 +166,29 @@ WORK_SKIP = re.compile(r"^(?:クリスマス|冬祭り\d*|夏祭り\d*|オフ会
 _GF_OK = None
 
 
+PLACE = re.compile("(?:北海道|東京|大阪|京都|(?:青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄|名古屋|札幌|仙台|横浜|神戸))[都府県]?")
+
+
+def oshi_map(events, em, nm_of, pages):
+    """カードの番号→名前のページの番号（トップのカードの「マイ推し」用）。pages＝{norm(名前): (番号, 名前)}＝残るページだけ。"""
+    nm_of, out = dict(nm_of), {}
+    for ev in events:
+        got = list(em.get(ev["id"]) or [])
+        a = unicodedata.normalize("NFKC", ev.get("artist") or "").strip()
+        for p in [a] + re.split(r"[/、]", a):
+            p = re.sub(r"\s*(?:ほか|他)$", "", p.strip())
+            for q in (p, ROLE_PAREN.sub("", p).strip(), re.sub(r"\s*\([^()]*\)$", "", p)):
+                hit = pages.get(norm(q)) if len(q) >= 2 and q.lower() not in GENRE_WORDS and not PLACE.fullmatch(q) else None
+                if hit and not re.search(r"[〈<(][^〉>)]*$", hit[1]):   # 「…30周年展〈11」のように日付の途中で切れた名前は出さない
+                    if hit[0] not in got:
+                        got.append(hit[0])
+                    nm_of[hit[0]] = hit[1]
+                    break
+        if got:
+            out[ev["id"]] = got
+    return nm_of, out
+
+
 def cast_ok(ev):
     """出演者の欄が売り場の出演者から来ている（公演名のままではない）＝gate_fields M と同じ見方"""
     global _GF_OK
@@ -932,7 +955,6 @@ def build(today):
             back[x].append(eid)
     open("js/find.js", "w", encoding="utf-8", newline="\n").write(find_js([e for e in A.extract_events_array("index.html") if e.get("verified") is True],
                                                                          list(nm_of.values()), [back[x] for x in nm_of]))
-    json.dump({"n": nm_of, "e": {k: v for k, v in em.items() if v}}, open("js/ev_artists.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # 🆕10/31 今回作らなかった（これから買える枠が無くなった）組のページは消さず「いま受付中なし」で残す（すちこOK）
     #   台帳 artist_rest.json＝作った組の名前・公演を毎回覚える。名前の番人に当たる組・台帳に無い組のページは今までどおり消す
@@ -959,6 +981,12 @@ def build(today):
                 f.write(rest_html(n, r, today, stamp))
             resting.append((n, r.get("since") or today.isoformat()))
     keep = live | {n for n, _ in resting}
+    # 🆕2027-01-02 すちこ「ぜんぶにマイ推し入れてるんじゃないの？」＝8,062枚に出ていなかった。大人数の催し・売り切れの公演・
+    #   出演者の欄が公演名と同じカードも、もうページのある人が出ていればボタンを出す（ページは増やさない・js/find.js の探し方も変えない）
+    pages = {norm(rest[n]["name"]): (int(n), rest[n]["name"]) for n, _ in resting}
+    pages.update({k: (reg[k], g["name"]) for k, g in ranked})
+    nm_of, em = oshi_map(A.extract_events_array("index.html"), em, nm_of, pages)
+    json.dump({"n": nm_of, "e": em}, open("js/ev_artists.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for fn in os.listdir(OUT_DIR):
         m = re.fullmatch(r"(\d+)\.html", fn)
         if m and m.group(1) not in keep:
