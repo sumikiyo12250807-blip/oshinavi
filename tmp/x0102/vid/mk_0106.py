@@ -67,7 +67,7 @@ def rep(x, z, n=1):
     global q_
     assert q_.count(x) == n, (x, q_.count(x)); q_ = q_.replace(x, z)
 rep("if not OW: rows += more('new', {74246, 74253, 74255})", "if not OW: rows += more('owarai', {73332})")
-rep("rows = keep_\n", "rows = keep_\nif OW:                                                 # NMB48 は J-POP へ・名前は歌で呼ぶ人に\n    rows = [r for r in rows if 73332 not in r['ids']]; nm_ = {73847: '金魚番長', 66963: '松元ヒロ', 75105: '超青田買いコントライブ！'}\n    for r in rows: r['name'] = next((nm_[i] for i in r['ids'] if i in nm_), r['name'])\n")
+rep("rows = keep_\n", "rows = keep_\nif OW:                                                 # NMB48 は J-POP へ・名前は歌で呼ぶ人に\n    rows = [r for r in rows if 73332 not in r['ids']]; nm_ = {73847: '金魚番長', 66963: '松元ヒロ', 75105: '超青田買いコントライブ！'}\n    for r in rows: r['name'] = next((nm_[i] for i in r['ids'] if i in nm_), r['name'])\nfor r in rows: r['name'] = '／'.join(dict.fromkeys(r['name'].split('／')))      # 同じ名前が2回ならぶ売り場の書き方を1回に\n")
 i = q_.index("for x, z in (('mk_0101', 'mk_0104')"); j = q_.index('\n', i); t_ = q_[i:j]
 for x, z in (('0104', '0106'), ("'x1231/vid'", "'x0102/vid'"), ('2027-01-04', '2027-01-06'), ('1/4(月) 発売', '1/6(水) 発売')): assert x in t_, x; t_ = t_.replace(x, z)
 q_ = q_[:i] + t_ + q_[j:]
