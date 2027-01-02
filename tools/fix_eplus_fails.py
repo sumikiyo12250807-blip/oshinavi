@@ -154,8 +154,10 @@ def main():
         eid, ti, code, u = f['id'], f['ti'], f['code'], f['url']
         if eid not in EV:
             log.append((eid, ti, code, '触らず', '登録に無い')); continue
+        if ti >= len(EV[eid]['tickets']) or (EV[eid]['tickets'][ti].get('url') or u) != u:   # 🆕2027-01-02 控えのあとで枠が動いた（数字の番目だけを信じない）
+            log.append((eid, ti, code, '触らず', '控えのあとで枠が動いた＝点検し直す')); continue
         t0 = EV[eid]['tickets'][ti]
-        if code not in ('c-死枠', 's-売切表示ズレ', 'b-締切ズレ', 'b-締切延長', 'n-受付名ズレ'):
+        if code not in ('c-死枠', 's-売切表示ズレ', 'b-締切ズレ', 'b-締切延長', 'n-受付名ズレ', 'b-締切時刻ズレ', 'b-発売前化'):   # 🆕b-発売前化＝一般は売り切れ・当日券の窓だけこれから（55173・53923）は c-死枠 と同じ決まりで
             log.append((eid, ti, code, '報告だけ', f['detail'])); continue
         if u not in cache:
             try:
@@ -177,7 +179,7 @@ def main():
                 log.append((eid, ti, code, '触らず', how)); continue
             apply_window(tk, W, L)
             log.append((eid, ti, code, '印を外して合わせた', f"{before} → {tk['type']}")); continue
-        if code == 'b-締切延長':
+        if code in ('b-締切延長', 'b-締切時刻ズレ'):   # 🆕2027-01-02 時刻だけのずれも、開いている窓が1つなら合わせる
             # 🆕2026-11-05 43724 秋山黄色＝締切が過ぎて画面から消えたあとで売り場が受付を延ばした型。今開いている窓が1つなら締切を合わせる
             op = [b for b in bl if b['status'] == 'open' and b['sd'] <= TODAY <= b['ed']]
             if len(op) != 1:
@@ -200,6 +202,9 @@ def main():
             log.append((eid, ti, code, '締切を合わせた', f"{before} → {tk['type']}")); continue
         # c-死枠
         W, how = own_window(t0, bl)
+        if not W and bl and all(b['status'] == 'ended' or b['ed'] < TODAY for b in bl):
+            # 🆕2027-01-02 55712＝登録の締切（1/10）と合う窓が無く「触らず」で3週間残った。ページの受付が全部終わっているなら、いちばん後に終わった窓に合わせる
+            W = max(bl, key=lambda b: (b['ed'], str(b['et'])))
         if not W:
             log.append((eid, ti, code, '触らず', how)); continue
         if W['status'] != 'ended':

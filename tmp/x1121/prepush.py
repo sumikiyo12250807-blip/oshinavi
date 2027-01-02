@@ -46,6 +46,7 @@ try:
     run(['tools/gate_dup_cards.py'], 4)        # 11/29〜 欄が全部同じカード（二重登録）＝出たらあとの id を外す（報告だけ・push は止めない）
     run(['tools/gate_today_started.py'], 4)    # 11/29〜 発売時刻を過ぎたのに締切の無いぴあ・e+ の枠（37764 在日ファンク）
     run(['tools/gate_sweep_missed.py'], 9)    # 12/25〜 ぴあの見直しが抜けた日（便の道具の中からの push は番人が見ていなかった・報告だけ）
+    run(['tools/gate_eplus_leftover.py'], 9)    # 2027-01-02〜 e+ の点検で見つかったのに直らず残っている枠（55712＝3週間残った・報告だけ・その日のうちに直す）
     run(['tools/gate_badge_render.py', '--today', days], 4)
     run(['tools/check_order.js'], 4, node=True)
     run(['tools/check_zero_badge.js'], 3, node=True)
