@@ -12,7 +12,7 @@ for D in sys.argv[1:]:
     tag = D[5:7] + D[8:10]
     P = []
     for e in E:
-        if e.get('genre') == 'new':
+        if False:  # 1/2 新着も飛ばさない（宝塚星組が抜けた）
             continue
         ts = [t for t in e.get('tickets') or [] if t.get('startDate') == D and not t.get('soldout')]
         if ts:

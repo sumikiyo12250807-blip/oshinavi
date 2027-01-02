@@ -53,7 +53,7 @@ def rough(n):
 def collect(day, skip_star):
     rows = []
     for e in ev.E:
-        if e.get('genre') == 'new' or False:
+        if False:  # 1/2 新着も飛ばさない（宝塚星組が抜けた）＝素材の「new」の欄を見て手で組に入れる
             continue
         for t in live(e):
             if t.get('startDate') == day:
