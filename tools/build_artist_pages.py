@@ -184,6 +184,15 @@ def oshi_map(events, em, nm_of, pages):
                         got.append(hit[0])
                     nm_of[hit[0]] = hit[1]
                     break
+        # 🆕2027-01-02 すちこ「こういうチームにもマイ推し付けてね」＝「東京ワイルズ EXTREME ICE HOCKEY LEAGUE…」のようにチーム名で始まるスポーツのカード
+        if not got and "sports" in (ev.get("genre"), ev.get("_genre")):
+            w = a.split(" ")
+            for i in range(len(w) - 1, 0, -1):
+                hit = pages.get(norm(" ".join(w[:i])))
+                if hit and len(norm(hit[1])) >= 5:
+                    got.append(hit[0])
+                    nm_of[hit[0]] = hit[1]
+                    break
         if got:
             out[ev["id"]] = got
     return nm_of, out
@@ -669,8 +678,8 @@ PAD_HTML = """<style>:root{--p:#ff2fb4;--c:#19e6ff;--g:#4dff2e}   /* 2027-01-01 
 body{position:relative;background:#03050b;color:#fff}body::before{content:'';position:absolute;left:0;right:0;top:0;height:620px;z-index:-1;background:linear-gradient(180deg,rgba(3,5,11,.25),rgba(3,5,11,.5) 45%,#03050b 96%),url(img/neon_street2.webp) 43% 0/max(100%,570px) auto no-repeat}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;border:2px solid transparent;border-image:linear-gradient(180deg,var(--p),var(--c) 50%,var(--g)) 1}
 a{color:var(--c)}.note{color:#fff;font-weight:700;text-shadow:0 0 4px #000,0 0 8px #000}h1{font-size:25px;font-weight:900;text-shadow:0 2px 2px #000,0 0 10px var(--p),0 0 22px var(--p),0 0 34px var(--c)}
-#q{display:block;width:100%;max-width:440px;margin:12px auto;box-sizing:border-box;font-size:20px;font-weight:900;padding:13px 16px;border:2px solid var(--c);border-radius:8px;background:rgba(2,4,10,.9);color:#fff;box-shadow:0 0 6px var(--c),0 0 18px rgba(25,230,255,.7),inset 0 0 12px rgba(25,230,255,.3);outline:none;-webkit-appearance:none}
-#q::placeholder{color:#9eefff;font-weight:bold;font-size:16px}#q:focus{border-color:var(--p);box-shadow:0 0 6px var(--p),0 0 20px rgba(255,47,180,.8)}
+#q{display:block;width:100%;max-width:440px;margin:12px auto;box-sizing:border-box;font-size:20px;font-weight:700;height:62px;padding:0 16px 0 62px;border:3px solid var(--c);border-radius:99px;background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23ff2fb4%27 stroke-width=%273.2%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%276.3%27/%3E%3Cpath d=%27M15 15l6 6%27/%3E%3C/svg%3E') 18px center/32px 32px no-repeat,#070c18;color:#fff;box-shadow:0 0 6px var(--c),0 0 18px rgba(25,230,255,.7),inset 0 0 12px rgba(25,230,255,.3);outline:none;-webkit-appearance:none}
+#q::placeholder{color:#7f8ba0;opacity:1;font-weight:400;font-size:17px}#q:focus{border-color:var(--p);box-shadow:0 0 6px var(--p),0 0 20px rgba(255,47,180,.8)}
 #pad{position:relative;max-width:440px;margin:16px auto;padding:14px 12px;box-sizing:border-box;background:linear-gradient(rgba(2,3,9,.88),rgba(2,3,9,.88)) padding-box,linear-gradient(135deg,var(--p),var(--c) 50%,var(--g)) border-box;border:2px solid transparent;border-radius:10px;box-shadow:-5px -5px 20px -5px var(--p),5px 5px 20px -5px var(--g),0 0 14px -2px var(--c)}
 #pad::before{content:'';position:absolute;left:20px;top:-6px;width:120px;height:9px;background:linear-gradient(90deg,var(--p) 0 92px,transparent 92px 98px,var(--g) 98px);transform:skewX(-35deg)}
 #pad[hidden],#up[hidden]{display:none}.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}

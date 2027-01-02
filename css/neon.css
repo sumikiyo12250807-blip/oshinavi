@@ -65,3 +65,10 @@ main { padding:20px 12px; } .result-meta { color:#c3d0e0; } .event-list { gap:22
   body .pickup a.pk-item { padding-left:102px; padding-right:20px; } body .pickup a.pk-item::before { width:90px; height:64px; } .ticket-link-btn.neon-go { font-size:15.5px; } }
 @media (min-width:701px) { .hero { padding:120px 24px 130px; background-size:auto,auto,cover; background-position:0 0,0 0,center 12%; } .hero h1 { font-size:46px; } .hero h1 br { display:none; } .controls { max-width:1000px; margin:0 auto; } .pickup { max-width:1000px; }
   .event-info { min-width:0; } .card-body { padding-left:170px; min-height:132px; } .card-body::before { width:138px; height:112px; } }
+/* search-2027 1/2 すちこ「検索窓が見えにくく探してしまう・大きめに・虫眼鏡もわかりやすく・薄い字で」 */
+.hero .search-wrap, .search-wrap { margin-top:14px; margin-bottom:14px; }
+#searchInput { height:66px; padding:0 54px 0 70px; font-size:20px; font-weight:700; color:#fff; caret-color:#ff2fb4; border-width:4px; background:linear-gradient(#070c18,#070c18) padding-box,linear-gradient(90deg,var(--p),var(--c) 55%,var(--g)) border-box; box-shadow:-5px 0 20px rgba(255,47,180,.7),5px 0 20px rgba(77,255,46,.55); }
+#searchInput::placeholder { color:#7f8ba0; opacity:1; font-size:17px; font-weight:400; }
+.search-wrap .search-icon { left:11px; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; font-size:0; line-height:0; opacity:1; filter:none; z-index:2; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.3'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") center/28px 28px no-repeat,#e0148f; }
+#searchClear { color:#fff; }
+@media (max-width:440px) { #searchInput { padding-left:68px; } #searchInput::placeholder { font-size:17px; } }
