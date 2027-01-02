@@ -17,7 +17,8 @@ def frame(f):
     if K == 'o':                                          # 若草の春の光に、梅の花びら
         x = C([72, 190, 214]) * (1 - yy) + C([10, 62, 128]) * yy; n = .55 * np.roll(C1, int(u * w2), 1) + .45 * np.roll(C2, int(2 * u * w2), 1); x = x + (np.clip(n, -1.5, 2) * 10)[..., None] * C([.7, 1, 1])
     else:                                                 # 紫の雪の夜と、遠くの町の灯り
-        x = C([46, 26, 84]) * (1 - yy) + C([128, 62, 120]) * yy; n = .5 * np.roll(C1, int(u * w2), 1) + .5 * np.roll(C2, int(u * w2), 1); x = x + (np.clip(n, -1.5, 2) * 7)[..., None] * C([1, .8, 1.2])
+        yy_, xx_ = np.mgrid[0:h2, 0:w2].astype(np.float32); an = np.arctan2(yy_ - h2 * .30, xx_ - w2 / 2); b = np.clip(np.sin(an * 12 + 2 * math.pi * u * 3) * 9, -1, 1) * .5 + .5
+        x = C([24, 84, 206]) * (1 - yy) + C([10, 40, 128]) * yy; x = x + (b * 15)[..., None] * C([.5, .9, 1.3])
     x = cv2.resize(np.broadcast_to(x, (h2, w2, 3)).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
     if K == 'o':
         q = np.arange(W)[None, :] - np.arange(H)[:, None] * .35                                     # 上からさす光のすじ
@@ -26,10 +27,8 @@ def frame(f):
         for X, Y, z, p, k, c in PE:                                                                 # のぼる泡
             X_, Y_ = X + 24 * math.sin(2 * k * w + p), (Y - k * u * H) % H; o = (int(X_ * 8), int(Y_ * 8)); cv2.circle(x, o, int(z * 8), (190, 240, 250), 2, cv2.LINE_AA, 3); cv2.circle(x, (int((X_ - z * .38) * 8), int((Y_ - z * .38) * 8)), int(z * .2 * 8), (250, 255, 255), -1, cv2.LINE_AA, 3)
     else:
-        g = np.zeros((h2, w2, 3), np.float32)
-        for X, Y, z, p, k, c in BK: cv2.circle(g, (int(X / 2), int(Y / 2)), int(z / 2), tuple(float(v) * (.24 + .16 * math.sin(k * w + p)) for v in ((255, 190, 90), (255, 150, 120), (255, 224, 150))[c]), -1, cv2.LINE_AA)
-        x = x + cv2.resize(cv2.GaussianBlur(g, (0, 0), 1.6), (W, H))
-        for X, Y, k, z, p, q in SN: cv2.circle(x, (int((X + 22 * math.sin(q * w + p)) * 8), int(((Y + k * u * H) % H) * 8)), int(z * 8), (250, 246, 255), -1, cv2.LINE_AA, 3)
+        for X, Y, z, p, k, c in PE[:34]:
+            X_, Y_ = X + 20 * math.sin(k * w + p), (Y - k * u * H) % H; cv2.circle(x, (int(X_ * 8), int(Y_ * 8)), int(z * .8 * 8), ((255, 212, 30), (255, 255, 255), (90, 160, 255))[c], -1 if c else 3, cv2.LINE_AA, 3)
     return np.clip(x, 0, 255).astype(np.uint8)
 p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '3', '-pix_fmt', 'yuv420p', '-crf', '18', D + 'bg_0106.mp4'], stdin=subprocess.PIPE)
 for f in range(N): p.stdin.write(frame(f).tobytes())
