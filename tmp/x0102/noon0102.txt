@@ -16,3 +16,23 @@
 13:10:53 今日発売の番人 今日 2027-01-02 13:10 時点で、発売時刻を過ぎたのに締切の無いぴあ・e+ の枠：0
 13:11:10 === tools/gate_badge_render.js rc 0
 13:11:10 画面の番人 today 描画失敗0
+13:11:16 === tmp/x1112/commit.py tmp/x0102/msg_noon0102.txt tmp/x0102/noon0102.py tmp/x0102/noon0102.tx rc 0
+13:31:16 push の窓に入った
+13:33:36 prepush 止める行: []
+13:39:39 commit rc=0
+13:39:39 手元の最終更新 最終更新：2027年1月2日 13:32
+13:40:40 push rc=0 To https://github.com/***/oshinavi.git
+   dee154237b70..571662547597  main -> main
+
+13:43:11 公開の最終更新 最終更新：2027年1月1日 21:47
+13:44:13 公開の最終更新 最終更新：2027年1月2日 13:32
+15:15:11 === tools/heal_stale_deadlines.py --build rc 0
+15:15:13 === tools/heal_stale_deadlines.py --apply rc 0
+15:15:13 all 止まった 43：['21', '1308', '1334', '1401', '2121', '2342', '2496', '2990', '3481', '3879', '4500', '4634', '4690', '4898', '5043', '5044', '5436', '5458', '5459', '7845']
+15:15:16 === tools/heal_union_stale.py --full-src --apply rc 0
+15:15:19 === tmp/heal_head_compare_1805.py rc 0
+15:15:19 全体 HEAD比べ 枠が消えたエントリ 0件（全 19466件中）
+15:15:22 === tools/compact_events.py --apply rc 0
+15:15:24 === tools/check_order.js rc 1
+15:15:39 === tools/gate_badge_render.js rc 0
+15:15:39 画面の番人 all 描画失敗0
