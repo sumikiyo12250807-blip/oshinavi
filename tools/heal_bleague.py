@@ -56,6 +56,23 @@ def heal_one(e, built):
     return notes
 
 
+def heal_many(e, builts):
+    """1枚に試合が2つ以上＝読めた試合の枠だけ差し替える（読めない試合の枠はそのまま残す）。builts＝{試合ページ: built}。カードの日付は触らず、試合日が変わったら報告。"""
+    notes, out, done = [], [], set()
+    for t in e.get('tickets') or []:
+        m = re.search(URL_RE, t.get('url') or '')
+        k = m.groups() if m else None
+        if k not in builts:
+            out.append(t)
+        elif k not in done:
+            done.add(k)
+            out += builts[k]['tickets']
+            if builts[k]['date'] not in re.sub(r'(\d+)年(\d+)月(\d+)日', lambda x: '%s-%02d-%02d' % (x.group(1), int(x.group(2)), int(x.group(3))), e.get('dateLabel') or ''):
+                notes.append('⚠️試合日がカードの日付にない（触っていない）: %s ｜ %s' % (e.get('dateLabel'), builts[k]['date']))
+    e['tickets'] = out
+    return notes
+
+
 def fetch_one(site, host, eid, today):
     """1試合を読み直す → ハーベストと同じ形の dict。一覧から summary を引く（状態・ページが開くか）。"""
     summ = next((s for s in site.by_tenant(host) if s.get('eventId') == eid), None)
@@ -81,6 +98,9 @@ def _selftest():
           'tickets': [{'type': '旧', 'url': 'https://ticket.bleague.jp/clubs/lh/events/E'}]}
     notes = heal_one(e2, dict(b, date='2026-12-20', dateLabel='z'))
     assert e2['date'] == '2026-12-20' and e2['venue'] == '会場2' and len(notes) == 2, (e2, notes)
+    L = 'https://ticket.bleague.jp/clubs/lh/events/'
+    e3 = {'dateLabel': '2026年12月19日(土)〜2026年12月20日(日)', 'tickets': [{'type': '旧1', 'url': L + 'E'}, {'type': '旧2', 'url': L + 'F'}]}
+    assert heal_many(e3, {('lh', 'E'): b}) == [] and [t['type'] for t in e3['tickets']] == ['新', '旧2'], e3
     print('selftest OK: B.LEAGUE の枠だけ差し替え/B.LEAGUE だけのカードは日付も直す/名前・会場は報告だけ')
 
 
@@ -106,8 +126,27 @@ def main():
             continue
         urls = sorted({u for t in (e.get('tickets') or []) + [{'url': (e.get('links') or {}).get('bleague')}]
                        for u in re.findall(URL_RE, t.get('url') or '')})
-        if len(urls) != 1:
-            err.append((e['id'], urls, '試合ページが1つでない'))
+        if not urls:
+            err.append((e['id'], urls, '試合ページがない'))
+            continue
+        if len(urls) > 1:   # 2027-01-02 同じ対戦・同じ会場の2日分などを1枚にしたカード
+            builts = {}
+            for u in urls:
+                try:
+                    b, why = BB.build(fetch_one(site, u[0], u[1], a.today), a.today, datetime.datetime.now(BH.JST))
+                except Exception as ex:
+                    err.append((e['id'], u, str(ex)[:60]))
+                    continue
+                if b:
+                    builts[u] = b
+                else:
+                    empty.append((e, why))
+            if builts:
+                old = [t.get('type') for t in e['tickets']]
+                notes = heal_many(e, builts)
+                rep.write('\n■ id=%s %s  試合 %d つ\n' % (e['id'], (e.get('name') or '')[:44], len(urls)))
+                rep.write(''.join('    旧: %s\n' % x for x in old) + ''.join('    新: %s\n' % t.get('type') for t in e['tickets']) + ''.join('    %s\n' % n for n in notes))
+                done += 1
             continue
         try:
             ev = fetch_one(site, urls[0][0], urls[0][1], a.today)

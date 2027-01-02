@@ -221,6 +221,21 @@ def check_entry(e, html, stock, clubnames, today, now):
     return ng
 
 
+def split_games(e):
+    """2027-01-02 同じ対戦・同じ会場の2日分などを1枚にしたカード → 試合ページごとのカードに分ける（日付はバッジの試合日）。1試合なら そのまま。"""
+    tk = [t for t in e.get('tickets') or [] if re.search(URL_RE, t.get('url') or '')]
+    urls = list(dict.fromkeys(re.search(URL_RE, t['url']).group(0) for t in tk))
+    if len(urls) < 2:
+        return [e]
+    out = []
+    for u in urls:
+        ts = [t for t in tk if re.search(URL_RE, t['url']).group(0) == u]
+        m = re.search(r'(?:R(\d+)年 )?(\d{1,2})/(\d{1,2})(?: \d{1,2}:\d{2})?公演', ts[0].get('type') or '')
+        day = '%d-%02d-%02d' % (int(m.group(1)) + 2018 if m.group(1) else 2026, int(m.group(2)), int(m.group(3))) if m else e.get('date')
+        out.append(dict(e, date=day, tickets=ts, links=dict(e.get('links') or {}, bleague=ts[0]['url'])))
+    return out
+
+
 def load_clubnames(sleep, codes):
     names = {}
     for c in codes:
@@ -281,6 +296,10 @@ def _selftest():
         raise AssertionError('RSC の無いページを読まない')
     except ValueError:
         pass
+    two = dict(e2, date='2027-01-24', tickets=e2['tickets'] + [{'type': '一般販売（北海道 R9年 1/24 14:05公演）12/4 20:00発売〜1/24 15:35', 'date': '2027-01-24', 'url': 'https://ticket.bleague.jp/clubs/lh/events/F'}])
+    g = split_games(two)
+    assert [x['date'] for x in g] == ['2027-01-23', '2027-01-24'] and [len(x['tickets']) for x in g] == [1, 1] and split_games(e2) == [e2], g
+    assert check_entry(g[0], page(s2, evd2), st, clubs, '2026-11-20', now) == []
     print('selftest OK: HTML の RSC から別の書き方で枠を作る/売り切れ・締切・発売日・カードの日付・会場・県・対戦カード・準備中で鳴る')
 
 
@@ -309,7 +328,7 @@ def main():
     codes = list(dict.fromkeys(re.findall(r'href="/clubs/([a-z0-9]+)/events"', top)))
     clubnames = load_clubnames(a.sleep, codes)
     ok, ng, err = 0, [], []
-    for e, key in targets:
+    for e, key in [(g, k) for e0, k in targets for g in split_games(e0)]:
         urls = sorted({m for t in (e.get('tickets') or []) + [{'url': (e.get('links') or {}).get('bleague')}]
                        for m in URL_RE.findall(t.get('url') or '')})
         if len(urls) != 1:
