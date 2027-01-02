@@ -1,4 +1,4 @@
-const H='64725bed133658d1cdf06208f0400195b0f5e5017bcdcf6606341c4b170a8055'; const HH='20', MM='01', VIDEO=true;
+const H='2c2a2f0baaf677627bfb7384f8e35d06029701b20e7f1b4e424a0dc551282e58'; const HH='20', MM='01', VIDEO=true;
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.replace(/\s/g,''))))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const inp=document.getElementById('oshi_txt'); let R='';
